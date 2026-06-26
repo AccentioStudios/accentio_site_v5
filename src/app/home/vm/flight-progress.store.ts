@@ -104,6 +104,11 @@ export const flight = {
     return tops.length;
   },
 
+  /** Cached slide tops (content-relative scrollTop of each [data-slide]). */
+  getTops(): number[] {
+    return tops;
+  },
+
   /** Smooth-scroll the scroller so slide `i` reaches the top (used by the tuner). */
   scrollToSlide(i: number): void {
     if (!scroller || tops.length === 0) return;

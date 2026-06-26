@@ -101,7 +101,7 @@ export function StoryboardShell({ nav, dotLabels, children }: StoryboardShellPro
           ref={setScroller}
           onScroll={onScroll}
           className="scroller"
-          style={{ position: "relative", zIndex: 10, height: "100vh", overflowY: "auto", background: "transparent", scrollSnapType: "y proximity", scrollBehavior: "smooth" }}
+          style={{ position: "relative", zIndex: 10, height: "100vh", overflowY: "auto", background: "transparent", scrollSnapType: "none", scrollBehavior: "smooth" }}
         >
           {children}
         </div>
