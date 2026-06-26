@@ -21,7 +21,7 @@ let override: number | null = null;
  * the visitor was; the `ir a slide` selector moves it while the scroller is off. */
 let parkedProgress = 0;
 /** Dev tuning: rocket catch-up damping factor (higher = snappier). */
-let damp = 6;
+let damp = 5;
 
 // --- dev tune mode (slider keyframe authoring) ---
 export interface TuneState {

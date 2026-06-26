@@ -27,19 +27,17 @@ export const FLIGHT: RocketKeyframe[] = [
   { pos: [1.1, 0.35, -1.92], rot: [2.758, -0.506, 2.88], scale: 0.05, camPos: [3.71, 0.67, -1.99], camLook: [-0.25, 0.01, -0.73] },
   // S2 · planeta delante — to the right, IN FRONT of the planet (z+).
   { pos: [1.1, 0.35, -1.92], rot: [2.652, -0.457, 2.726], scale: 0.05, camPos: [2.37, 0.94, 2.45], camLook: [0.35, 0.31, -0.24] },
-  // S3 · planeta detrás — smaller/farther.
-  { pos: [-1.24, 0.75, 4.1], rot: [0.995, 2.531, -1.396], scale: 0.05 },
-  // S4 · cinturón — weaving through the belt.
-  { pos: [6.35, -0.25, -10.0], rot: [1.693, 3.142, 2.339], scale: 1.1 },
-  // --- S5..S12: rough placeholders (refined in Etapa 3); keep length = 12 ---
-  { pos: [-1.4, 0.2, 0.2], rot: [0, 0.3, -0.4], scale: 0.85 }, // S5 órbita A
-  { pos: [1.4, -0.2, 0.2], rot: [0, -0.3, 0.4], scale: 0.85 }, // S6 órbita B
-  { pos: [0, 0.3, 0.8], rot: [Math.PI, 0, 0], scale: 1, bg: "#3a1c0c" }, // S7 descenso (apunta abajo)
-  { pos: [-2, 0.4, 0.6], rot: [0, 0, 1.2], scale: 0.7 }, // S8 paso sistema
-  { pos: [-2, 0.6, 0.4], rot: [0, 0, 1.2], scale: 0.55 }, // S9 estela
-  { pos: [0, 2, -3], rot: [0, 0, 0], scale: 0.001 }, // S10 oculto
-  { pos: [0, 2, -3], rot: [0, 0, 0], scale: 0.001 }, // S11 oculto
-  { pos: [0, -1.5, 0.6], rot: [0, 0, 0], scale: 0.9 }, // S12 aterrizaje
+  // S3..S12 — identical to S2 for now; differences dictated slide by slide.
+  { pos: [1.1, 0.35, -1.92], rot: [2.652, -0.457, 2.726], scale: 0.05, camPos: [2.37, 0.94, 2.45], camLook: [0.35, 0.31, -0.24] }, // S3
+  { pos: [1.1, 0.35, -1.92], rot: [2.652, -0.457, 2.726], scale: 0.05, camPos: [2.37, 0.94, 2.45], camLook: [0.35, 0.31, -0.24] }, // S4
+  { pos: [1.1, 0.35, -1.92], rot: [2.652, -0.457, 2.726], scale: 0.05, camPos: [2.37, 0.94, 2.45], camLook: [0.35, 0.31, -0.24] }, // S5
+  { pos: [1.1, 0.35, -1.92], rot: [2.652, -0.457, 2.726], scale: 0.05, camPos: [2.37, 0.94, 2.45], camLook: [0.35, 0.31, -0.24] }, // S6
+  { pos: [1.1, 0.35, -1.92], rot: [2.652, -0.457, 2.726], scale: 0.05, camPos: [2.37, 0.94, 2.45], camLook: [0.35, 0.31, -0.24] }, // S7
+  { pos: [1.1, 0.35, -1.92], rot: [2.652, -0.457, 2.726], scale: 0.05, camPos: [2.37, 0.94, 2.45], camLook: [0.35, 0.31, -0.24] }, // S8
+  { pos: [1.1, 0.35, -1.92], rot: [2.652, -0.457, 2.726], scale: 0.05, camPos: [2.37, 0.94, 2.45], camLook: [0.35, 0.31, -0.24] }, // S9
+  { pos: [1.1, 0.35, -1.92], rot: [2.652, -0.457, 2.726], scale: 0.05, camPos: [2.37, 0.94, 2.45], camLook: [0.35, 0.31, -0.24] }, // S10
+  { pos: [1.1, 0.35, -1.92], rot: [2.652, -0.457, 2.726], scale: 0.05, camPos: [2.37, 0.94, 2.45], camLook: [0.35, 0.31, -0.24] }, // S11
+  { pos: [1.1, 0.35, -1.92], rot: [2.652, -0.457, 2.726], scale: 0.05, camPos: [2.37, 0.94, 2.45], camLook: [0.35, 0.31, -0.24] }, // S12
 ];
 
 /** A per-slide transform for a placeholder body (planet / sun). */

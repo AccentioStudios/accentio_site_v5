@@ -172,7 +172,7 @@ export function FlightTuner() {
       copyText(planetLine(targetRef.current, getPlanetKeyframe(targetRef.current, activeRef.current))),
     ),
     "copy sun": button(() => copyText(sunLine(getSunKeyframe(activeRef.current)))),
-    damp: { value: 6, min: 1, max: 20, step: 0.5 },
+    damp: { value: flight.getDamp(), min: 1, max: 20, step: 0.5 },
   }));
 
   setRef.current = set as (v: Partial<SliderVals>) => void;
