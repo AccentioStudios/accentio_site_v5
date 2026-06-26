@@ -1,0 +1,194 @@
+/* ============================================================
+   Excelsior — Color tokens  (per Accentio Brand Manual §3)
+   NAMES AND VALUES ARE FROM THE BRAND MANUAL. Do not rename.
+
+   Two primary colors:
+     • Accentio Blue          #3BAAE2  (Pantone 2191U)   = Blue 500
+     • Accentio Red           #D81926  (Pantone 7416U…)  = Red 700
+   Each ships a 50–900 ramp; pick lighter/less-saturated steps on
+   dark backgrounds, darker/more-saturated on light ones.
+   "Variant" steps are the named lighter/softer companions:
+     • Accentio Blue Variant  #89D4F0  (Pantone 2905U)   = Blue 200
+     • Accentio Red Variant   #F44848  (Pantone 7416U)   = Red 400
+
+   Default theme is LIGHT; the .dark scope re-maps the semantic
+   layer for the space-blue dark theme.
+   ============================================================ */
+
+:root {
+  /* ---- Primary: Accentio Blue ramp (§3.2) ---- */
+  --blue-50:  #E2F5FB;
+  --blue-100: #B6E5F6;
+  --blue-200: #89D4F0;   /* Accentio Blue Variant · Pantone 2905U */
+  --blue-300: #62C4E9;
+  --blue-400: #4AB7E6;
+  --blue-500: #3BAAE2;   /* Accentio Blue · Pantone 2191U */
+  --blue-600: #359CD4;
+  --blue-700: #2E8AC0;
+  --blue-800: #2A79AC;
+  --blue-900: #20598A;
+
+  --accentio-blue:         #3BAAE2;  /* the primary brand blue   */
+  --accentio-blue-variant: #89D4F0;  /* the lighter named variant */
+  --accentio-blue-deep:    #2A79AC;  /* Blue 800, for ink/strokes */
+
+  /* ---- Primary: Accentio Red ramp (§3.2) ---- */
+  --red-50:  #FFF1F2;    /* manual prints a typo here; light red */
+  --red-100: #FFCBD0;
+  --red-200: #F49B9E;    /* interpolated — manual value blank */
+  --red-300: #EA6C6D;
+  --red-400: #F44848;    /* Accentio Red Variant · Pantone 7416U */
+  --red-500: #F9332B;
+  --red-600: #EA272B;
+  --red-700: #D81926;    /* Accentio Red · Pantone 3516U */
+  --red-800: #CB0C1E;
+  --red-900: #BD0010;
+
+  --accentio-red:         #D81926;  /* the primary brand red    */
+  --accentio-red-variant: #F44848;  /* the lighter named variant */
+
+  /* ---- Secondary colors (§3.3) ---- */
+  --creativity-purple:         #8308EC;
+  --creativity-purple-variant: #C13AEF;  /* magenta companion (manual value blank) */
+  --tech-green:                #45D6CE;
+  --clean-blue:                #C6C0FC;
+  --space-blue:                #0E0B1E;
+
+  /* Creativity gradient (§3.3): #B359FF → #FF8C8C → #FFFFFF */
+  --creativity-grad-1: #B359FF;
+  --creativity-grad-2: #FF8C8C;
+  --creativity-grad-3: #FFFFFF;
+
+  /* ---- Space-blue surface steps ---- */
+  --space-blue-700: #181B2F;  /* raised dark surface */
+  --space-blue-600: #353D4A;  /* dark accent         */
+  --ink:            #141413;  /* neutral near-black  */
+
+  /* ---- Emotional color strategy (§3.1) ---- */
+  --color-conocimiento: #0E0B1E;  /* knowledge    */
+  --color-inteligencia: #3BAAE2;  /* intelligence */
+  --color-energia:      #D81926;  /* energy       */
+  --color-tech:         #45D6CE;  /* tech         */
+  --color-equilibrio:   #C6C0FC;  /* balance      */
+  --color-creatividad:  #8308EC;  /* creativity   */
+
+  /* ---- Neutrals ---- */
+  --white:       #ffffff;
+  --lavender-bg: #f8f5ff;   /* app light background */
+  --lavender-card:#efeafb;
+  --gray-50:  #f7f7f7;
+  --gray-100: #f4f4ed;
+  --gray-200: #e7e5ee;
+  --gray-400: #9b97a8;
+  --gray-600: #56536a;
+
+  /* ---- Signature brand gradients ---- */
+  --gradient-creative: linear-gradient(90deg, #B359FF 0%, #FF8C8C 62%, #FFFFFF 113%);
+  --gradient-indigo:   linear-gradient(351deg, #3BAAE2 23%, #514add 87%);
+  --gradient-indigo-red: linear-gradient(207deg, #D81926 23%, #6366f1 87%);
+  --gradient-teal:     linear-gradient(243deg, #6ce2f2 23%, #45D6CE 87%);
+
+  /* ============================================================
+     SEMANTIC LAYER — LIGHT THEME (default)
+     ============================================================ */
+  --background:          var(--lavender-bg);
+  --foreground:          #0e0b1e;
+  --card:                #f3eefc;
+  --card-foreground:     #0e0b1e;
+  --card-elevated:       rgba(112, 109, 189, 0.08);
+  --popover:             #ffffff;
+  --popover-foreground:  #0e0b1e;
+
+  --primary:             #0e0b1e;
+  --primary-foreground:  #ffffff;
+  --secondary:           #f1eff8;
+  --secondary-foreground:#2a2640;
+
+  --muted:               #807e96;
+  --muted-foreground:    #6b6880;
+  --muted-background:    #ece8f7;
+
+  --accent:              #ece8f7;
+  --accent-foreground:   #2a2640;
+
+  --success:             #16a34a;
+  --success-bg:          #f0fdf4;
+  --info:                #2A79AC;
+  --info-bg:             #eff6ff;
+  --warning:             #c18f3a;
+  --destructive:         #D81926;
+  --destructive-foreground: #ffffff;
+
+  --border:              #e5e2ee;
+  --input:               #e5e2ee;
+  --ring:                #89D4F0;
+
+  /* sidebar */
+  --sidebar:             #f1f0fb;
+  --sidebar-foreground:  #0e0b1e;
+  --sidebar-accent:      #e4e1f6;
+  --sidebar-accent-foreground: #0e0b1e;
+  --sidebar-border:      #e5e2ee;
+
+  /* charts — map to the emotional/brand hues */
+  --chart-1: #3BAAE2;   /* inteligencia */
+  --chart-2: #45D6CE;   /* tech         */
+  --chart-3: #8308EC;   /* creatividad  */
+  --chart-4: #D81926;   /* energía      */
+  --chart-5: #c18f3a;
+
+  color-scheme: light;
+}
+
+/* ============================================================
+   SEMANTIC LAYER — DARK THEME (space blue)
+   On dark, the brand uses the LIGHTER blue variant as primary.
+   ============================================================ */
+.dark,
+[data-theme="dark"] {
+  --background:          #0e0b1e;
+  --foreground:          #fbfbfe;
+  --card:                oklch(0.21 0.04 288.66 / 1);  /* Dash dark card (violet) */
+  --card-foreground:     #fbfbfe;
+  --card-elevated:       oklch(57.347% 0.12125 283.59 / 0.078);  /* Dash dark elevated overlay */
+  --popover:             #14112a;
+  --popover-foreground:  #fbfbfe;
+
+  --primary:             #89D4F0;  /* Accentio Blue Variant on dark */
+  --primary-foreground:  #0e0b1e;
+  --secondary:           #242038;
+  --secondary-foreground:#fbfbfe;
+
+  --muted:               oklch(0.70 0.02 288.66 / 1);
+  --muted-foreground:    oklch(0.76 0.02 250);  /* Dash dark muted text */
+  --muted-background:    oklab(0.27 0.01 -0.06);
+
+  --accent:              #353d4a;
+  --accent-foreground:   #fbfbfe;
+
+  --success:             #4ade80;
+  --success-bg:          rgba(22, 101, 52, 0.25);
+  --info:                #89D4F0;
+  --info-bg:             rgba(30, 58, 138, 0.3);
+  --warning:             #e0b65c;
+  --destructive:         #F44848;
+  --destructive-foreground: #0e0b1e;
+
+  --border:              rgba(255, 255, 255, 0.10);
+  --input:               rgba(255, 255, 255, 0.15);
+  --ring:                #89D4F0;
+
+  --sidebar:             #0e0b1e;
+  --sidebar-foreground:  #fbfbfe;
+  --sidebar-accent:      #181b2f;
+  --sidebar-accent-foreground: #fbfbfe;
+  --sidebar-border:      rgba(255, 255, 255, 0.10);
+
+  --chart-1: #89D4F0;
+  --chart-2: #45D6CE;
+  --chart-3: #B359FF;
+  --chart-4: #FF8C8C;
+  --chart-5: #e0b65c;
+
+  color-scheme: dark;
+}

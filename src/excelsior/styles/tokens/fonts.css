@@ -1,0 +1,22 @@
+/* ============================================================
+   Excelsior — Webfonts
+   Headlines: Montserrat · Body/UI: Inter  (both via Google Fonts).
+   Icon font: Excelsior-Icons (custom, ligature-based, self-hosted).
+
+   NOTE (portability): Inter + Montserrat load from Google Fonts so the
+   library carries no binary text-font payload. To make the kit fully
+   offline / self-hosted, drop the woff2 files into ../../assets/fonts/
+   and replace the @import below with @font-face rules.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700&display=swap');
+
+/* Excelsior-Icons — the brand icon font (~150 ligature glyphs).
+   Use via .ex-<name>-icon classes or the <Icon name="…" /> component. */
+@font-face {
+  font-family: 'Excelsior-Icons';
+  src: url('../../assets/fonts/Excelsior-Icons.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}

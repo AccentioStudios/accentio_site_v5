@@ -1,0 +1,141 @@
+/* ============================================================
+   Excelsior — MATERIALS
+   Excelsior treats surfaces as physical "materials". Three exist:
+
+   • TOPAZ   — translucent, FROSTED (backdrop blur). Color opacity +
+               brand-blue overlay grow with elevation. Optional shadow.
+               → Use on DARK backgrounds / imagery only.
+   • CRYSTAL — translucent like Topaz but NOT frosted (no blur).
+               Optional shadow.
+   • METAL   — OPAQUE. Solid color or gradient. Optional shadow.
+
+   Elevation follows Material Design's dark-theme overlay model: a
+   semi-transparent overlay sits over the surface; higher dp ⇒ more
+   overlay (lighter / more present). In Excelsior the overlay is the
+   brand blue (#89D4F0) on dark, black on light.
+
+   Elevation overlay table (brand-blue % over the surface):
+     0dp 4% · 1dp 5% · 2dp 7% · 3dp 8% · 4dp 9% · 6dp 11%
+     8dp 12% · 12dp 14% · 16dp 15% · 24dp 16%   (Metal 0dp = 0%)
+
+   Reference Topaz 6dp (dark): #0E0B1E @ 60% + #89D4F0 @ 11%,
+   blur(30), inset 1px #89D4F0 @ 38%, + 6dp shadow.
+   ============================================================ */
+
+:root {
+  /* elevation overlay opacities (brand-blue on dark / black on light) */
+  --ovl-0:  0.04;
+  --ovl-1:  0.05;
+  --ovl-2:  0.07;
+  --ovl-3:  0.08;
+  --ovl-4:  0.09;
+  --ovl-6:  0.11;
+  --ovl-8:  0.12;
+  --ovl-12: 0.14;
+  --ovl-16: 0.15;
+  --ovl-24: 0.16;
+
+  /* base surface tints */
+  --mat-dark:  14, 11, 30;
+  --mat-blue:  137, 212, 240;
+  --topaz-base-opacity:   0.60;
+  --crystal-base-opacity: 0.42;
+  --topaz-blur: 30px;
+  --mat-border: rgba(137, 212, 240, 0.38);
+
+  /* elevation shadow table (Material-Design–derived; 6 & 16dp are
+     the exact Figma values, the rest scale consistently) */
+  --shadow-dp-0:  none;
+  --shadow-dp-1:  0 1px 2px rgba(0,0,0,0.10), 0 1px 3px rgba(0,0,0,0.06);
+  --shadow-dp-2:  0 2px 4px rgba(0,0,0,0.10), 0 1px 6px rgba(0,0,0,0.06);
+  --shadow-dp-3:  0 3px 5px rgba(0,0,0,0.10), 0 1px 8px rgba(0,0,0,0.07), 0 1px 4px rgba(0,0,0,0.06);
+  --shadow-dp-4:  0 4px 6px rgba(0,0,0,0.10), 0 1px 12px rgba(0,0,0,0.07), 0 2px 4px rgba(0,0,0,0.06);
+  --shadow-dp-6:  0 6px 10px rgba(0,0,0,0.10), 0 1px 18px rgba(0,0,0,0.07), 0 3px 5px rgba(0,0,0,0.06);
+  --shadow-dp-8:  0 8px 14px rgba(0,0,0,0.10), 0 2px 22px rgba(0,0,0,0.07), 0 5px 8px rgba(0,0,0,0.06);
+  --shadow-dp-12: 0 12px 20px rgba(0,0,0,0.10), 0 4px 26px rgba(0,0,0,0.07), 0 6px 9px rgba(0,0,0,0.06);
+  --shadow-dp-16: 0 16px 24px rgba(0,0,0,0.10), 0 6px 30px rgba(0,0,0,0.07), 0 8px 10px rgba(0,0,0,0.10);
+  --shadow-dp-24: 0 24px 38px rgba(0,0,0,0.10), 0 9px 46px rgba(0,0,0,0.07), 0 11px 15px rgba(0,0,0,0.06);
+}
+
+/* ---- material base classes (default = 6dp, dark) ---- */
+.ex-material {
+  border-radius: var(--radius-lg);
+  --ovl: var(--ovl-6);
+  --dp-shadow: var(--shadow-dp-0);
+}
+
+/* TOPAZ — frosted, translucent. Dark surface by default. */
+.ex-topaz {
+  border-radius: var(--radius-lg);
+  --ovl: var(--ovl-6);
+  --dp-shadow: var(--shadow-dp-0);
+  background:
+    linear-gradient(rgba(var(--mat-blue), var(--ovl)), rgba(var(--mat-blue), var(--ovl))),
+    linear-gradient(rgba(var(--mat-dark), var(--topaz-base-opacity)), rgba(var(--mat-dark), var(--topaz-base-opacity)));
+  backdrop-filter: blur(var(--topaz-blur));
+  -webkit-backdrop-filter: blur(var(--topaz-blur));
+  box-shadow: inset 0 0 0 1px var(--mat-border), var(--dp-shadow);
+  color: rgba(255, 255, 255, 0.90);
+}
+
+/* CRYSTAL — translucent, NOT frosted. */
+.ex-crystal {
+  border-radius: var(--radius-lg);
+  --ovl: var(--ovl-6);
+  --dp-shadow: var(--shadow-dp-0);
+  background:
+    linear-gradient(rgba(var(--mat-blue), var(--ovl)), rgba(var(--mat-blue), var(--ovl))),
+    linear-gradient(rgba(var(--mat-dark), var(--crystal-base-opacity)), rgba(var(--mat-dark), var(--crystal-base-opacity)));
+  box-shadow: inset 0 0 0 1px rgba(137, 212, 240, 0.20), var(--dp-shadow);
+  color: rgba(255, 255, 255, 0.90);
+}
+
+/* METAL — opaque solid (or add your own gradient via --metal-fill). */
+.ex-metal {
+  border-radius: var(--radius-lg);
+  --ovl: 0;
+  --dp-shadow: var(--shadow-dp-6);
+  background:
+    linear-gradient(rgba(var(--mat-blue), var(--ovl)), rgba(var(--mat-blue), var(--ovl))),
+    var(--metal-fill, rgb(var(--mat-dark)));
+  box-shadow: var(--dp-shadow);
+  color: rgba(255, 255, 255, 0.90);
+}
+
+/* ---- elevation modifiers (set overlay + shadow together) ---- */
+.ex-dp-0  { --ovl: var(--ovl-0);  --dp-shadow: var(--shadow-dp-0); }
+.ex-dp-1  { --ovl: var(--ovl-1);  --dp-shadow: var(--shadow-dp-1); }
+.ex-dp-2  { --ovl: var(--ovl-2);  --dp-shadow: var(--shadow-dp-2); }
+.ex-dp-3  { --ovl: var(--ovl-3);  --dp-shadow: var(--shadow-dp-3); }
+.ex-dp-4  { --ovl: var(--ovl-4);  --dp-shadow: var(--shadow-dp-4); }
+.ex-dp-6  { --ovl: var(--ovl-6);  --dp-shadow: var(--shadow-dp-6); }
+.ex-dp-8  { --ovl: var(--ovl-8);  --dp-shadow: var(--shadow-dp-8); }
+.ex-dp-12 { --ovl: var(--ovl-12); --dp-shadow: var(--shadow-dp-12); }
+.ex-dp-16 { --ovl: var(--ovl-16); --dp-shadow: var(--shadow-dp-16); }
+.ex-dp-24 { --ovl: var(--ovl-24); --dp-shadow: var(--shadow-dp-24); }
+.ex-metal.ex-dp-0 { --ovl: 0; }   /* Metal 0dp = pure surface */
+
+/* opt out of shadow on any material */
+.ex-flat { --dp-shadow: none !important; box-shadow: inset 0 0 0 1px var(--mat-border) !important; }
+.ex-metal.ex-flat, .ex-crystal.ex-flat { box-shadow: none !important; }
+
+/* ---- LIGHT variants (overlay turns black over a light surface) ---- */
+.ex-topaz.ex-light {
+  background:
+    linear-gradient(rgba(0,0,0, calc(var(--ovl) * 0.5)), rgba(0,0,0, calc(var(--ovl) * 0.5))),
+    linear-gradient(rgba(255,255,255,0.72), rgba(255,255,255,0.72));
+  box-shadow: inset 0 0 0 1px rgba(59,170,226,0.18), var(--dp-shadow);
+  color: rgba(14, 11, 30, 0.90);
+}
+.ex-crystal.ex-light {
+  background:
+    linear-gradient(rgba(0,0,0, calc(var(--ovl) * 0.5)), rgba(0,0,0, calc(var(--ovl) * 0.5))),
+    linear-gradient(rgba(255,255,255,0.55), rgba(255,255,255,0.55));
+  box-shadow: inset 0 0 0 1px rgba(14,11,30,0.05), var(--dp-shadow);
+  color: rgba(14, 11, 30, 0.90);
+}
+.ex-metal.ex-light {
+  background: var(--metal-fill, #f7f4ff);
+  box-shadow: var(--dp-shadow);
+  color: rgba(14, 11, 30, 0.90);
+}

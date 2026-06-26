@@ -1,0 +1,13 @@
+/* Excelsior — Card
+   Soft 1px border + low-contrast shadow, lg radius, calm fill.
+   No heavy borders, no colored left-accent stripes. */
+
+.ex-card {
+  background: var(--card);
+  color: var(--card-foreground);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-6);
+}
+.ex-card--flat { box-shadow: none; }

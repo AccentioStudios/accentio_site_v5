@@ -1,0 +1,54 @@
+/* Excelsior — Button
+   Marketing CTAs are pill; product buttons use the md radius.
+   Brand fill = semantic --primary (Accentio Blue Variant on dark).
+   Brand gradients are NEVER used for button fills (per brand manual). */
+
+.ex-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-headline);
+  font-weight: var(--weight-semibold);
+  font-size: var(--text-button-size);
+  line-height: 1;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard),
+    opacity var(--duration-fast) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
+}
+
+.ex-btn:focus-visible {
+  outline: var(--ring-width) solid var(--ring);
+  outline-offset: var(--ring-offset);
+}
+.ex-btn:active { transform: scale(var(--press-scale)); }
+.ex-btn:disabled { opacity: var(--emphasis-disabled); cursor: not-allowed; pointer-events: none; }
+
+/* sizes */
+.ex-btn--sm { height: 40px; padding: 0 16px; font-size: 14px; }
+.ex-btn--md { height: 44px; padding: 0 20px; }
+.ex-btn--lg { height: 52px; padding: 0 28px; font-size: 16px; }
+.ex-btn--pill { border-radius: var(--radius-pill); }
+
+/* variants */
+.ex-btn--brand { background: var(--primary); color: var(--primary-foreground); }
+.ex-btn--brand:hover { opacity: var(--hover-opacity); }
+
+.ex-btn--solid { background: var(--accentio-blue); color: #fff; }
+.ex-btn--solid:hover { opacity: var(--hover-opacity); }
+
+.ex-btn--outline { background: transparent; color: var(--foreground); border-color: var(--border); }
+.ex-btn--outline:hover { background: var(--accent); border-color: var(--ring); }
+
+.ex-btn--ghost { background: transparent; color: var(--foreground); }
+.ex-btn--ghost:hover { background: var(--accent); }

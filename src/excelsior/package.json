@@ -1,0 +1,31 @@
+{
+  "name": "@accentio/excelsior",
+  "version": "1.0.0",
+  "description": "Excelsior — Accentio Studios' design system: tokens, fonts, icons and core React components. Self-contained and export-ready.",
+  "type": "module",
+  "sideEffects": [
+    "*.css",
+    "**/*.css"
+  ],
+  "exports": {
+    ".": "./index.ts",
+    "./styles/excelsior.css": "./styles/excelsior.css",
+    "./tokens": "./tokens/index.ts",
+    "./components/*": "./components/*"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "files": [
+    "index.ts",
+    "components",
+    "tokens",
+    "lib",
+    "styles",
+    "assets",
+    "README.md"
+  ],
+  "license": "UNLICENSED",
+  "private": true
+}

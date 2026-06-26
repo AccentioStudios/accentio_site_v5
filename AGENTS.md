@@ -1,0 +1,130 @@
+<!-- BEGIN:nextjs-agent-rules -->
+# This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
+<!-- END:nextjs-agent-rules -->
+
+# accentiostudios.com — v5
+
+Fifth iteration of the Accentio Studios site. Migration to **Next.js + Clean Architecture**. Important pages (home first) are **SSR** via Server Components.
+
+## Brand & design direction (source of truth)
+
+The site has ONE narrative: **el ascenso** — the scroll is a flight, from pre-despegue
+to aterrizaje, and the landing falls where the visitor's project begins. Read these
+before touching any UI/copy/visual:
+
+- **`docs/brand/narrative.md`** — brand canon (the concept, the dual reading
+  Ascenso/Acento, and the **regla madre**).
+- **`docs/design.md`** — design direction: how the canon maps to Excelsior + the
+  build.
+
+**Regla madre:** premium, not caricature. The **planets + rocket motif STAYS** — it is
+the core visual language. What's retired is the flat-2D cartoon execution, NOT the
+motif. Agreed technique: **3D with toon shading** (cel-shaded). The site is one flight:
+inside the rocket (hero) → leave the initial planet → pass planets in front/behind →
+orbit → **land at the footer** (where the client's project begins). Headlines: one word
+in **italic** = "el acento". Altitude rises as the visitor scrolls down.
+
+> Note: the 12 sections already follow this flight sequence, but render the
+> planets/rocket as **flat-2D placeholders**. Upgrading them to **3D toon-shaded** is
+> the pending visual work — see `docs/design.md` §"Upgrade path" / §"Estado". Don't
+> start it without an explicit go-ahead.
+
+## Stack
+
+- **Next.js 16.2.7** (App Router) — newer than most training data; consult `node_modules/next/dist/docs/`.
+- **React 19.2.4** — Server Components by default; `'use client'` only on interactive islands.
+- **Tailwind CSS v4** — PostCSS-based (`@tailwindcss/postcss`), no `tailwind.config.js`; configure via `@theme` in CSS.
+- **TypeScript strict**, path alias `@/*` → `./src/*`.
+- Package manager: npm (`package-lock.json`).
+
+### Next 16 caveats (verify in docs before coding)
+
+- Request APIs are async: `cookies()`, `headers()`, `params`, `searchParams` must be `await`ed.
+- Prefer caching/`fetch` semantics as documented for 16; do not assume 13/14 behavior.
+- `next.config.ts` is TypeScript.
+
+## Architecture — Clean Architecture (3 layers)
+
+Reference: dev.to/behnamrhp "Stop Spaghetti Code: How Clean Architecture Saves Next.js Projects". Adapted with **manual DI** (factory composition, no tsyringe) and **full MVVM** presentation.
+
+**Dependency rule — strictly inward:** `app` (presentation) → `feature` (business) ; `bootstrap` wires them. `feature/domain` depends on **nothing** (framework-agnostic, no React/Next imports). `data` implements `domain` interfaces. Presentation reaches usecases only through DI factories in `bootstrap/di`.
+
+```
+src/
+├── app/                          # PRESENTATION (Next App Router + MVVM)
+│   ├── layout.tsx, globals.css
+│   └── <feature>/                # e.g. home/
+│       ├── page.tsx              # route entry (RSC) — calls controller, renders view/server
+│       ├── controllers/          # server-side: orchestrate usecases for the view
+│       ├── vm/                    # ViewModels — client UI state/logic (hooks)
+│       └── view/
+│           ├── server/           # server components (SSR, no 'use client')
+│           └── client/           # client islands ('use client')
+│               └── <component>/
+│                   ├── <component>.view.tsx
+│                   └── style/
+├── feature/                      # BUSINESS LOGIC (framework-agnostic)
+│   ├── core/<domain>/            # main business domains
+│   │   ├── domain/
+│   │   │   ├── entity/           # business objects + behavior (e.g. getFullName())
+│   │   │   ├── usecase/          # orchestrate business processes
+│   │   │   ├── i-repository/     # repository interfaces (contracts)
+│   │   │   └── failure/          # domain error types
+│   │   └── data/
+│   │       ├── repository/       # implements i-repository, talks to datasources
+│   │       └── mapper/           # DTO <-> entity translation
+│   ├── generic/                  # reusable cross-feature logic
+│   └── support/                  # helper logic
+└── bootstrap/                    # CONFIG + WIRING
+    ├── di/                       # manual factory composition (makeXUseCase)
+    ├── config/  (server/ client/)
+    ├── endpoint/                 # base URLs / API endpoints
+    ├── helper/
+    └── i18n/
+```
+
+### Dependency Injection — manual factories
+
+No DI library. `bootstrap/di` exposes `make*` factories that construct usecases with their concrete repositories. RSC/server-component friendly, zero decorators.
+
+```ts
+// src/bootstrap/di/example.di.ts
+import { GetThing } from '@/feature/core/thing/domain/usecase/get-thing.usecase'
+import { ThingRepository } from '@/feature/core/thing/data/repository/thing.repository'
+import { httpClient } from '@/bootstrap/config/server/http'
+
+export function makeGetThing() {
+  return new GetThing(new ThingRepository(httpClient))
+}
+```
+
+> **Static-content exception:** when a feature has no real business logic (its
+> "usecase" would be a pure forward to the repository), skip the usecase layer —
+> the factory returns the repository and the controller calls it directly. `home`
+> is such a case: `makeHomeRepository()` → `HomeRepository.getHome()`, no usecase.
+> Features with actual logic keep the `make<UseCase>` shape above.
+
+### SSR / data flow
+
+- `page.tsx` is a **Server Component**. It calls its **controller**, which invokes a usecase (or the repository directly, for static-content features) via a `make*` factory; data resolves server-side → SSR (and streaming where useful).
+- Render through `view/server`. Push interactivity into `view/client` islands; client UI state/logic lives in `vm/` hooks.
+- Never put `'use client'` at page/layout level — only on the smallest island that needs it.
+
+## Naming conventions
+
+- `*.usecase.ts`, `*.entity.ts`, `*.repository.ts`, `*.mapper.ts`, `i-*.repository.ts`, `*.di.ts`, `*.view.tsx`, `*.vm.ts`.
+- Domains under `feature/core|generic|support/<domain>/`.
+
+## Status
+
+Scaffold built. `src/app/` (App Router) + `feature/core/home` (domain/data) +
+`bootstrap/di` trees exist. The **Excelsior design system** lives self-contained at
+`src/excelsior/` (tokens, fonts, core components — see its `README.md`; meant to be
+extractable as `@accentio/excelsior`). The home route `/` renders the **"El viaje de
+crear"** storyboard (12 SSR section components + a client shell that owns the snap
+scroller). `next build` passes.
+
+Pending: `git init` (still not a git repo); the **3D toon-shaded render** of the
+storyboard's planets + rocket per `docs/design.md` (currently flat-2D placeholders).

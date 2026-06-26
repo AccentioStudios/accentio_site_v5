@@ -1,0 +1,21 @@
+/* ============================================================
+   Excelsior Design System — global stylesheet entry point
+   Accentio Studios · v1.0.0
+
+   Self-contained, export-ready. Consumers import THIS one file:
+       import '@accentio/excelsior/styles/excelsior.css'
+   It only @imports token + font files (no component CSS — components
+   ship their styles inline / via these CSS custom properties).
+
+   Dark (space-blue) is the primary theme: add class="dark" (or
+   data-theme="dark") on <html> to activate it.
+   ============================================================ */
+
+@import "./tokens/fonts.css";
+@import "./tokens/colors.css";
+@import "./tokens/typography.css";
+@import "./tokens/spacing.css";
+@import "./tokens/materials.css";
+@import "./tokens/effects.css";
+@import "./tokens/icons.css";
+@import "./tokens/base.css";

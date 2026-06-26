@@ -1,0 +1,54 @@
+/* ============================================================
+   Storyboard "El viaje de crear" — animations & scene helpers
+   Ported from the Excelsior hi-fi storyboard. Scoped utilities used
+   by the section server components + the interactive shell.
+   ============================================================ */
+
+/* service step reveal-on-scroll (driven by IntersectionObserver in the vm) */
+[data-svc] {
+  opacity: 0;
+  transform: translateY(56px);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+[data-svc].svc-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* hide the scroller's scrollbar */
+.scroller::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+/* ---- keyframes ---- */
+@keyframes spinslow { to { transform: rotate(360deg); } }
+@keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+@keyframes twinkle { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+@keyframes s2cross { 0% { transform: translateX(-360px) rotate(22deg); } 50% { transform: translateX(60px) rotate(30deg); } 100% { transform: translateX(-360px) rotate(22deg); } }
+@keyframes s3dive { 0% { transform: translateX(190px) rotate(-10deg); } 48% { transform: translateX(-140px) rotate(-22deg); } 100% { transform: translateX(190px) rotate(-10deg); } }
+@keyframes weave { 0%, 100% { transform: translate(0, 0) rotate(46deg); } 25% { transform: translate(-16px, 12px) rotate(39deg); } 50% { transform: translate(14px, -10px) rotate(52deg); } 75% { transform: translate(-10px, -14px) rotate(43deg); } }
+@keyframes s7sun { 0% { transform: translateY(46px) rotate(-90deg); } 50% { transform: translateY(-22px) rotate(-90deg); } 100% { transform: translateY(46px) rotate(-90deg); } }
+@keyframes s8pass { 0% { transform: translateX(-12vw) rotate(72deg); } 100% { transform: translateX(108vw) rotate(72deg); } }
+@keyframes landbob { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(-7px); } }
+@keyframes hudblink { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+@keyframes hudsweep { 0% { transform: translateY(0); } 100% { transform: translateY(190px); } }
+@keyframes driftstar { 0% { transform: translateY(-20px); } 100% { transform: translateY(30px); } }
+@keyframes needle { 0%, 100% { transform: rotate(-32deg); } 50% { transform: rotate(40deg); } }
+
+/* starfield texture */
+.stars {
+  background-image:
+    radial-gradient(1.4px 1.4px at 20% 30%, #fff, transparent),
+    radial-gradient(1.4px 1.4px at 70% 60%, #cdd3ff, transparent),
+    radial-gradient(1px 1px at 40% 80%, #fff, transparent),
+    radial-gradient(1px 1px at 85% 25%, #fff, transparent),
+    radial-gradient(1.6px 1.6px at 55% 15%, #89d4f0, transparent),
+    radial-gradient(1px 1px at 12% 70%, #fff, transparent),
+    radial-gradient(1.2px 1.2px at 90% 80%, #fff, transparent),
+    radial-gradient(1px 1px at 30% 50%, #cdd3ff, transparent);
+  background-repeat: no-repeat;
+}

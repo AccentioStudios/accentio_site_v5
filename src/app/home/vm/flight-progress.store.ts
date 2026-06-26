@@ -1,0 +1,190 @@
+/**
+ * Flight progress store — module-level singleton (no React state).
+ *
+ * The space canvas reads `getProgress()` inside R3F's `useFrame` every frame to
+ * drive the rocket, so this must be cheap and must NOT cause React re-renders.
+ * Progress is reported in **slide-space** (0 .. count-1), measured from the DOM
+ * because slides have unequal heights (S7 is several screens tall) — equal
+ * scroll fractions would desync the rocket from the snap points.
+ *
+ * Source of scroll is the `.scroller` element (the page body has
+ * `overflow:hidden`), so we read `scroller.scrollTop`, never `window.scrollY`.
+ */
+
+let scroller: HTMLElement | null = null;
+/** Absolute scrollTop at which each `[data-slide]` top reaches the scroller top. */
+let tops: number[] = [];
+/** Dev tuning: when set, getProgress() returns this fixed slide instead of scroll. */
+let override: number | null = null;
+/** Dev tuning: rocket catch-up damping factor (higher = snappier). */
+let damp = 6;
+
+// --- dev tune mode (slider keyframe authoring) ---
+export interface TuneState {
+  active: boolean;
+  slide: number;
+  /** Whether the scroller stays on top (covering the canvas + eating the mouse). */
+  scrollerTop: boolean;
+}
+/** Rocket transform authored by the tuner sliders (applied instantly in tune mode). */
+export interface TuneTransform {
+  pos: [number, number, number];
+  rot: [number, number, number]; // radians
+  scale: number;
+}
+let tune: TuneState = { active: false, slide: 0, scrollerTop: true };
+let tuneT: TuneTransform = { pos: [0, 0, 0], rot: [0, 0, 0], scale: 1 };
+/** Live camera read back from OrbitControls while tuning (for camPos/camLook). */
+let camRead: { pos: [number, number, number]; look: [number, number, number] } = {
+  pos: [0, 0.6, 6],
+  look: [0, 0, 0],
+};
+/** One-shot request to move the orbit camera (load slide). Consumed by the driver. */
+let camLoadReq: { pos: [number, number, number]; look: [number, number, number] } | null = null;
+
+// drag-gizmo authoring
+export type TuneMode = "translate" | "rotate" | "scale";
+/** Gizmo target: -1 = rocket, >= 0 = planet index. */
+let tuneTarget = -1;
+let tuneMode: TuneMode = "translate";
+/** Bumped whenever the sliders author a transform (driver applies once per bump). */
+let tuneVersion = 0;
+/** Live rocket transform read back from the scene (radians) — drives the readout box. */
+let rocketRead: TuneTransform = { pos: [0, 0, 0], rot: [0, 0, 0], scale: 1 };
+/** Live selected-planet read back (position + effective radius). */
+let planetRead: { idx: number; pos: [number, number, number]; radius: number } = {
+  idx: -1,
+  pos: [0, 0, 0],
+  radius: 1,
+};
+const tuneListeners = new Set<() => void>();
+
+function clamp01(n: number): number {
+  return n < 0 ? 0 : n > 1 ? 1 : n;
+}
+
+/** Recompute the slide tops. Call after mount, on resize, and on layout shifts. */
+function measure(): void {
+  if (!scroller) {
+    tops = [];
+    return;
+  }
+  const scTop = scroller.getBoundingClientRect().top;
+  const slides = Array.from(scroller.querySelectorAll<HTMLElement>("[data-slide]"));
+  // Same formula `go(i)` uses: position is independent of the current scrollTop.
+  tops = slides.map((s) => s.getBoundingClientRect().top - scTop + scroller!.scrollTop);
+}
+
+export const flight = {
+  /** Wire the scroller element (called from the storyboard viewmodel's callback ref). */
+  register(el: HTMLElement | null): void {
+    scroller = el;
+    measure();
+    // Re-measure after layout settles (fonts, async content) on the next frame.
+    if (el && typeof requestAnimationFrame !== "undefined") {
+      requestAnimationFrame(measure);
+    }
+  },
+
+  measure,
+
+  /** Number of slides currently measured. */
+  getCount(): number {
+    return tops.length;
+  },
+
+  /** Continuous progress in slide-space: 0 = slide 0 top, 1 = slide 1 top, … */
+  getProgress(): number {
+    if (tune.active) return tune.slide; // park planets/env on the tuned slide
+    if (override !== null) return override;
+    if (!scroller || tops.length === 0) return 0;
+    const y = scroller.scrollTop;
+    let i = 0;
+    while (i < tops.length - 1 && y >= tops[i + 1]) i++;
+    const next = i < tops.length - 1 ? tops[i + 1] : scroller.scrollHeight;
+    const span = next - tops[i] || 1;
+    return i + clamp01((y - tops[i]) / span);
+  },
+
+  // --- dev tuning (FlightTuner leva panel) ---
+  setOverride(n: number | null): void {
+    override = n;
+  },
+  setDamp(d: number): void {
+    damp = d;
+  },
+  getDamp(): number {
+    return damp;
+  },
+
+  // --- dev tune mode ---
+  setTune(patch: Partial<TuneState>): void {
+    tune = { ...tune, ...patch };
+    tuneListeners.forEach((l) => l());
+  },
+  getTune(): TuneState {
+    return tune;
+  },
+  subscribeTune(l: () => void): () => void {
+    tuneListeners.add(l);
+    return () => tuneListeners.delete(l);
+  },
+  /** Tuner sliders write the authored transform here; the driver applies it (once per bump). */
+  setTuneTransform(t: TuneTransform): void {
+    tuneT = t;
+    tuneVersion++;
+  },
+  getTuneTransform(): TuneTransform {
+    return tuneT;
+  },
+  getTuneVersion(): number {
+    return tuneVersion;
+  },
+
+  // --- gizmo target / mode ---
+  setTuneTarget(n: number): void {
+    tuneTarget = n;
+    tuneListeners.forEach((l) => l());
+  },
+  getTuneTarget(): number {
+    return tuneTarget;
+  },
+  setTuneMode(m: TuneMode): void {
+    tuneMode = m;
+    tuneListeners.forEach((l) => l());
+  },
+  getTuneMode(): TuneMode {
+    return tuneMode;
+  },
+
+  // --- live readouts (published by the scene each frame) ---
+  setRocketReadout(t: TuneTransform): void {
+    rocketRead = t;
+  },
+  getRocketReadout(): TuneTransform {
+    return rocketRead;
+  },
+  setPlanetReadout(idx: number, pos: [number, number, number], radius: number): void {
+    planetRead = { idx, pos, radius };
+  },
+  getPlanetReadout(): { idx: number; pos: [number, number, number]; radius: number } {
+    return planetRead;
+  },
+  /** Driver publishes the live orbit camera while tuning. */
+  setCamReadout(pos: [number, number, number], look: [number, number, number]): void {
+    camRead = { pos, look };
+  },
+  getCamReadout(): { pos: [number, number, number]; look: [number, number, number] } {
+    return camRead;
+  },
+  /** Tuner requests the orbit camera jump to this pose (load slide). */
+  loadCamera(pos: [number, number, number], look: [number, number, number]): void {
+    camLoadReq = { pos, look };
+  },
+  /** Driver pulls + clears a pending camera move (returns null if none). */
+  consumeCamLoad(): { pos: [number, number, number]; look: [number, number, number] } | null {
+    const r = camLoadReq;
+    camLoadReq = null;
+    return r;
+  },
+};

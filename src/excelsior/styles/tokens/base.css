@@ -1,0 +1,41 @@
+/* ============================================================
+   Excelsior — Base element styles
+   Applies the semantic tokens to bare HTML so plain pages and
+   specimen cards look on-brand without component classes.
+   Scope these under a wrapper if you don't want global resets.
+   ============================================================ */
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-headline);
+  font-weight: var(--weight-semibold);
+  font-optical-sizing: auto;
+  color: var(--foreground);
+  margin: 0 0 0.4em;
+  text-wrap: balance;
+}
+h1 { font-size: var(--text-h3-size); line-height: var(--text-h3-lh); font-weight: var(--weight-light); letter-spacing: var(--tracking-tight); }
+h2 { font-size: var(--text-h4-size); line-height: var(--text-h4-lh); font-weight: var(--weight-semibold); }
+h3 { font-size: var(--text-h5-size); line-height: var(--text-h5-lh); font-weight: var(--weight-medium); }
+h4 { font-size: var(--text-h6-size); line-height: var(--text-h6-lh); font-weight: var(--weight-medium); }
+
+p { margin: 0 0 1em; text-wrap: pretty; }
+
+code, pre, kbd { font-family: var(--font-mono); }
+
+/* Eyebrow / overline helper */
+.ex-overline {
+  font-family: var(--font-headline);
+  font-size: var(--text-overline-size);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  font-weight: var(--weight-semibold);
+  color: var(--muted-foreground);
+}
+
+/* Brand gradient text helper */
+.ex-gradient-text {
+  background: var(--gradient-indigo);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}

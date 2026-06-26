@@ -1,0 +1,10 @@
+/* Excelsior — Avatar */
+
+.ex-avatar {
+  display: inline-block;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid var(--ring);
+  background: var(--secondary);
+  flex: none;
+}

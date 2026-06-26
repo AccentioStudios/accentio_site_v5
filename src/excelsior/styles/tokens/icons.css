@@ -1,0 +1,177 @@
+/* ============================================================
+   Excelsior — Icon font classes (~150 glyphs)
+   The @font-face for 'Excelsior-Icons' lives in tokens/fonts.css.
+   Usage:  <i class="ex-rocket-icon"></i>
+   ============================================================ */
+
+[class$="-icon"],
+[class*="-icon "] {
+  /* use !important to prevent issues with browser extensions that change fonts */
+  font-family: 'Excelsior-Icons' !important;
+  speak: never;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+
+  /* Enable Ligatures ================ */
+  letter-spacing: 0;
+  -webkit-font-feature-settings: "liga";
+  -moz-font-feature-settings: "liga=1";
+  -moz-font-feature-settings: "liga";
+  -ms-font-feature-settings: "liga" 1;
+  font-feature-settings: "liga";
+  -webkit-font-variant-ligatures: discretionary-ligatures;
+  font-variant-ligatures: discretionary-ligatures;
+
+  /* Better Font Rendering =========== */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.ex-terminal-02-icon:before { content: "\e918"; }
+.ex-chats-icon:before { content: "\e94f"; }
+.ex-at-sign-icon:before { content: "\1f32b"; }
+.ex-bank-icon:before { content: "\e950"; }
+.ex-book-closed-icon:before { content: "\e951"; }
+.ex-bookmark-add-icon:before { content: "\e952"; }
+.ex-bookmark-minus-icon:before { content: "\e953"; }
+.ex-book-open-icon:before { content: "\e954"; }
+.ex-briefcase-icon:before { content: "\e955"; }
+.ex-calculator-icon:before { content: "\e956"; }
+.ex-camera-icon:before { content: "\e957"; }
+.ex-certificate-icon:before { content: "\e958"; }
+.ex-chevron-up-icon:before { content: "\e959"; }
+.ex-chevron-up-double-icon:before { content: "\e95a"; }
+.ex-cube-icon:before { content: "\e95b"; }
+.ex-dataflow-icon:before { content: "\e95c"; }
+.ex-divider-icon:before { content: "\e95d"; }
+.ex-edit-icon:before { content: "\e95e"; }
+.ex-edit-02-icon:before { content: "\e95f"; }
+.ex-eye-off-icon:before { content: "\e960"; }
+.ex-face-id-icon:before { content: "\e961"; }
+.ex-filter-funnel-icon:before { content: "\e962"; }
+.ex-flip-backward-icon:before { content: "\e963"; }
+.ex-folder-icon:before { content: "\e964"; }
+.ex-git-branch-icon:before { content: "\e965"; }
+.ex-glasses-icon:before { content: "\e966"; }
+.ex-graduation-hat-icon:before { content: "\e967"; }
+.ex-help-circle-icon:before { content: "\e968"; }
+.ex-home-icon:before { content: "\e969"; }
+.ex-home-02-icon:before { content: "\e96a"; }
+.ex-info-circle-icon:before { content: "\e96b"; }
+.ex-layout-bottom-icon:before { content: "\e96c"; }
+.ex-layout-left-icon:before { content: "\e96d"; }
+.ex-link-broken-icon:before { content: "\e96e"; }
+.ex-lock-icon:before { content: "\e96f"; }
+.ex-lock-unlocked-icon:before { content: "\e970"; }
+.ex-log-in-icon:before { content: "\e971"; }
+.ex-log-out-icon:before { content: "\e972"; }
+.ex-map-icon:before { content: "\e973"; }
+.ex-minus-icon:before { content: "\e974"; }
+.ex-package-icon:before { content: "\e975"; }
+.ex-package-minus-icon:before { content: "\e976"; }
+.ex-package-plus-icon:before { content: "\e977"; }
+.ex-pin-icon:before { content: "\e978"; }
+.ex-play-icon:before { content: "\e979"; }
+.ex-puzzle-icon:before { content: "\e97a"; }
+.ex-search-icon:before { content: "\e97b"; }
+.ex-settings-02-icon:before { content: "\e97c"; }
+.ex-share-icon:before { content: "\e97d"; }
+.ex-share-02-icon:before { content: "\e97e"; }
+.ex-shield-off-icon:before { content: "\e97f"; }
+.ex-shield-tick-icon:before { content: "\e980"; }
+.ex-shopping-bag-icon:before { content: "\e981"; }
+.ex-shopping-cart-icon:before { content: "\e982"; }
+.ex-slash-divider-icon:before { content: "\e983"; }
+.ex-speedometer-icon:before { content: "\e984"; }
+.ex-stop-icon:before { content: "\e985"; }
+.ex-tag-icon:before { content: "\e986"; }
+.ex-target-02-icon:before { content: "\e987"; }
+.ex-terminal-icon:before { content: "\e988"; }
+.ex-toggle-left-icon:before { content: "\e989"; }
+.ex-tool-icon:before { content: "\e98a"; }
+.ex-trophy-icon:before { content: "\e98b"; }
+.ex-zap-icon:before { content: "\e98c"; }
+.ex-zoom-in-icon:before { content: "\e98d"; }
+.ex-zoom-out-icon:before { content: "\e98e"; }
+.ex-calendar-plus-icon:before { content: "\e94a"; }
+.ex-laptop-icon:before { content: "\e94b"; }
+.ex-microphone-icon:before { content: "\e94c"; }
+.ex-refresh-icon:before { content: "\e94d"; }
+.ex-video-recorder-icon:before { content: "\e94e"; }
+.ex-accentio-icon:before { content: "\e900"; }
+.ex-ai-agent-icon:before { content: "\e901"; }
+.ex-asterisk-icon:before { content: "\e902"; }
+.ex-atom-icon:before { content: "\e903"; }
+.ex-bank-note-icon:before { content: "\e904"; }
+.ex-bar-line-chart-icon:before { content: "\e905"; }
+.ex-building-icon:before { content: "\e906"; }
+.ex-bus-icon:before { content: "\e907"; }
+.ex-calendar-icon:before { content: "\e908"; }
+.ex-car-icon:before { content: "\e909"; }
+.ex-check-icon:before { content: "\e90a"; }
+.ex-check-circle-icon:before { content: "\e90b"; }
+.ex-chevron-down-icon:before { content: "\e90c"; }
+.ex-chevron-left-icon:before { content: "\e90d"; }
+.ex-chevron-left-double-icon:before { content: "\e90e"; }
+.ex-chevron-right-icon:before { content: "\e90f"; }
+.ex-chevron-right-double-icon:before { content: "\e910"; }
+.ex-clock-icon:before { content: "\e911"; }
+.ex-users-icon:before { content: "\e912"; }
+.ex-copy-icon:before { content: "\e913"; }
+.ex-credit-card-icon:before { content: "\e914"; }
+.ex-dots-arrage-icon:before { content: "\e915"; }
+.ex-dots-vertical-icon:before { content: "\e916"; }
+.ex-download-icon:before { content: "\e917"; }
+.ex-exa-icon:before { content: "\e98f"; }
+.ex-eye-icon:before { content: "\e919"; }
+.ex-file-icon:before { content: "\e91a"; }
+.ex-file-plus-icon:before { content: "\e91b"; }
+.ex-fingerprint-icon:before { content: "\e91c"; }
+.ex-flag-icon:before { content: "\e91d"; }
+.ex-flip-forward-icon:before { content: "\e91e"; }
+.ex-grid-icon:before { content: "\e91f"; }
+.ex-heart-icon:before { content: "\e920"; }
+.ex-hubspot-icon:before { content: "\e921"; }
+.ex-inbox-icon:before { content: "\e922"; }
+.ex-issue-icon:before { content: "\e923"; }
+.ex-key-icon:before { content: "\e924"; }
+.ex-key-shield-icon:before { content: "\e925"; }
+.ex-layout-right-icon:before { content: "\e926"; }
+.ex-link-external-icon:before { content: "\e927"; }
+.ex-mail-icon:before { content: "\e928"; }
+.ex-mark-icon:before { content: "\e929"; }
+.ex-marker-pin-icon:before { content: "\e92a"; }
+.ex-message-icon:before { content: "\e92b"; }
+.ex-message-question-icon:before { content: "\e92c"; }
+.ex-motocycle-icon:before { content: "\e92d"; }
+.ex-notification-box-icon:before { content: "\e92e"; }
+.ex-paperclip-icon:before { content: "\e92f"; }
+.ex-pass-icon:before { content: "\e930"; }
+.ex-phone-icon:before { content: "\e931"; }
+.ex-plus-icon:before { content: "\e932"; }
+.ex-project-icon:before { content: "\e933"; }
+.ex-rocket-icon:before { content: "\e934"; }
+.ex-route-icon:before { content: "\e935"; }
+.ex-rss-icon:before { content: "\e936"; }
+.ex-scan-icon:before { content: "\e937"; }
+.ex-send-icon:before { content: "\e938"; }
+.ex-settings-icon:before { content: "\e939"; }
+.ex-shield-icon:before { content: "\e93a"; }
+.ex-slash-circle-icon:before { content: "\e93b"; }
+.ex-small-check-icon:before { content: "\e93c"; }
+.ex-star-icon:before { content: "\e93d"; }
+.ex-star-02-icon:before { content: "\e93e"; }
+.ex-stars-icon:before { content: "\e93f"; }
+.ex-support-icon:before { content: "\e940"; }
+.ex-target-icon:before { content: "\e941"; }
+.ex-thumbs-down-icon:before { content: "\e942"; }
+.ex-thumbs-up-icon:before { content: "\e943"; }
+.ex-toggle-icon:before { content: "\e944"; }
+.ex-trash-icon:before { content: "\e945"; }
+.ex-upload-icon:before { content: "\e946"; }
+.ex-user-icon:before { content: "\e947"; }
+.ex-users-plus-icon:before { content: "\e948"; }
+.ex-x-icon:before { content: "\e949"; }
