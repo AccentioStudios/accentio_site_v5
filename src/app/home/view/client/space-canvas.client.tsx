@@ -6,6 +6,7 @@ import { OrbitControls } from "@react-three/drei";
 import { StarField } from "./three/star-field";
 import { PlanetField } from "./three/planet-field";
 import { RocketDriver } from "./three/rocket-driver";
+import { Sun } from "./three/sun";
 import { flight } from "../../vm/flight-progress.store";
 
 /** Base space background color (matches the brand space-blue). */
@@ -39,7 +40,7 @@ export function SpaceCanvas() {
         <color attach="background" args={[SPACE_BG]} />
         <ambientLight intensity={1.5} />
         <directionalLight position={[4, 6, 5]} intensity={0} castShadow />
-        <directionalLight position={[-5, 2, -4]} intensity={4} />
+        <Sun />
         <StarField />
         <Suspense fallback={null}>
           <PlanetField />

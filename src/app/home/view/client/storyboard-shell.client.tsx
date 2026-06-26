@@ -5,6 +5,8 @@ import dynamic from "next/dynamic";
 import type { NavItem } from "@/feature/core/home/domain/entity/home.entity";
 import { useStoryboard } from "../../vm/use-storyboard.vm";
 import { StoryboardProvider } from "./storyboard-context";
+import { CockpitFrame } from "./cockpit-frame";
+import { HeroScrollHint } from "./hero-launch.client";
 import "../style/storyboard.css";
 
 // 3D space scene is browser-only (WebGL/three) — never render it during SSR.
@@ -41,6 +43,12 @@ export function StoryboardShell({ nav, dotLabels, children }: StoryboardShellPro
         {/* ===== 3D SPACE SCENE (fixed background, z0) ===== */}
         <SpaceCanvas />
         <FlightTuner />
+
+        {/* ===== GLOBAL COCKPIT FRAME (windshield vignette over every slide) ===== */}
+        <CockpitFrame />
+
+        {/* scroll-to-start hint — above the vignette; fades out when leaving S1 */}
+        <HeroScrollHint visible={idx === 0} />
 
         {/* ===== HEADER PROGRESSIVE BLUR BACKDROP ===== */}
         <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 140, zIndex: 35, pointerEvents: "none" }}>

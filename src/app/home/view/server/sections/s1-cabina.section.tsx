@@ -1,4 +1,4 @@
-import { HeroCta, HeroScrollHint } from "../../client/hero-launch.client";
+import { HeroCta } from "../../client/hero-launch.client";
 
 /**
  * S1 · Cabina · pre-despegue (HUD cockpit hero) — the < 4s read.
@@ -10,17 +10,10 @@ export function S1Cabina() {
       data-slide
       style={{ height: "100vh", minHeight: 540, scrollSnapAlign: "start", position: "relative", display: "flex", flexDirection: "column", padding: 0, background: "transparent", overflow: "hidden" }}
     >
-      {/* WINDSHIELD (fills remaining space; the 3D space scene shows through) */}
+      {/* WINDSHIELD (fills remaining space; the 3D space scene shows through).
+          The canopy vignette is now a GLOBAL overlay (see <CockpitFrame/>). */}
       <div style={{ position: "relative", flex: 1, minHeight: 0, overflow: "hidden" }}>
-        {/* cockpit canopy frame */}
-        <div style={{ position: "absolute", inset: 0, pointerEvents: "none", zIndex: 2 }}>
-          <div style={{ position: "absolute", top: 0, bottom: 0, left: 0, width: "clamp(18px,4vw,52px)", background: "linear-gradient(90deg,#161b32,rgba(22,27,50,0))", borderRight: "1.5px solid rgba(137,212,240,.3)" }} />
-          <div style={{ position: "absolute", top: 0, bottom: 0, right: 0, width: "clamp(18px,4vw,52px)", background: "linear-gradient(270deg,#161b32,rgba(22,27,50,0))", borderLeft: "1.5px solid rgba(137,212,240,.3)" }} />
-          <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 42, background: "linear-gradient(180deg,#11152a,rgba(17,21,42,0))" }} />
-          <div style={{ position: "absolute", inset: 0, boxShadow: "inset 0 0 140px 26px rgba(7,6,15,.7)" }} />
-        </div>
-
-        {/* HUD · telemetry (top-left, dim) */}
+        {/* HUD · telemetry (top-left, dim) — stays in S1 only */}
         <div style={{ position: "absolute", top: 66, left: "clamp(30px,6vw,76px)", whiteSpace: "nowrap", fontFamily: "'Inter',sans-serif", fontSize: 10.5, letterSpacing: 1, color: "rgba(69,214,206,.7)", lineHeight: 1.95, zIndex: 5 }}>
           <div>ALT{"  "}00.0 KM</div>
           <div>VEL{"  "}0000 M/S</div>
@@ -48,9 +41,6 @@ export function S1Cabina() {
           </p>
           <HeroCta />
         </div>
-
-        {/* scroll-to-start indicator near horizon */}
-        <HeroScrollHint />
       </div>
     </section>
   );

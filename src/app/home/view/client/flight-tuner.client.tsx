@@ -3,7 +3,17 @@
 import { useEffect, useRef, useState } from "react";
 import { useControls, button } from "leva";
 import { flight, type TuneMode, type TuneTransform } from "../../vm/flight-progress.store";
-import { FLIGHT, PLANETS } from "./three/flight-keyframes";
+import {
+  FLIGHT,
+  PLANETS,
+  getRocketKeyframe,
+  setRocketKeyframe,
+  getSunKeyframe,
+  setSunKeyframe,
+  getPlanetKeyframe,
+  setPlanetKeyframe,
+  getPlanetColor,
+} from "./three/flight-keyframes";
 
 const DEG = 180 / Math.PI;
 const RAD = Math.PI / 180;
@@ -20,14 +30,18 @@ interface SliderVals {
 
 type Vec3 = [number, number, number];
 
-// target select: rocket (-1) + each placeholder planet
-const TARGETS: Record<string, number> = { rocket: -1 };
-PLANETS.forEach((p, i) => {
-  TARGETS[`planet ${i} (S${p.slide + 1})`] = i;
+// target select: rocket (-1) + sun (-2) + each placeholder planet
+const TARGETS: Record<string, number> = { rocket: -1, sun: -2 };
+PLANETS.forEach((_, i) => {
+  TARGETS[`planet ${i}`] = i;
 });
 
 const f2 = (n: number) => n.toFixed(2);
 const f3 = (n: number) => n.toFixed(3);
+
+/** The slide currently under the scroll (= the rocket keyframe being edited). */
+const activeSlide = () =>
+  Math.max(0, Math.min(Math.round(flight.getProgress()), FLIGHT.length - 1));
 
 function copyText(s: string) {
   if (typeof navigator !== "undefined" && navigator.clipboard) navigator.clipboard.writeText(s);
@@ -35,23 +49,30 @@ function copyText(s: string) {
   console.log(s);
 }
 
-/** Rocket keyframe line from a live transform (rotation is radians). */
-function rocketLine(t: TuneTransform, slide: number): string {
+/** Rocket keyframe line from a live transform (rotation is radians). Just the
+ * coordinates — no slide context (the copier's slide guess wasn't reliable). */
+function rocketLine(t: TuneTransform): string {
   return (
-    `// S${slide + 1}   rot°: [${Math.round(t.rot[0] * DEG)}, ${Math.round(t.rot[1] * DEG)}, ${Math.round(t.rot[2] * DEG)}]\n` +
+    `// Rocket\n` +
     `{ pos: [${f2(t.pos[0])}, ${f2(t.pos[1])}, ${f2(t.pos[2])}], ` +
     `rot: [${f3(t.rot[0])}, ${f3(t.rot[1])}, ${f3(t.rot[2])}], scale: ${f2(t.scale)} },`
   );
 }
 
-/** Planet def line from a live planet read. */
-function planetLine(pr: { idx: number; pos: Vec3; radius: number }): string {
-  if (pr.idx < 0 || pr.idx >= PLANETS.length) return "// (sin planeta seleccionado)";
-  const def = PLANETS[pr.idx];
+/** Planet line for planet `p` at the current slide — position / scale / color. */
+function planetLine(p: number, kf: { position: Vec3; scale: number }): string {
+  if (p < 0 || p >= PLANETS.length) return "// (sin planeta seleccionado)";
   return (
-    `// planet ${pr.idx} (S${def.slide + 1})\n` +
-    `{ slide: ${def.slide}, position: [${f2(pr.pos[0])}, ${f2(pr.pos[1])}, ${f2(pr.pos[2])}], ` +
-    `radius: ${f2(pr.radius)}, color: "${def.color}" },`
+    `// planet ${p}\n` +
+    `{ position: [${f2(kf.position[0])}, ${f2(kf.position[1])}, ${f2(kf.position[2])}], ` +
+    `scale: ${f2(kf.scale)}, color: "${getPlanetColor(p)}" },`
+  );
+}
+
+function sunLine(s: { position: Vec3; scale: number }): string {
+  return (
+    `// Sol\n` +
+    `{ position: [${f2(s.position[0])}, ${f2(s.position[1])}, ${f2(s.position[2])}], scale: ${f2(s.scale)} },`
   );
 }
 
@@ -63,28 +84,67 @@ function camLine(cam: { pos: Vec3; look: Vec3 }): string {
 /**
  * Dev-only flight tuner.
  *
- * `tune mode` ON. `scroller encima` OFF → the canvas comes to the front so you
- * can drag. Pick a `target` (rocket or a planet) and a `gizmo` mode; drag the
- * gizmo in the scene, orbit with empty-space drag. Rocket also has numeric
- * sliders. The bottom-left box shows the paste-ready line for the current
- * target; `copy` / `copy cam` / `copy planet` put it on the clipboard.
+ * One set of pos/rot/scale sliders drives whatever `target` selects (the rocket
+ * or a planet). `tune mode` ON:
+ * - `scroller encima` ON  → the scene flies with the scroll; the sliders edit the
+ *   keyframe of the slide you're scrolled to (they reload as you scroll), and
+ *   planet edits go to the selected planet's def. `ir a slide` jumps the scroller.
+ * - `scroller encima` OFF → the canvas comes to the front: orbit the camera with
+ *   the mouse and drag the gizmo; the sliders still work.
+ * The bottom-left box shows the paste-ready line; `copy` / `copy cam` / `copy
+ * planet` put it on the clipboard.
  */
 export function FlightTuner() {
   const setRef = useRef<((v: Partial<SliderVals>) => void) | null>(null);
-  const slideRef = useRef(0);
+  const targetRef = useRef(-1);
+  /** Slide currently being edited (tracks the scroll). */
+  const activeRef = useRef(0);
+  /** Was tune already active last render (to tell tune-on from a target switch). */
+  const prevTuneRef = useRef(false);
 
-  const loadIntoSliders = (i: number) => {
-    const kf = FLIGHT[Math.max(0, Math.min(i, FLIGHT.length - 1))];
+  const setRocketSliders = (pos: readonly number[], rotRad: readonly number[], scale: number) =>
     setRef.current?.({
-      posX: +kf.pos[0].toFixed(2),
-      posY: +kf.pos[1].toFixed(2),
-      posZ: +kf.pos[2].toFixed(2),
-      rotX: Math.round(kf.rot[0] * DEG),
-      rotY: Math.round(kf.rot[1] * DEG),
-      rotZ: Math.round(kf.rot[2] * DEG),
-      scale: kf.scale < 0.05 ? 0.6 : +kf.scale.toFixed(2),
+      posX: +pos[0].toFixed(2),
+      posY: +pos[1].toFixed(2),
+      posZ: +pos[2].toFixed(2),
+      rotX: Math.round(rotRad[0] * DEG),
+      rotY: Math.round(rotRad[1] * DEG),
+      rotZ: Math.round(rotRad[2] * DEG),
+      scale: scale < 0.05 ? 0.6 : +scale.toFixed(2),
     });
-    flight.loadCamera(kf.camPos ?? [0, 0.6, 6], kf.camLook ?? [0, 0, 0]);
+
+  const setPlanetSliders = (pos: readonly number[], scale: number) =>
+    setRef.current?.({
+      posX: +pos[0].toFixed(2),
+      posY: +pos[1].toFixed(2),
+      posZ: +pos[2].toFixed(2),
+      scale: +scale.toFixed(2), // the shared `scale` slider = the planet size
+    });
+
+  // Target switch: show the target's CURRENT pose (rocket = live readout, planet
+  // = live def). Moves nothing, touches no camera — so you can author several
+  // objects on the same slide.
+  const loadTargetCurrent = (tgt: number) => {
+    if (tgt === -1) {
+      const r = flight.getRocketReadout();
+      setRocketSliders(r.pos, r.rot, r.scale);
+    } else if (tgt === -2) {
+      const s = getSunKeyframe(activeRef.current);
+      setPlanetSliders(s.position, s.scale); // sun = position + scale (no rotation)
+    } else {
+      const pl = getPlanetKeyframe(tgt, activeRef.current);
+      setPlanetSliders(pl.position, pl.scale);
+    }
+  };
+
+  // Slide navigation (rocket): load that slide's keyframe; reframe the orbit
+  // camera only when the canvas is on top.
+  const loadSlide = (s: number) => {
+    const kf = getRocketKeyframe(s);
+    setRocketSliders(kf.pos, kf.rot, kf.scale);
+    if (!flight.getTune().scrollerTop) {
+      flight.loadCamera(kf.camPos ?? [0, 0.6, 6], kf.camLook ?? [0, 0, 0]);
+    }
   };
 
   const [
@@ -95,27 +155,37 @@ export function FlightTuner() {
     scroller: { value: true, label: "scroller encima" },
     target: { value: -1, options: TARGETS },
     gizmo: { value: "translate", options: ["translate", "rotate", "scale"] },
-    slide: { value: 0, min: 0, max: 11, step: 1 },
+    slide: { value: 0, min: 0, max: 11, step: 1, label: "ir a slide" },
     posX: { value: 0, min: -10, max: 10, step: 0.05 },
     posY: { value: 0, min: -10, max: 10, step: 0.05 },
     posZ: { value: 0, min: -10, max: 10, step: 0.05 },
-    rotX: { value: 0, min: -180, max: 180, step: 1, label: "rotX°" },
-    rotY: { value: 0, min: -180, max: 180, step: 1, label: "rotY°" },
-    rotZ: { value: 0, min: -180, max: 180, step: 1, label: "rotZ°" },
-    scale: { value: 1, min: 0, max: 5, step: 0.05 },
-    loadSlide: button(() => loadIntoSliders(slideRef.current)),
-    copy: button(() => copyText(rocketLine(flight.getRocketReadout(), slideRef.current))),
-    "copy cam": button(() => copyText(camLine(flight.getCamReadout()))),
-    "copy planet": button(() => copyText(planetLine(flight.getPlanetReadout()))),
+    rotX: { value: 0, min: -180, max: 180, step: 1, label: "rotX° (cohete)" },
+    rotY: { value: 0, min: -180, max: 180, step: 1, label: "rotY° (cohete)" },
+    rotZ: { value: 0, min: -180, max: 180, step: 1, label: "rotZ° (cohete)" },
+    scale: { value: 1, min: 0, max: 6, step: 0.05, label: "scale / radio" },
+    loadSlide: button(() =>
+      targetRef.current === -1 ? loadSlide(activeRef.current) : loadTargetCurrent(targetRef.current),
+    ),
+    copy: button(() => copyText(rocketLine(flight.getRocketReadout()))),
+    "copy cam": button(() => copyText(`// Camara\n${camLine(flight.getCamReadout())}`)),
+    "copy planet": button(() =>
+      copyText(planetLine(targetRef.current, getPlanetKeyframe(targetRef.current, activeRef.current))),
+    ),
+    "copy sun": button(() => copyText(sunLine(getSunKeyframe(activeRef.current)))),
     damp: { value: 6, min: 1, max: 20, step: 0.5 },
   }));
 
   setRef.current = set as (v: Partial<SliderVals>) => void;
-  slideRef.current = slide;
+  targetRef.current = target;
 
   useEffect(() => {
     flight.setTune({ active: tune, slide, scrollerTop: scroller });
   }, [tune, slide, scroller]);
+
+  // `ir a slide` jumps the scroller there (free-scroll still previews the flight)
+  useEffect(() => {
+    if (tune && scroller) flight.scrollToSlide(slide);
+  }, [slide, tune, scroller]);
 
   useEffect(() => {
     flight.setTuneTarget(target);
@@ -125,24 +195,54 @@ export function FlightTuner() {
     flight.setTuneMode(gizmo as TuneMode);
   }, [gizmo]);
 
+  // Seed the sliders. On tune-on use the slide keyframe (the live readout isn't
+  // ready yet); on a later target switch use the target's current pose so it
+  // doesn't reset the scene.
   useEffect(() => {
-    if (tune) loadIntoSliders(slide);
+    if (!tune) {
+      prevTuneRef.current = false;
+      return;
+    }
+    const justActivated = !prevTuneRef.current;
+    prevTuneRef.current = true;
+    if (justActivated) {
+      activeRef.current = activeSlide();
+      if (target === -1) loadSlide(activeRef.current);
+      else loadTargetCurrent(target);
+    } else {
+      loadTargetCurrent(target);
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [tune, slide]);
+  }, [tune, target]);
 
+  // sliders → live keyframe of the scrolled slide, for whatever is targeted.
+  // Rocket also feeds setTuneTransform (the canvas-on-top gizmo path).
   useEffect(() => {
-    flight.setTuneTransform({
-      pos: [posX, posY, posZ],
-      rot: [rotX * RAD, rotY * RAD, rotZ * RAD],
-      scale,
-    });
+    if (!tune) return;
+    if (target === -1) {
+      const t: TuneTransform = {
+        pos: [posX, posY, posZ],
+        rot: [rotX * RAD, rotY * RAD, rotZ * RAD],
+        scale,
+      };
+      flight.setTuneTransform(t);
+      setRocketKeyframe(activeRef.current, t);
+    } else if (target === -2) {
+      setSunKeyframe(activeRef.current, { position: [posX, posY, posZ], scale });
+      flight.touchBody();
+    } else {
+      setPlanetKeyframe(target, activeRef.current, { position: [posX, posY, posZ], scale });
+      flight.touchBody();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [posX, posY, posZ, rotX, rotY, rotZ, scale]);
 
   useEffect(() => {
     flight.setDamp(damp);
   }, [damp]);
 
-  // poll live readouts so the box stays current while dragging the gizmo
+  // poll: refresh the readout box + track the scrolled slide; when it changes,
+  // reload the rocket sliders so they always edit the slide you're looking at.
   const [box, setBox] = useState("");
   useEffect(() => {
     if (!tune) return;
@@ -150,10 +250,28 @@ export function FlightTuner() {
     let last = 0;
     const loop = (t: number) => {
       if (t - last > 120) {
-        if (target < 0) {
-          setBox(`${rocketLine(flight.getRocketReadout(), slideRef.current)}\n// cam → ${camLine(flight.getCamReadout())}`);
+        const a = activeSlide();
+        if (a !== activeRef.current) {
+          activeRef.current = a;
+          if (target === -1) {
+            loadSlide(a); // rocket: that slide's keyframe (+ reframe cam in canvas-off)
+          } else {
+            // sun / planet: reload the slide's keyframe into the sliders…
+            const bk = target === -2 ? getSunKeyframe(a) : getPlanetKeyframe(target, a);
+            setPlanetSliders(bk.position, bk.scale);
+            // …and reframe the orbit camera when the canvas is on top
+            if (!flight.getTune().scrollerTop) {
+              const kf = getRocketKeyframe(a);
+              flight.loadCamera(kf.camPos ?? [0, 0.6, 6], kf.camLook ?? [0, 0, 0]);
+            }
+          }
+        }
+        if (target === -1) {
+          setBox(`${rocketLine(flight.getRocketReadout())}\n// cam → ${camLine(flight.getCamReadout())}`);
+        } else if (target === -2) {
+          setBox(sunLine(getSunKeyframe(activeRef.current)));
         } else {
-          setBox(planetLine(flight.getPlanetReadout()));
+          setBox(planetLine(target, getPlanetKeyframe(target, activeRef.current)));
         }
         last = t;
       }
@@ -161,6 +279,7 @@ export function FlightTuner() {
     };
     raf = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(raf);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tune, target]);
 
   if (!tune) return null;
@@ -185,7 +304,7 @@ export function FlightTuner() {
         pointerEvents: "auto",
       }}
     >
-      {box || "// arrastra el gizmo…"}
+      {box || "// mové los sliders…"}
     </pre>
   );
 }

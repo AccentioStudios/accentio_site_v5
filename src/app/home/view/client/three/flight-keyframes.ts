@@ -24,9 +24,9 @@ export interface RocketKeyframe {
 
 export const FLIGHT: RocketKeyframe[] = [
   // S1 · cabina
-  { pos: [0.02, -1.7, 4.39], rot: [0.384, 1.728, 0.0], scale: 0.6 },
+  { pos: [1.1, 0.35, -1.92], rot: [2.758, -0.506, 2.88], scale: 0.05, camPos: [3.71, 0.67, -1.99], camLook: [-0.25, 0.01, -0.73] },
   // S2 · planeta delante — to the right, IN FRONT of the planet (z+).
-  { pos: [1.75, 0.05, 1.45], rot: [0.227, 1.745, 0.209], scale: 0.3 },
+  { pos: [1.1, 0.35, -1.92], rot: [2.652, -0.457, 2.726], scale: 0.05, camPos: [2.37, 0.94, 2.45], camLook: [0.35, 0.31, -0.24] },
   // S3 · planeta detrás — smaller/farther.
   { pos: [-1.24, 0.75, 4.1], rot: [0.995, 2.531, -1.396], scale: 0.05 },
   // S4 · cinturón — weaving through the belt.
@@ -42,17 +42,85 @@ export const FLIGHT: RocketKeyframe[] = [
   { pos: [0, -1.5, 0.6], rot: [0, 0, 0], scale: 0.9 }, // S12 aterrizaje
 ];
 
-/** Placeholder 3D planet (toon sphere) anchored to a slide; fades by proximity. */
-export interface PlanetDef {
-  slide: number;
+/** A per-slide transform for a placeholder body (planet / sun). */
+export interface BodyKeyframe {
   position: [number, number, number];
-  radius: number;
-  color: string;
+  scale: number;
 }
 
+/** A planet: color + a base transform, with optional per-slide overrides. Stays
+ * constant across slides unless you add an override (you decide per slide). */
+export interface PlanetDef {
+  color: string;
+  base: BodyKeyframe;
+  /** slide index → override transform; absent slides use `base`. */
+  overrides?: Record<number, BodyKeyframe>;
+  /** Optional procedural model; absent = plain toon sphere placeholder. */
+  model?: "red" | "blue";
+}
 export const PLANETS: PlanetDef[] = [
-  // S2 · planeta delante (azul) — sits behind the rocket's S2 position (z-).
-  { slide: 1, position: [1.9, 0.1, -1.4], radius: 1.3, color: "#3a4f8c" },
-  // S3 · planeta detrás (rojo) — sits in FRONT of the rocket's S3 position so it occludes.
-  { slide: 2, position: [-1.7, 0.0, -0.4], radius: 1.7, color: "#7a2f3a" },
+  { color: "#3a4f8c", base: { position: [1.91, -1.6, -1.4], scale: 1.88 }, model: "blue" },
+  { color: "#7a2f3a", base: { position: [-33.73, 2.71, 48.1], scale: 1.7 }, model: "red" },
 ];
+
+/** The scene sun — a visible bright sphere + the key light from its position.
+ * Per-slide like the planets: a base + optional overrides (empty = constant). */
+export const SUN_BASE: BodyKeyframe = { position: [-10, 1.7, -6.25], scale: 1 };
+export const SUN_OVERRIDES: Record<number, BodyKeyframe> = {};
+
+/* ============================================================================
+ * Runtime-editable copies. The dev FlightTuner writes into these; the scene
+ * reads them every frame, so slider edits play back live with the scroll. The
+ * consts above stay the pristine source you paste back into.
+ * ==========================================================================*/
+
+type Vec3 = [number, number, number];
+const v3 = (a: readonly number[]): Vec3 => [a[0], a[1], a[2]];
+const clampIdx = (i: number, n: number) => (i < 0 ? 0 : i >= n ? n - 1 : i);
+
+const liveFlight: RocketKeyframe[] = FLIGHT.map((k) => ({
+  pos: v3(k.pos),
+  rot: v3(k.rot),
+  scale: k.scale,
+  ...(k.camPos ? { camPos: v3(k.camPos) } : {}),
+  ...(k.camLook ? { camLook: v3(k.camLook) } : {}),
+  ...(k.bg ? { bg: k.bg } : {}),
+}));
+
+/** Expand a base + sparse overrides into a full per-slide keyframe array. */
+function seedBody(base: BodyKeyframe, overrides?: Record<number, BodyKeyframe>): BodyKeyframe[] {
+  return Array.from({ length: FLIGHT.length }, (_, s) => {
+    const k = overrides?.[s] ?? base;
+    return { position: v3(k.position), scale: k.scale };
+  });
+}
+
+const liveSunFlight: BodyKeyframe[] = seedBody(SUN_BASE, SUN_OVERRIDES);
+const livePlanetFlight: BodyKeyframe[][] = PLANETS.map((p) => seedBody(p.base, p.overrides));
+
+/** Read the live (tuner-editable) rocket keyframe for slide `i`. */
+export function getRocketKeyframe(i: number): RocketKeyframe {
+  return liveFlight[clampIdx(i, liveFlight.length)];
+}
+export function setRocketKeyframe(i: number, patch: Partial<RocketKeyframe>): void {
+  Object.assign(liveFlight[clampIdx(i, liveFlight.length)], patch);
+}
+
+/** Read the live sun keyframe for slide `i`. */
+export function getSunKeyframe(i: number): BodyKeyframe {
+  return liveSunFlight[clampIdx(i, liveSunFlight.length)];
+}
+export function setSunKeyframe(i: number, patch: Partial<BodyKeyframe>): void {
+  Object.assign(liveSunFlight[clampIdx(i, liveSunFlight.length)], patch);
+}
+
+/** Read the live keyframe for planet `p` at slide `i`. */
+export function getPlanetKeyframe(p: number, i: number): BodyKeyframe {
+  return livePlanetFlight[clampIdx(p, livePlanetFlight.length)][clampIdx(i, FLIGHT.length)];
+}
+export function setPlanetKeyframe(p: number, i: number, patch: Partial<BodyKeyframe>): void {
+  Object.assign(getPlanetKeyframe(p, i), patch);
+}
+export function getPlanetColor(p: number): string {
+  return PLANETS[clampIdx(p, PLANETS.length)].color;
+}

@@ -16,6 +16,10 @@ let scroller: HTMLElement | null = null;
 let tops: number[] = [];
 /** Dev tuning: when set, getProgress() returns this fixed slide instead of scroll. */
 let override: number | null = null;
+/** Canvas-on-top (scroller hidden) frozen scene position, in slide-space. Seeded
+ * from the live scroll when the scroller is turned off, so the scene stays where
+ * the visitor was; the `ir a slide` selector moves it while the scroller is off. */
+let parkedProgress = 0;
 /** Dev tuning: rocket catch-up damping factor (higher = snappier). */
 let damp = 6;
 
@@ -47,16 +51,12 @@ export type TuneMode = "translate" | "rotate" | "scale";
 /** Gizmo target: -1 = rocket, >= 0 = planet index. */
 let tuneTarget = -1;
 let tuneMode: TuneMode = "translate";
-/** Bumped whenever the sliders author a transform (driver applies once per bump). */
+/** Bumped whenever the rocket sliders author a transform (driver applies once per bump). */
 let tuneVersion = 0;
+/** Bumped whenever the sun/planet sliders author a body (gizmo applies once per bump). */
+let bodyVersion = 0;
 /** Live rocket transform read back from the scene (radians) — drives the readout box. */
 let rocketRead: TuneTransform = { pos: [0, 0, 0], rot: [0, 0, 0], scale: 1 };
-/** Live selected-planet read back (position + effective radius). */
-let planetRead: { idx: number; pos: [number, number, number]; radius: number } = {
-  idx: -1,
-  pos: [0, 0, 0],
-  radius: 1,
-};
 const tuneListeners = new Set<() => void>();
 
 function clamp01(n: number): number {
@@ -73,6 +73,17 @@ function measure(): void {
   const slides = Array.from(scroller.querySelectorAll<HTMLElement>("[data-slide]"));
   // Same formula `go(i)` uses: position is independent of the current scrollTop.
   tops = slides.map((s) => s.getBoundingClientRect().top - scTop + scroller!.scrollTop);
+}
+
+/** Live continuous progress from the scroller's scrollTop, in slide-space. */
+function scrollProgress(): number {
+  if (!scroller || tops.length === 0) return 0;
+  const y = scroller.scrollTop;
+  let i = 0;
+  while (i < tops.length - 1 && y >= tops[i + 1]) i++;
+  const next = i < tops.length - 1 ? tops[i + 1] : scroller.scrollHeight;
+  const span = next - tops[i] || 1;
+  return i + clamp01((y - tops[i]) / span);
 }
 
 export const flight = {
@@ -93,17 +104,20 @@ export const flight = {
     return tops.length;
   },
 
+  /** Smooth-scroll the scroller so slide `i` reaches the top (used by the tuner). */
+  scrollToSlide(i: number): void {
+    if (!scroller || tops.length === 0) return;
+    const n = Math.max(0, Math.min(i, tops.length - 1));
+    scroller.scrollTo({ top: tops[n], behavior: "smooth" });
+  },
+
   /** Continuous progress in slide-space: 0 = slide 0 top, 1 = slide 1 top, … */
   getProgress(): number {
-    if (tune.active) return tune.slide; // park planets/env on the tuned slide
+    // Canvas on top (scroller hidden): hold the frozen position so the scene
+    // stays where the visitor was; `ir a slide` moves `parkedProgress`.
+    if (tune.active && !tune.scrollerTop) return parkedProgress;
     if (override !== null) return override;
-    if (!scroller || tops.length === 0) return 0;
-    const y = scroller.scrollTop;
-    let i = 0;
-    while (i < tops.length - 1 && y >= tops[i + 1]) i++;
-    const next = i < tops.length - 1 ? tops[i + 1] : scroller.scrollHeight;
-    const span = next - tops[i] || 1;
-    return i + clamp01((y - tops[i]) / span);
+    return scrollProgress();
   },
 
   // --- dev tuning (FlightTuner leva panel) ---
@@ -119,7 +133,25 @@ export const flight = {
 
   // --- dev tune mode ---
   setTune(patch: Partial<TuneState>): void {
-    tune = { ...tune, ...patch };
+    const prev = tune;
+    const next = { ...tune, ...patch };
+    const enteringCanvas = next.active && !next.scrollerTop && (!prev.active || prev.scrollerTop);
+    const leavingCanvas = next.active && next.scrollerTop && prev.active && !prev.scrollerTop;
+
+    if (next.active && !next.scrollerTop) {
+      // turned the scroller off → freeze where the visitor was; `ir a slide`
+      // then moves the frozen position.
+      if (enteringCanvas) parkedProgress = scrollProgress();
+      else if (next.slide !== prev.slide) parkedProgress = next.slide;
+    } else if (leavingCanvas && scroller && tops.length) {
+      // back to the scroller → put it where the frozen scene was (no jump)
+      const i = Math.max(0, Math.min(Math.floor(parkedProgress), tops.length - 1));
+      const frac = parkedProgress - i;
+      const end = i < tops.length - 1 ? tops[i + 1] : scroller.scrollHeight;
+      scroller.scrollTo({ top: tops[i] + frac * (end - tops[i]), behavior: "instant" });
+    }
+
+    tune = next;
     tuneListeners.forEach((l) => l());
   },
   getTune(): TuneState {
@@ -139,6 +171,13 @@ export const flight = {
   },
   getTuneVersion(): number {
     return tuneVersion;
+  },
+  /** Sun/planet sliders bump this so their gizmo re-seeds from the keyframe. */
+  touchBody(): void {
+    bodyVersion++;
+  },
+  getBodyVersion(): number {
+    return bodyVersion;
   },
 
   // --- gizmo target / mode ---
@@ -163,12 +202,6 @@ export const flight = {
   },
   getRocketReadout(): TuneTransform {
     return rocketRead;
-  },
-  setPlanetReadout(idx: number, pos: [number, number, number], radius: number): void {
-    planetRead = { idx, pos, radius };
-  },
-  getPlanetReadout(): { idx: number; pos: [number, number, number]; radius: number } {
-    return planetRead;
   },
   /** Driver publishes the live orbit camera while tuning. */
   setCamReadout(pos: [number, number, number], look: [number, number, number]): void {
