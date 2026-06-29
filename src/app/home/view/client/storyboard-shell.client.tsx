@@ -21,6 +21,12 @@ const FlightTuner =
     ? dynamic(() => import("./flight-tuner.client").then((m) => m.FlightTuner), { ssr: false })
     : () => null;
 
+// Dev-only bottom timeline scrubber (keyframe markers + playhead). Dev only.
+const FlightTimeline =
+  process.env.NODE_ENV !== "production"
+    ? dynamic(() => import("./flight-timeline.client").then((m) => m.FlightTimeline), { ssr: false })
+    : () => null;
+
 interface StoryboardShellProps {
   nav: NavItem[];
   dotLabels: string[];
@@ -43,6 +49,7 @@ export function StoryboardShell({ nav, dotLabels, children }: StoryboardShellPro
         {/* ===== 3D SPACE SCENE (fixed background, z0) ===== */}
         <SpaceCanvas />
         <FlightTuner />
+        <FlightTimeline />
 
         {/* ===== GLOBAL COCKPIT FRAME (windshield vignette over every slide) ===== */}
         <CockpitFrame />

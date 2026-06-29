@@ -32,6 +32,7 @@ export function PlanetField({ planets = PLANETS }: { planets?: PlanetDef[] }) {
   const tune = useSyncExternalStore(flight.subscribeTune, flight.getTune, flight.getTune);
   const target = useSyncExternalStore(flight.subscribeTune, flight.getTuneTarget, flight.getTuneTarget);
   const mode = useSyncExternalStore(flight.subscribeTune, flight.getTuneMode, flight.getTuneMode);
+  const space = useSyncExternalStore(flight.subscribeTune, flight.getTuneSpace, flight.getTuneSpace);
 
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
@@ -107,7 +108,7 @@ export function PlanetField({ planets = PLANETS }: { planets?: PlanetDef[] }) {
         ),
       )}
       {canvasOnTop && mounted && target >= 0 && meshes.current[target] && (
-        <TransformControls object={meshes.current[target]!} mode={mode} />
+        <TransformControls object={meshes.current[target]!} mode={mode} space={space} />
       )}
     </group>
   );

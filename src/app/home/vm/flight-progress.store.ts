@@ -22,6 +22,10 @@ let override: number | null = null;
 let parkedProgress = 0;
 /** Dev tuning: rocket catch-up damping factor (higher = snappier). */
 let damp = 5;
+/** Master on/off for the directional scroll-snap (the snap code stays intact).
+ * Off by default: the page is a free-scrolling timeline now — scroll position IS
+ * the timeline position. The snap machinery is kept behind this flag only. */
+let snapEnabled = false;
 
 // --- dev tune mode (slider keyframe authoring) ---
 export interface TuneState {
@@ -48,9 +52,14 @@ let camLoadReq: { pos: [number, number, number]; look: [number, number, number] 
 
 // drag-gizmo authoring
 export type TuneMode = "translate" | "rotate" | "scale";
+/** Gizmo orientation space, à la Blender: world (global) or local (object axes). */
+export type TuneSpace = "world" | "local";
 /** Gizmo target: -1 = rocket, >= 0 = planet index. */
 let tuneTarget = -1;
 let tuneMode: TuneMode = "translate";
+let tuneSpace: TuneSpace = "world";
+/** Rocket timeline: id of the keyframe currently being authored (-1 = none). */
+let selectedRocketKf = -1;
 /** Bumped whenever the rocket sliders author a transform (driver applies once per bump). */
 let tuneVersion = 0;
 /** Bumped whenever the sun/planet sliders author a body (gizmo applies once per bump). */
@@ -86,6 +95,16 @@ function scrollProgress(): number {
   return i + clamp01((y - tops[i]) / span);
 }
 
+/** Inverse of `scrollProgress`: the scrollTop at which slide-space `t` sits. */
+function topForProgress(t: number): number {
+  if (!scroller || tops.length === 0) return 0;
+  const max = tops.length - 1;
+  const i = t < 0 ? 0 : t > max ? max : Math.floor(t);
+  const frac = t - i;
+  const end = i < max ? tops[i + 1] : scroller.scrollHeight;
+  return tops[i] + frac * (end - tops[i]);
+}
+
 export const flight = {
   /** Wire the scroller element (called from the storyboard viewmodel's callback ref). */
   register(el: HTMLElement | null): void {
@@ -116,6 +135,28 @@ export const flight = {
     scroller.scrollTo({ top: tops[n], behavior: "smooth" });
   },
 
+  /** Largest valid progress value (last slide index). */
+  maxProgress(): number {
+    return Math.max(0, tops.length - 1);
+  },
+
+  /** Scroll the scroller to the slide-space point `t` (no scene-park side effect). */
+  scrollToProgress(t: number, behavior: ScrollBehavior = "auto"): void {
+    if (!scroller || tops.length === 0) return;
+    scroller.scrollTo({ top: topForProgress(t), behavior });
+  },
+
+  /**
+   * Seek the whole flight to slide-space `t` — the timeline panel's scrubber.
+   * Moves the scroller AND parks the frozen scene, so scroll-on and canvas-on
+   * modes both reflect `t` and stay in sync (no jump when toggling the scroller).
+   */
+  seek(t: number, behavior: ScrollBehavior = "auto"): void {
+    const max = Math.max(0, tops.length - 1);
+    parkedProgress = t < 0 ? 0 : t > max ? max : t;
+    if (scroller && tops.length) scroller.scrollTo({ top: topForProgress(parkedProgress), behavior });
+  },
+
   /** Continuous progress in slide-space: 0 = slide 0 top, 1 = slide 1 top, … */
   getProgress(): number {
     // Canvas on top (scroller hidden): hold the frozen position so the scene
@@ -134,6 +175,13 @@ export const flight = {
   },
   getDamp(): number {
     return damp;
+  },
+  /** Master toggle for the directional scroll-snap. */
+  setSnapEnabled(b: boolean): void {
+    snapEnabled = b;
+  },
+  getSnapEnabled(): boolean {
+    return snapEnabled;
   },
 
   // --- dev tune mode ---
@@ -192,6 +240,25 @@ export const flight = {
   },
   getTuneTarget(): number {
     return tuneTarget;
+  },
+  setTuneSpace(s: TuneSpace): void {
+    tuneSpace = s;
+    tuneListeners.forEach((l) => l());
+  },
+  getTuneSpace(): TuneSpace {
+    return tuneSpace;
+  },
+  /** Rocket timeline: which keyframe id the gizmo/sliders author (-1 = none). */
+  setSelectedRocketKf(id: number): void {
+    selectedRocketKf = id;
+    tuneListeners.forEach((l) => l());
+  },
+  getSelectedRocketKf(): number {
+    return selectedRocketKf;
+  },
+  /** Park the frozen scene position (slide-space float) — used to scrub the timeline. */
+  setParked(t: number): void {
+    parkedProgress = t;
   },
   setTuneMode(m: TuneMode): void {
     tuneMode = m;

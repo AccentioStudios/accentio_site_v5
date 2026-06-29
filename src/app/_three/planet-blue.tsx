@@ -1,6 +1,7 @@
 "use client";
 
 import * as THREE from "three";
+import { AtmosphereGlow } from "./atmosphere-glow";
 
 export interface PlanetBlueProps {
   scale?: number;
@@ -31,18 +32,8 @@ export function PlanetBlue({ scale = 1 }: PlanetBlueProps) {
         <sphereGeometry args={[1, 64, 64]} />
         <meshToonMaterial color={BODY} gradientMap={gradientMap} />
       </mesh>
-      {/* atmosphere glow (back-side shell, additive so edges bloom) */}
-      <mesh scale={1.08}>
-        <sphereGeometry args={[1, 48, 48]} />
-        <meshBasicMaterial
-          color={ATMO}
-          transparent
-          opacity={0.18}
-          side={THREE.BackSide}
-          blending={THREE.AdditiveBlending}
-          depthWrite={false}
-        />
-      </mesh>
+      {/* atmosphere glow (fresnel rim shell) */}
+      <AtmosphereGlow color={ATMO} />
     </group>
   );
 }

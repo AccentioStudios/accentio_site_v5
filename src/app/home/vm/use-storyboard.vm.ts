@@ -52,6 +52,7 @@ export function useStoryboard() {
    * viewport.
    */
   const resolveSnap = useCallback(() => {
+    if (!flight.getSnapEnabled()) return; // snap disabled → fully free scroll
     const sc = scrollerRef.current;
     if (!sc) return;
     if (snappingRef.current) {

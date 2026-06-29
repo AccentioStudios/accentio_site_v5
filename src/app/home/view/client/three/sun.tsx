@@ -21,6 +21,7 @@ export function Sun() {
   const tune = useSyncExternalStore(flight.subscribeTune, flight.getTune, flight.getTune);
   const target = useSyncExternalStore(flight.subscribeTune, flight.getTuneTarget, flight.getTuneTarget);
   const mode = useSyncExternalStore(flight.subscribeTune, flight.getTuneMode, flight.getTuneMode);
+  const space = useSyncExternalStore(flight.subscribeTune, flight.getTuneSpace, flight.getTuneSpace);
 
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
@@ -77,7 +78,7 @@ export function Sun() {
         {/* unlit bright material so it reads as a glowing sun */}
         <meshBasicMaterial color="#ffd27f" toneMapped={false} />
       </mesh>
-      {showGizmo && <TransformControls object={mesh.current!} mode={mode} />}
+      {showGizmo && <TransformControls object={mesh.current!} mode={mode} space={space} />}
     </>
   );
 }
