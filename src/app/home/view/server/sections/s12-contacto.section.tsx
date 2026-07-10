@@ -84,8 +84,8 @@ export function S12Contacto({
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/accentio_studios_blue.svg" alt="Accentio Studios" style={{ height: 22, width: "auto", opacity: ".9" }} />
         <div style={{ display: "flex", alignItems: "center", gap: 18, flexWrap: "wrap" }}>
-          <a href="/company/privacy" style={{ fontFamily: "'Inter',sans-serif", color: "rgba(255,255,255,.55)", fontSize: 12.5, textDecoration: "none" }}>Política de privacidad</a>
-          <div style={{ fontFamily: "'Inter',sans-serif", color: "rgba(255,255,255,.4)", fontSize: 12.5 }}>{copyright}</div>
+          <a href="/company/privacy" style={{ fontFamily: "'Inter',sans-serif", color: "rgba(255,255,255,.92)", fontSize: 12.5, textDecoration: "none", textShadow: "0 0 16px rgba(7,6,15,.5)" }}>Política de privacidad</a>
+          <div style={{ fontFamily: "'Inter',sans-serif", color: "rgba(255,255,255,.8)", fontSize: 12.5, textShadow: "0 0 16px rgba(7,6,15,.5)" }}>{copyright}</div>
         </div>
       </div>
     </section>

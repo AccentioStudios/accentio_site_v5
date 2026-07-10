@@ -126,7 +126,9 @@ export class HomeStaticDataSource {
         note: "Tomemos un café ☕ Operamos desde LATAM y trabajamos con equipos de todo el mundo.",
       },
 
-      copyright: "© 2026 Accentio Studios",
+      // year computed at render (build-time for the static page) so it never
+      // needs a manual bump each January
+      copyright: `© ${new Date().getFullYear()} Accentio Studios`,
     };
   }
 }
