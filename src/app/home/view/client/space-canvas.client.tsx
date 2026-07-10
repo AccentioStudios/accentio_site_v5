@@ -49,6 +49,9 @@ export function SpaceCanvas() {
       style={{
         position: "fixed",
         inset: 0,
+        // z0: painted first inside the shell's `isolation:isolate` backdrop root,
+        // so cards in the scroller (also inside that root, higher in paint order)
+        // can `backdrop-filter` (frost) it. z20 in tune mode = eats the mouse.
         zIndex: canvasOnTop ? 20 : 0,
         pointerEvents: canvasOnTop ? "auto" : "none",
       }}

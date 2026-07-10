@@ -11,6 +11,7 @@ export class HomeStaticDataSource {
       nav: [
         { label: "Estudio", target: 1 },
         { label: "Productos", target: 7 },
+        { label: "Blog", href: "https://blog.accentiostudios.com" },
         { label: "Contacto", target: 11 },
       ],
 
@@ -91,7 +92,7 @@ export class HomeStaticDataSource {
           "Trabajar con Accentio Studios fue entrar en un torrente de creatividad productiva. Excelente disposición para el trabajo en equipo, altas capacidades técnicas y un toque fresco para lo inesperado — alcanzando logros mucho más allá de lo esperado.",
         author: "Octavio Rodríguez",
         role: "CEO & Founder · ConectAldea",
-        avatar: "/avatar_blue.png",
+        avatar: "/clients_photos/octavio.jpg",
       },
 
       clientCount: 6,
@@ -99,8 +100,25 @@ export class HomeStaticDataSource {
       budgetOptions: ["15K–50K", "50K–150K", "150K+"],
 
       footerColumns: [
-        { title: "Navegar", links: ["Estudio", "Productos", "Servicios", "Blog"] },
-        { title: "Redes", links: ["LinkedIn", "Instagram", "Dribbble", "X"] },
+        {
+          title: "Navegar",
+          links: [
+            { label: "Estudio" },
+            { label: "Productos" },
+            { label: "Servicios" },
+            { label: "Blog", href: "https://blog.accentiostudios.com" },
+          ],
+        },
+        {
+          title: "Redes",
+          links: [
+            { label: "X", href: "https://x.com/accentiostudios/?utm_source=web" },
+            { label: "LinkedIn", href: "https://www.linkedin.com/company/accentiostudios/?utm_source=web" },
+            { label: "Instagram", href: "https://www.instagram.com/Accentiostudios/?utm_source=web" },
+            { label: "GitHub", href: "https://github.com/AccentioStudios/?utm_source=web" },
+            { label: "YouTube", href: "https://www.youtube.com/@accentiostudios?utm_source=web" },
+          ],
+        },
       ],
 
       contact: {
@@ -108,7 +126,7 @@ export class HomeStaticDataSource {
         note: "Tomemos un café ☕ Operamos desde LATAM y trabajamos con equipos de todo el mundo.",
       },
 
-      copyright: "© 2026 Accentio Studios · Storyboard hi-fi",
+      copyright: "© 2026 Accentio Studios",
     };
   }
 }

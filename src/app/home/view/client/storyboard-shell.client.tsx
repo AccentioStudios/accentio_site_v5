@@ -1,6 +1,6 @@
 "use client";
 
-import { type ReactNode } from "react";
+import { type CSSProperties, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import type { NavItem } from "@/feature/core/home/domain/entity/home.entity";
 import { useStoryboard } from "../../vm/use-storyboard.vm";
@@ -41,6 +41,20 @@ interface StoryboardShellProps {
   children: ReactNode;
 }
 
+/** Top-nav item type (shared by the anchor + button variants). */
+const navItemStyle: CSSProperties = {
+  background: "none",
+  border: "none",
+  cursor: "pointer",
+  fontFamily: "'Montserrat',sans-serif",
+  fontSize: 14,
+  fontWeight: 500,
+  letterSpacing: "0.03em",
+  WebkitFontSmoothing: "antialiased",
+  color: "#a7b5c3",
+  padding: "6px 10px",
+};
+
 /**
  * Interactive shell for the storyboard: owns the snap-scroller + viewmodel and
  * renders the fixed chrome (progressive-blur header, top nav, dot nav). The
@@ -52,7 +66,11 @@ export function StoryboardShell({ nav, dotLabels, children }: StoryboardShellPro
 
   return (
     <StoryboardProvider value={{ go, goTop }}>
-      <div style={{ position: "relative", height: "100vh", background: "#0E0B1E", fontFamily: "'Inter',sans-serif" }}>
+      {/* isolation:isolate makes THIS the backdrop root — it contains both the
+          fixed 3D canvas (z0) and the scroller, so cards inside the scroller can
+          backdrop-filter (frost) the canvas. Without it Chromium won't sample the
+          canvas from inside the scroller's stacking context. */}
+      <div style={{ position: "relative", isolation: "isolate", height: "100vh", background: "#0E0B1E", fontFamily: "'Inter',sans-serif" }}>
         {/* ===== 3D SPACE SCENE (fixed background, z0) ===== */}
         <SpaceCanvas />
         <FlightTuner />
@@ -82,16 +100,18 @@ export function StoryboardShell({ nav, dotLabels, children }: StoryboardShellPro
             alt="Accentio Studios"
             style={{ height: 24, width: "auto", display: "block", cursor: "pointer", pointerEvents: "auto" }}
           />
-          <nav style={{ display: "flex", gap: 8, fontSize: 16, pointerEvents: "auto" }}>
-            {nav.map((n) => (
-              <button
-                key={n.label}
-                onClick={() => go(n.target)}
-                style={{ background: "none", border: "none", cursor: "pointer", fontFamily: "'Inter',sans-serif", fontSize: 16, color: "rgba(255,255,255,.82)", padding: "6px 10px" }}
-              >
-                {n.label}
-              </button>
-            ))}
+          <nav style={{ display: "flex", gap: 8, pointerEvents: "auto" }}>
+            {nav.map((n) =>
+              n.href ? (
+                <a key={n.label} href={n.href} target="_blank" rel="noopener noreferrer" style={{ ...navItemStyle, textDecoration: "none" }}>
+                  {n.label}
+                </a>
+              ) : (
+                <button key={n.label} onClick={() => go(n.target ?? 0)} style={navItemStyle}>
+                  {n.label}
+                </button>
+              ),
+            )}
           </nav>
         </div>
 
@@ -116,7 +136,10 @@ export function StoryboardShell({ nav, dotLabels, children }: StoryboardShellPro
           ref={setScroller}
           onScroll={onScroll}
           className="scroller"
-          style={{ position: "relative", zIndex: 10, height: "100vh", overflowY: "auto", background: "transparent", scrollSnapType: "none", scrollBehavior: "smooth" }}
+          // NO z-index: staying out of a stacking context lets cards inside frost
+          // the z-(-1) fixed canvas via backdrop-filter. The canvas sits behind
+          // (z-1); cockpit/header/chrome above all use z≥30, so order is unchanged.
+          style={{ position: "relative", height: "100vh", overflowY: "auto", background: "transparent", scrollSnapType: "none", scrollBehavior: "smooth" }}
         >
           {children}
         </div>

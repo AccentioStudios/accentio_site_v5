@@ -1,4 +1,4 @@
-import { Avatar, Button } from "@/excelsior";
+import { Avatar, Button, Material } from "@/excelsior";
 import type { Testimonial } from "@/feature/core/home/domain/entity/home.entity";
 
 /**
@@ -16,8 +16,9 @@ export function S11Clientes({ testimonial, clientCount }: { testimonial: Testimo
         <h2 style={{ fontFamily: "'Montserrat',sans-serif", fontWeight: 700, color: "#fff", lineHeight: "1.05", fontSize: "clamp(28px,4.2vw,52px)", margin: 0 }}><span style={{ background: "linear-gradient(90deg,#89D4F0,#45D6CE)", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" }}>#SuccessStories</span> con Accentio</h2>
       </div>
 
-      {/* testimonial card */}
-      <div style={{ position: "relative", width: "min(820px,100%)", background: "rgba(137,212,240,.06)", border: "1px solid rgba(137,212,240,.18)", borderRadius: 20, padding: "clamp(24px,3.4vw,40px)", backdropFilter: "blur(14px)", boxShadow: "0 24px 60px rgba(7,6,15,.5)" }}>
+      {/* testimonial card — Excelsior Topaz material (frosted: brand-blue overlay
+          over a dark base + blur + inset border + dp shadow) instead of a flat wash */}
+      <Material kind="topaz" dp={16} style={{ position: "relative", width: "min(820px,100%)", borderRadius: 20, padding: "clamp(24px,3.4vw,40px)" }}>
         <div style={{ fontFamily: "'Montserrat',sans-serif", color: "#45D6CE", fontSize: 46, lineHeight: ".5" }}>“</div>
         <p style={{ fontFamily: "'Inter',sans-serif", color: "rgba(255,255,255,.9)", fontSize: "clamp(16px,1.7vw,20px)", lineHeight: "1.6", margin: "6px 0 24px" }}>{testimonial.quote}</p>
         <div style={{ display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap" }}>
@@ -30,7 +31,7 @@ export function S11Clientes({ testimonial, clientCount }: { testimonial: Testimo
             <Button variant="outline" size="sm" pill>Conocer su historia</Button>
           </div>
         </div>
-      </div>
+      </Material>
 
       {/* trust strip: logos + stats */}
       <div style={{ position: "relative", width: "min(900px,100%)", display: "flex", flexDirection: "column", alignItems: "center", gap: 18 }}>

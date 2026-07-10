@@ -34,7 +34,9 @@ export function S7Servicios({ services }: { services: Service[] }) {
         })}
         {/* clímax · transición suave a naranja; el cohete sticky queda encima de este texto. Snap-stop aquí. */}
         <div style={{ minHeight: "100vh", position: "relative", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "flex-end", textAlign: "center", gap: 16, padding: "0 clamp(24px,7vw,110px) 9vh", scrollSnapAlign: "end" }}>
-          <div style={{ position: "absolute", left: "50%", bottom: "3vh", transform: "translateX(-50%)", width: "min(60vw,520px)", height: "min(34vw,300px)", borderRadius: "50%", background: "radial-gradient(circle,rgba(255,138,58,.3),transparent 68%)", pointerEvents: "none" }} />
+          {/* warm "hoguera" bloom — wide, low-opacity, heavily blurred so it reads
+              as ambient firelight, not a hard brown oval over the navy */}
+          <div style={{ position: "absolute", left: "50%", bottom: "-4vh", transform: "translateX(-50%)", width: "min(94vw,940px)", height: "min(54vw,470px)", background: "radial-gradient(ellipse at center, rgba(255,156,82,.16), rgba(255,112,52,.05) 46%, transparent 72%)", filter: "blur(30px)", pointerEvents: "none" }} />
           <p style={{ position: "relative", fontFamily: "'Inter',sans-serif", color: "rgba(255,255,255,.85)", fontSize: "clamp(17px,1.9vw,24px)", margin: 0 }}>El diseño no es solo cómo se ve.</p>
           <h2 style={{ position: "relative", fontFamily: "'Montserrat',sans-serif", fontWeight: 700, color: "#fff", lineHeight: 1.04, fontSize: "clamp(28px,4.4vw,54px)", margin: 0, maxWidth: "22ch" }}>Es cómo una chispa se vuelve <span style={{ fontStyle: "italic", fontWeight: 400, color: "#ffd9a0" }}>una hoguera.</span></h2>
         </div>

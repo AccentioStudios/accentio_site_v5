@@ -4,11 +4,14 @@
  * of the "El viaje de crear" storyboard landing experience.
  */
 
-/** A top-nav item that jumps the scroller to a given slide index. */
+/** A top-nav item: either jumps the scroller to a slide, or (when `href` is
+ * set) links out to an external URL. */
 export interface NavItem {
   label: string;
   /** Zero-based slide index the chrome nav scrolls to via the viewmodel. */
-  target: number;
+  target?: number;
+  /** External URL — when set the item renders as an anchor (new tab). */
+  href?: string;
 }
 
 /** A studio service (the "Servicios" pinned-rocket sequence). */
@@ -56,10 +59,17 @@ export interface Testimonial {
   avatar: string;
 }
 
+/** A single footer link — external when `href` is set, else plain label. */
+export interface FooterLink {
+  label: string;
+  /** External/internal URL. When set the item renders as an anchor. */
+  href?: string;
+}
+
 /** A footer link column. */
 export interface FooterColumn {
   title: string;
-  links: string[];
+  links: FooterLink[];
 }
 
 /** Contact block in the footer / landing section. */
