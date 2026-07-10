@@ -15,8 +15,10 @@ export function useStoryboard() {
   // keep latest idx/count for the keyboard handler without re-binding listeners
   const idxRef = useRef(0);
   const countRef = useRef(0);
-  idxRef.current = idx;
-  countRef.current = count;
+  useEffect(() => {
+    idxRef.current = idx;
+    countRef.current = count;
+  });
 
   // scroll-end snap bookkeeping (no per-frame cost; all debounced to release)
   const lastYRef = useRef(0);
@@ -136,6 +138,13 @@ export function useStoryboard() {
   // keyboard navigation (arrows / page up-down)
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      // canvas-on authoring owns the input (dev tune mode) — arrows must not
+      // scroll the hidden storyboard behind the editor.
+      const t = flight.getTune();
+      if (t.active && !t.scrollerTop) return;
+      // typing in an input (e.g. a leva number field, which nudges on arrows)
+      const el = document.activeElement as HTMLElement | null;
+      if (el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.isContentEditable)) return;
       if (e.key === "ArrowDown" || e.key === "PageDown") {
         e.preventDefault();
         go(Math.min(idxRef.current + 1, countRef.current - 1));

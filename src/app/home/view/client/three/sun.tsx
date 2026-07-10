@@ -1,84 +1,78 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useRef, useSyncExternalStore } from "react";
 import { useFrame } from "@react-three/fiber";
-import { TransformControls } from "@react-three/drei";
 import * as THREE from "three";
-import { getSunKeyframe, setSunKeyframe } from "./flight-keyframes";
+import { SunBody } from "@/app/_three/sun-body";
+import { SunBodyFlow } from "@/app/_three/sun-body-flow";
+import { SunBodyPlasma } from "@/app/_three/sun-body-plasma";
+import { SUN_ID } from "./flight-keyframes";
 import { flight } from "../../../vm/flight-progress.store";
+import { stepBody } from "./body-authoring";
 
 /**
- * The scene sun: the key directional light (lit FROM the sun's position) plus a
- * visible bright sphere at that position. Per-slide keyframed — interpolates
- * with the scroll, like the rocket.
+ * The scene sun: the procedural <SunBody> (emissive + solar activity + glow) AND
+ * the scene's key directional light, placed at the sun's position so the light
+ * literally comes FROM the sun. Its pose is snapshotted inside every timeline
+ * keyframe ("sun") and interpolates with the scroll, like the planets.
  *
- * Tune mode (target = sun): canvas on top → a drag gizmo authors the current
- * slide's keyframe (numeric sliders apply version-gated, so they coexist).
+ * PROD-lean: no drei gizmo here. In dev tune mode the sun registers its group
+ * (`registerBody(-2)`) so the dev-only authoring chunk can hang a gizmo on it;
+ * when the gizmo owns it AND a keyframe is selected, this yields (skips
+ * interpolation) and persists the dragged transform into that keyframe's
+ * snapshot. Clicking the sun selects it.
  */
 export function Sun() {
   const light = useRef<THREE.DirectionalLight>(null);
-  const mesh = useRef<THREE.Mesh>(null);
+  const body = useRef<THREE.Group>(null);
   const tune = useSyncExternalStore(flight.subscribeTune, flight.getTune, flight.getTune);
   const target = useSyncExternalStore(flight.subscribeTune, flight.getTuneTarget, flight.getTuneTarget);
-  const mode = useSyncExternalStore(flight.subscribeTune, flight.getTuneMode, flight.getTuneMode);
-  const space = useSyncExternalStore(flight.subscribeTune, flight.getTuneSpace, flight.getTuneSpace);
+  const tool = useSyncExternalStore(flight.subscribeTune, flight.getTool, flight.getTool);
+  const variant = useSyncExternalStore(flight.subscribeTune, flight.getSunVariant, flight.getSunVariant);
+  // re-render when the sun's atmosphere config changes (tuner edits)
+  useSyncExternalStore(flight.subscribeTune, flight.getAtmoVersion, flight.getAtmoVersion);
+  const atmo = flight.getAtmoProps(-2);
 
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  const authKey = useRef("");
 
-  const lastV = useRef(-1);
+  // stable ref → registers once (not every render)
+  const setBody = useCallback((el: THREE.Group | null) => {
+    body.current = el;
+    flight.registerBody(-2, el);
+  }, []);
 
   useFrame(() => {
-    const m = mesh.current;
-    if (!m) return;
-    const p = flight.getProgress();
-    const selected = tune.active && target === -2;
-    const gizmoMode = tune.active && !tune.scrollerTop; // canvas on top
-
-    if (selected && gizmoMode) {
-      // Canvas-on-top authoring: the gizmo owns the mesh; sliders apply only on
-      // change. Write the live transform back into the current slide's keyframe.
-      const slide = Math.round(p);
-      const v = flight.getBodyVersion();
-      if (v !== lastV.current) {
-        const kf = getSunKeyframe(slide);
-        m.position.set(kf.position[0], kf.position[1], kf.position[2]);
-        m.scale.setScalar(kf.scale);
-        lastV.current = v;
-      }
-      setSunKeyframe(slide, {
-        position: [m.position.x, m.position.y, m.position.z],
-        scale: m.scale.x,
-      });
-    } else {
-      // interpolate the keyframes with the scroll
-      const i = Math.floor(p);
-      const f = p - i;
-      const a = getSunKeyframe(i);
-      const b = getSunKeyframe(i + 1);
-      const lerp = (x: number, y: number) => x + (y - x) * f;
-      m.position.set(
-        lerp(a.position[0], b.position[0]),
-        lerp(a.position[1], b.position[1]),
-        lerp(a.position[2], b.position[2]),
-      );
-      m.scale.setScalar(lerp(a.scale, b.scale));
-    }
-
-    light.current?.position.copy(m.position);
+    const g = body.current;
+    if (!g) return;
+    stepBody({
+      obj: g,
+      owning:
+        tune.active &&
+        !tune.scrollerTop &&
+        (tool === "translate" || tool === "rotate" || tool === "scale") &&
+        target === -2,
+      sel: flight.getSelectedPropIn(SUN_ID), // keyframe on the sun's lanes
+      progress: flight.getProgress(),
+      bodyId: SUN_ID,
+      authKey,
+    });
+    // the key light sits at the sun → illumination comes from the sun's direction
+    light.current?.position.copy(g.position);
   });
-
-  const showGizmo = tune.active && !tune.scrollerTop && target === -2 && mounted && !!mesh.current;
 
   return (
     <>
-      <directionalLight ref={light} intensity={4} />
-      <mesh ref={mesh}>
-        <sphereGeometry args={[1, 32, 32]} />
-        {/* unlit bright material so it reads as a glowing sun */}
-        <meshBasicMaterial color="#ffd27f" toneMapped={false} />
-      </mesh>
-      {showGizmo && <TransformControls object={mesh.current!} mode={mode} space={space} />}
+      {/* key light — emitted FROM the sun's position (target = origin) */}
+      <directionalLight ref={light} color="#fff2d8" intensity={4} />
+      <group ref={setBody}>
+        {variant === 1 ? (
+          <SunBodyFlow atmo={atmo} />
+        ) : variant === 2 ? (
+          <SunBodyPlasma atmo={atmo} />
+        ) : (
+          <SunBody atmo={atmo} />
+        )}
+      </group>
     </>
   );
 }

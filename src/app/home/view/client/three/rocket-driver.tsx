@@ -1,60 +1,101 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useRef, useSyncExternalStore } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
-import { TransformControls } from "@react-three/drei";
 import * as THREE from "three";
 import { RocketModel } from "@/app/_three/rocket-model";
 import { flight } from "../../../vm/flight-progress.store";
-import { rocketSegment, getRocketKfById, updateRocketKf } from "./flight-keyframes";
-
-const CAM_BASE: [number, number, number] = [0, 0.6, 6];
+import {
+  ROCKET_CH,
+  CAM_CH,
+  evalPos,
+  evalRotSeg,
+  evalCam,
+  getPosKf,
+  getRotKf,
+  getCamKf,
+  samplePos,
+  sampleRot,
+  updatePosKf,
+  updateRotKf,
+} from "./flight-keyframes";
 
 // Scratch objects reused every frame (no per-frame allocation).
-const aPos = new THREE.Vector3();
-const bPos = new THREE.Vector3();
 const tPos = new THREE.Vector3();
 const eA = new THREE.Euler();
 const eB = new THREE.Euler();
 const qA = new THREE.Quaternion();
 const qB = new THREE.Quaternion();
 const tQuat = new THREE.Quaternion();
-const aCam = new THREE.Vector3();
-const bCam = new THREE.Vector3();
 const tCamPos = new THREE.Vector3();
-const aLook = new THREE.Vector3();
-const bLook = new THREE.Vector3();
 const tCamLook = new THREE.Vector3();
 const curLook = new THREE.Vector3(0, 0, 0);
 
 const r2 = (n: number) => +n.toFixed(2);
 const r3 = (n: number) => +n.toFixed(3);
 
+/** Evaluate the rocket's pos/rot tracks at `p` straight into the group
+ * (interp-aware: spline/bezier path + timing handled inside the eval core). */
+function applyRocketAt(p: number, g: THREE.Group, lerpK: number | null) {
+  const ep = evalPos(ROCKET_CH, p);
+  if (ep) {
+    tPos.set(ep.pos[0], ep.pos[1], ep.pos[2]);
+    if (lerpK === null) {
+      g.position.copy(tPos);
+      g.scale.setScalar(ep.scale);
+    } else {
+      g.position.lerp(tPos, lerpK);
+      g.scale.setScalar(THREE.MathUtils.lerp(g.scale.x, ep.scale, lerpK));
+    }
+  }
+  const sr = evalRotSeg(ROCKET_CH, p);
+  if (sr) {
+    qA.setFromEuler(eA.set(sr.a[0], sr.a[1], sr.a[2]));
+    qB.setFromEuler(eB.set(sr.b[0], sr.b[1], sr.b[2]));
+    tQuat.slerpQuaternions(qA, qB, sr.f);
+    if (lerpK === null) g.quaternion.copy(tQuat);
+    else g.quaternion.slerp(tQuat, lerpK);
+  }
+}
+
+/** Evaluate the CAM track at `p` and drive `camera` (+ module `curLook`). */
+function applyCamAt(p: number, camera: THREE.Camera, lerpK: number | null) {
+  const ec = evalCam(p);
+  tCamPos.set(ec.pos[0], ec.pos[1], ec.pos[2]);
+  tCamLook.set(ec.look[0], ec.look[1], ec.look[2]);
+  if (lerpK === null) {
+    camera.position.copy(tCamPos);
+    curLook.copy(tCamLook);
+  } else {
+    camera.position.lerp(tCamPos, lerpK);
+    curLook.lerp(tCamLook, lerpK);
+  }
+  camera.lookAt(curLook);
+}
+
 /**
- * Drives the rocket + camera from scroll progress along the rocket TIMELINE
- * (`rocketSegment`). No React state, no re-render in the hot path.
+ * Drives the rocket + camera from scroll progress along their PROPERTY tracks
+ * (rocket pos/rot + cam). No React state, no re-render in the hot path.
  *
- * Tune mode:
- * - scroller on top: rocket flies the timeline with the scroll (live preview).
- * - canvas on top: parked at the scrubbed `t`. If a keyframe is selected, the
- *   gizmo/sliders author it (and it persists); otherwise the rocket previews the
- *   interpolated pose so you can see where a new keyframe would start.
+ * PROD-lean: this owns the rocket pose/camera for the scroll flight and (in
+ * dev) for authoring the ROCKET channel's keyframes — per property: a selected
+ * pos-key persists position+scale, a selected rot-key persists rotation; the
+ * OTHER property is frozen at the key's t (sampled) so what you see is the pose
+ * the timeline will play there. The drei gizmo lives in the dev-only authoring
+ * chunk; when a NON-rocket body is the target, this only previews the rocket
+ * pose and leaves the camera/orbit to that chunk.
  */
 export function RocketDriver() {
   const group = useRef<THREE.Group>(null);
-  const { camera, controls } = useThree();
+  const { camera } = useThree();
   const tune = useSyncExternalStore(flight.subscribeTune, flight.getTune, flight.getTune);
   const target = useSyncExternalStore(flight.subscribeTune, flight.getTuneTarget, flight.getTuneTarget);
-  const mode = useSyncExternalStore(flight.subscribeTune, flight.getTuneMode, flight.getTuneMode);
-  const space = useSyncExternalStore(flight.subscribeTune, flight.getTuneSpace, flight.getTuneSpace);
-  const selId = useSyncExternalStore(flight.subscribeTune, flight.getSelectedRocketKf, flight.getSelectedRocketKf);
-
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
 
   const lastV = useRef(-1);
-  const lastSel = useRef(-999);
+  const lastSel = useRef("?"); // `${prop}:${id}` of the last rocket selection
+  const lastCamSel = useRef(-999);
   const prevCanvasOff = useRef(false);
+  const lastProg = useRef(-999); // last scrub progress (to detect active scrubbing)
 
   useFrame((_, delta) => {
     const g = group.current;
@@ -62,48 +103,134 @@ export function RocketDriver() {
 
     const k = 1 - Math.exp(-flight.getDamp() * delta); // frame-rate independent
 
-    // ---- Manual authoring: canvas on top (orbit camera + drag gizmo) ----
+    // ---- Manual tune: canvas on top ----
     if (tune.active && !tune.scrollerTop) {
-      const c = controls as { target?: THREE.Vector3; update?: () => void } | null;
-      if (!prevCanvasOff.current && c?.target) {
-        c.target.copy(curLook);
-        c.update?.();
-        prevCanvasOff.current = true;
+      // Selecting a CAM-lane keyframe SEEDS the camera from that keyframe once
+      // (whatever the target), so orbit edits start from the authored shot —
+      // never from wherever the camera happened to be (WYSIWYG persist).
+      // EXCEPT in freecam: its auto-key selects keys as you fly, and seeding
+      // would yank the camera away from where you free-roamed it.
+      const selCamId = flight.getSelectedPropIn(CAM_CH)?.id ?? -1;
+      if (selCamId !== lastCamSel.current) {
+        lastCamSel.current = selCamId;
+        if (selCamId >= 0 && flight.getTool() !== "freecam") {
+          const ck = getCamKf(selCamId);
+          if (ck) {
+            camera.position.set(ck.pos[0], ck.pos[1], ck.pos[2]);
+            curLook.set(ck.look[0], ck.look[1], ck.look[2]);
+            camera.lookAt(curLook);
+            flight.setCamReadout(
+              [r2(ck.pos[0]), r2(ck.pos[1]), r2(ck.pos[2])],
+              [r2(ck.look[0]), r2(ck.look[1]), r2(ck.look[2])],
+            );
+          }
+        }
       }
 
-      const selKf = selId >= 0 ? getRocketKfById(selId) : undefined;
+      const selR = flight.getSelectedPropIn(ROCKET_CH);
+      // bodyVersion in the key: external writers (graph value-drags, Ctrl+V,
+      // t-input, timeline drags) bump it so we RE-SEED from the edited keyframe
+      // instead of persisting the stale on-screen pose right back over it.
+      const selKey = selR ? `${selR.prop}:${selR.id}:${flight.getBodyVersion()}` : "";
 
-      if (selKf) {
-        // seed the rocket from the selected keyframe when selection changes
-        if (selId !== lastSel.current) {
-          g.position.set(selKf.pos[0], selKf.pos[1], selKf.pos[2]);
-          g.rotation.set(selKf.rot[0], selKf.rot[1], selKf.rot[2]);
-          g.scale.setScalar(selKf.scale);
+      if (target === -1 && !selR) {
+        // Rocket target, no rocket keyframe selected: preview the pose at the
+        // scrub point.
+        const p = flight.getProgress();
+        applyRocketAt(p, g, null);
+
+        // Camera FOLLOWS the timeline while you actively scrub (progress moving).
+        // When the scrub is still, the camera is left free so you can orbit.
+        if (Math.abs(p - lastProg.current) > 1e-5) {
+          applyCamAt(p, camera, null);
+          flight.setCamReadout(
+            [r2(camera.position.x), r2(camera.position.y), r2(camera.position.z)],
+            [r2(curLook.x), r2(curLook.y), r2(curLook.z)],
+          );
         }
-        // slider-authored transform applies only on change (gizmo owns it otherwise)
-        const v = flight.getTuneVersion();
-        if (v !== lastV.current) {
-          const t = flight.getTuneTransform();
-          g.position.set(t.pos[0], t.pos[1], t.pos[2]);
-          g.rotation.set(t.rot[0], t.rot[1], t.rot[2]);
-          g.scale.setScalar(t.scale);
-          lastV.current = v;
-        }
-      } else {
-        // no keyframe selected → preview the interpolated pose at the scrub point
-        const { a, b, f } = rocketSegment(flight.getProgress());
-        g.position.set(
-          a.pos[0] + (b.pos[0] - a.pos[0]) * f,
-          a.pos[1] + (b.pos[1] - a.pos[1]) * f,
-          a.pos[2] + (b.pos[2] - a.pos[2]) * f,
-        );
-        qA.setFromEuler(eA.set(a.rot[0], a.rot[1], a.rot[2]));
-        qB.setFromEuler(eB.set(b.rot[0], b.rot[1], b.rot[2]));
-        g.quaternion.slerpQuaternions(qA, qB, f);
-        g.scale.setScalar(a.scale + (b.scale - a.scale) * f);
+        lastProg.current = p;
+
+        flight.setRocketReadout({
+          pos: [r2(g.position.x), r2(g.position.y), r2(g.position.z)],
+          rot: [r3(g.rotation.x), r3(g.rotation.y), r3(g.rotation.z)],
+          scale: r2(g.scale.x),
+        });
+
         lastV.current = flight.getTuneVersion();
+        lastSel.current = selKey;
+        prevCanvasOff.current = true; // orbit active → snap camera when leaving
+        return;
       }
-      lastSel.current = selId;
+
+      if (target !== -1) {
+        // Editing a planet / sun / null: the rocket just previews its
+        // interpolated pose; the authoring chunk owns the camera + orbit.
+        applyRocketAt(flight.getProgress(), g, null);
+        lastSel.current = selKey;
+        lastV.current = flight.getTuneVersion();
+        // keep lastProg current so switching back to the rocket target doesn't
+        // fire a spurious camera-follow (camera stays where you orbited it).
+        lastProg.current = flight.getProgress();
+        prevCanvasOff.current = true; // orbit active → snap camera when leaving
+        return;
+      }
+
+      // ---- Authoring a ROCKET keyframe (target === -1, selR set): persist the
+      // SELECTED property only; the other property is frozen at the key's t so
+      // the on-screen pose is exactly what plays back there. Camera belongs to
+      // the orbit controller (cam channel). ----
+      if (!selR) return; // unreachable — narrows TS
+      const selChanged = selKey !== lastSel.current;
+      const enteredCanvas = !prevCanvasOff.current;
+      if (selChanged) {
+        // Restore the pose the key describes so the gizmo lands on it.
+        if (selR.prop === "pos") {
+          const kf = getPosKf(ROCKET_CH, selR.id);
+          if (kf) {
+            g.position.set(kf.pos[0], kf.pos[1], kf.pos[2]);
+            g.scale.setScalar(kf.scale);
+            const rot = sampleRot(ROCKET_CH, kf.t);
+            g.rotation.set(rot[0], rot[1], rot[2]);
+          }
+        } else {
+          const kf = getRotKf(ROCKET_CH, selR.id);
+          if (kf) {
+            g.rotation.set(kf.rot[0], kf.rot[1], kf.rot[2]);
+            const ps = samplePos(ROCKET_CH, kf.t);
+            g.position.set(ps.pos[0], ps.pos[1], ps.pos[2]);
+            g.scale.setScalar(ps.scale);
+          }
+        }
+      }
+      lastSel.current = selKey;
+      prevCanvasOff.current = true;
+
+      // Camera FOLLOWS the timeline only while actively seeking/scrubbing.
+      {
+        const p = flight.getProgress();
+        if (Math.abs(p - lastProg.current) > 1e-5) {
+          applyCamAt(p, camera, null);
+          flight.setCamReadout(
+            [r2(camera.position.x), r2(camera.position.y), r2(camera.position.z)],
+            [r2(curLook.x), r2(curLook.y), r2(curLook.z)],
+          );
+        }
+        lastProg.current = p;
+      }
+
+      // slider-authored transform applies only on change (gizmo owns it otherwise).
+      // On (re)entering canvas-on or switching keyframes, DISCARD any pending bump:
+      // it's stale (authored against another kf / while the scroller was on).
+      const v = flight.getTuneVersion();
+      if (selChanged || enteredCanvas) {
+        lastV.current = v;
+      } else if (v !== lastV.current) {
+        const t = flight.getTuneTransform();
+        g.position.set(t.pos[0], t.pos[1], t.pos[2]);
+        g.rotation.set(t.rot[0], t.rot[1], t.rot[2]);
+        g.scale.setScalar(t.scale);
+        lastV.current = v;
+      }
 
       flight.setRocketReadout({
         pos: [r2(g.position.x), r2(g.position.y), r2(g.position.z)],
@@ -111,61 +238,30 @@ export function RocketDriver() {
         scale: r2(g.scale.x),
       });
 
-      const req = flight.consumeCamLoad();
-      if (req) {
-        camera.position.set(req.pos[0], req.pos[1], req.pos[2]);
-        if (c?.target) c.target.set(req.look[0], req.look[1], req.look[2]);
-        c?.update?.();
+      // persist ONLY the selected property into its track
+      if (selR.prop === "pos") {
+        updatePosKf(ROCKET_CH, selR.id, {
+          pos: [g.position.x, g.position.y, g.position.z],
+          scale: g.scale.x,
+        });
+      } else {
+        updateRotKf(ROCKET_CH, selR.id, {
+          rot: [g.rotation.x, g.rotation.y, g.rotation.z],
+        });
       }
-      const tgt = c?.target;
-      flight.setCamReadout(
-        [r2(camera.position.x), r2(camera.position.y), r2(camera.position.z)],
-        tgt ? [r2(tgt.x), r2(tgt.y), r2(tgt.z)] : [0, 0, 0],
-      );
-
-      // persist edits into the selected keyframe so scrolling reflects them
-      if (selKf) {
-        const camPos: [number, number, number] = [camera.position.x, camera.position.y, camera.position.z];
-        const camLook: [number, number, number] = tgt ? [tgt.x, tgt.y, tgt.z] : [0, 0, 0];
-        if (target === -1) {
-          updateRocketKf(selId, {
-            pos: [g.position.x, g.position.y, g.position.z],
-            rot: [g.rotation.x, g.rotation.y, g.rotation.z],
-            scale: g.scale.x,
-            camPos,
-            camLook,
-          });
-        } else {
-          updateRocketKf(selId, { camPos, camLook });
-        }
-      }
-      return; // camera is OrbitControls in manual tune mode
+      return;
     }
+
+    // First scroll-driven frame right after leaving canvas-authoring: SNAP to the
+    // target instead of easing (avoids ~0.5s drift from the stale authoring pose +
+    // module-level `curLook`). In prod the scroller is always on → never snaps.
+    const justLeftCanvas = prevCanvasOff.current;
     prevCanvasOff.current = false;
 
     // ---- Scroll-driven flight (production + scroller-on tune) ----
-    const { a, b, f } = rocketSegment(flight.getProgress());
-
-    aPos.set(a.pos[0], a.pos[1], a.pos[2]);
-    bPos.set(b.pos[0], b.pos[1], b.pos[2]);
-    tPos.lerpVectors(aPos, bPos, f);
-    qA.setFromEuler(eA.set(a.rot[0], a.rot[1], a.rot[2]));
-    qB.setFromEuler(eB.set(b.rot[0], b.rot[1], b.rot[2]));
-    tQuat.slerpQuaternions(qA, qB, f);
-    g.position.lerp(tPos, k);
-    g.quaternion.slerp(tQuat, k);
-    const s = THREE.MathUtils.lerp(a.scale, b.scale, f);
-    g.scale.setScalar(THREE.MathUtils.lerp(g.scale.x, s, k));
-
-    aCam.set(...(a.camPos ?? CAM_BASE));
-    bCam.set(...(b.camPos ?? CAM_BASE));
-    tCamPos.lerpVectors(aCam, bCam, f);
-    aLook.set(...(a.camLook ?? [0, 0, 0]));
-    bLook.set(...(b.camLook ?? [0, 0, 0]));
-    tCamLook.lerpVectors(aLook, bLook, f);
-    camera.position.lerp(tCamPos, k);
-    curLook.lerp(tCamLook, k);
-    camera.lookAt(curLook);
+    const p = flight.getProgress();
+    applyRocketAt(p, g, justLeftCanvas ? null : k);
+    applyCamAt(p, camera, justLeftCanvas ? null : k);
 
     if (tune.active) {
       flight.setRocketReadout({
@@ -176,15 +272,15 @@ export function RocketDriver() {
     }
   });
 
-  const showGizmo =
-    tune.active && !tune.scrollerTop && target === -1 && selId >= 0 && mounted && !!group.current;
+  // stable ref → registers once on mount / unmount, not every render
+  const setGroup = useCallback((el: THREE.Group | null) => {
+    group.current = el;
+    flight.registerBody(-1, el);
+  }, []);
 
   return (
-    <>
-      <group ref={group}>
-        <RocketModel />
-      </group>
-      {showGizmo && <TransformControls object={group.current!} mode={mode} space={space} />}
-    </>
+    <group ref={setGroup}>
+      <RocketModel />
+    </group>
   );
 }

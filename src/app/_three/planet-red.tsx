@@ -1,10 +1,12 @@
 "use client";
 
 import * as THREE from "three";
-import { AtmosphereGlow } from "./atmosphere-glow";
+import { AtmosphereGlow, type AtmosphereGlowProps } from "./atmosphere-glow";
 
 export interface PlanetRedProps {
   scale?: number;
+  /** Live atmosphere-glow overrides (from the dev tuner). */
+  atmo?: Partial<AtmosphereGlowProps>;
 }
 
 // 3-step toon ramp (same look as the rocket body).
@@ -24,7 +26,7 @@ const ATMO = "#ff5a4d";
  * additive "atmosphere" shell. Lit by the scene lights. Render inside an R3F
  * scene (e.g. <SpaceCanvas>); position/scale it from the parent.
  */
-export function PlanetRed({ scale = 1 }: PlanetRedProps) {
+export function PlanetRed({ scale = 1, atmo }: PlanetRedProps) {
   return (
     <group scale={scale}>
       {/* body */}
@@ -32,8 +34,8 @@ export function PlanetRed({ scale = 1 }: PlanetRedProps) {
         <sphereGeometry args={[1, 64, 64]} />
         <meshToonMaterial color={BODY} gradientMap={gradientMap} />
       </mesh>
-      {/* atmosphere glow (fresnel rim shell) */}
-      <AtmosphereGlow color={ATMO} />
+      {/* atmosphere glow (soft radial halo) */}
+      <AtmosphereGlow color={ATMO} scale={1.7} {...atmo} />
     </group>
   );
 }

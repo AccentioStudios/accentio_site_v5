@@ -27,6 +27,13 @@ const FlightTimeline =
     ? dynamic(() => import("./flight-timeline.client").then((m) => m.FlightTimeline), { ssr: false })
     : () => null;
 
+// Dev-only editor HUD (tool rail + axis/orbit switches + target label + context
+// menu). Stripped from production bundles.
+const FlightHud =
+  process.env.NODE_ENV !== "production"
+    ? dynamic(() => import("./flight-hud.client").then((m) => m.FlightHud), { ssr: false })
+    : () => null;
+
 interface StoryboardShellProps {
   nav: NavItem[];
   dotLabels: string[];
@@ -50,6 +57,7 @@ export function StoryboardShell({ nav, dotLabels, children }: StoryboardShellPro
         <SpaceCanvas />
         <FlightTuner />
         <FlightTimeline />
+        <FlightHud />
 
         {/* ===== GLOBAL COCKPIT FRAME (windshield vignette over every slide) ===== */}
         <CockpitFrame />
