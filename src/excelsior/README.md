@@ -32,12 +32,12 @@ import { Button, Badge, Card, Avatar, Icon, Material, tokens, cn } from "@/excel
 | `styles/tokens/spacing.css` | Spacing scale, radii, shadows |
 | `styles/tokens/materials.css` | Topaz / Crystal / Metal materials + elevation `dp` tables |
 | `styles/tokens/effects.css` | Ambient glows, motion tokens |
-| `styles/tokens/fonts.css` | Montserrat + Inter (Google Fonts) + self-hosted `Excelsior-Icons` |
+| `styles/tokens/fonts.css` | Montserrat + Inter (self-hosted variable woff2) + `Excelsior-Icons` |
 | `styles/tokens/icons.css` | `.ex-<name>-icon` glyph classes (~150) |
 | `styles/tokens/base.css` | Brand defaults for bare headings/links |
 | `tokens/index.ts` | Tokens as JS values (`tokens.colors`, `tokens.gradients`, …) |
 | `components/` | `Button`, `Badge`, `Card`, `Avatar`, `Icon`, `Material` |
-| `assets/fonts/` | `Excelsior-Icons.woff` (the brand icon font) |
+| `assets/fonts/` | Montserrat/Inter variable `.woff2` (latin) + `Excelsior-Icons.woff` |
 | `lib/cn.ts` | Tiny className joiner (no external dep) |
 
 ## Theming
@@ -69,7 +69,7 @@ React peer dep, CSS `sideEffects`). To publish it:
 2. Add a build step (e.g. `tsup`/`vite` library mode) emitting `dist/` + types,
    and copy `assets/` + `styles/` to the package output.
 3. Point `main`/`module`/`types`/`exports` at `dist/`.
-4. Optionally self-host Inter + Montserrat (drop woff2 into `assets/fonts/` and
-   swap the Google `@import` in `styles/tokens/fonts.css` for `@font-face`).
+4. Fonts are already self-hosted (variable woff2 in `assets/fonts/`, latin
+   subset — no external font requests, works offline / behind blockers).
 
 Until then it is consumed directly from source via the `@/excelsior` alias.
