@@ -7,7 +7,7 @@ import type { FooterLink } from "../../../domain/entity/home.entity";
  */
 
 export const BLOG_URL = "https://blog.accentiostudios.com";
-export const CONTACT_EMAIL = "hola@accentiostudios.com";
+export const CONTACT_EMAIL = "hello@accentiostudios.com";
 
 export const SOCIAL_LINKS: FooterLink[] = [
   { label: "X", href: "https://x.com/accentiostudios/?utm_source=web" },

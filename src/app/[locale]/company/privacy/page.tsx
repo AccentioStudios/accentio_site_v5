@@ -9,7 +9,7 @@ import { PRIVACY, COMPANY } from "./content";
 
 const SITE_URL = "https://accentiostudios.com";
 const CNPJ = "45.024.263/0001-79";
-const PRIVACY_EMAIL = "hola@accentiostudios.com";
+const PRIVACY_EMAIL = "hello@accentiostudios.com";
 
 const DESCRIPTIONS = {
   es: "Cómo Accentio Studios recopila, utiliza, comparte y protege tu información personal.",
