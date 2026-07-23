@@ -1,8 +1,10 @@
+import type { HomeCopy } from "@/feature/core/home/domain/entity/home.entity";
+
 /**
  * S4 · Cinturón / pregunta — asteroid belt + weaving ship + centered question.
  * Server-rendered; no interactivity.
  */
-export function S4Cinturon() {
+export function S4Cinturon({ copy }: { copy: HomeCopy["belt"] }) {
   return (
     <section
       data-slide
@@ -13,7 +15,7 @@ export function S4Cinturon() {
         <div style={{ width: "120vw", height: 130, borderTop: "1.5px solid rgba(137,212,240,.4)", borderBottom: "1.5px solid rgba(137,212,240,.25)", transform: "rotate(-12deg)" }} />
       </div>
       <h2 style={{ position: "relative", fontFamily: "'Montserrat',sans-serif", fontWeight: 700, color: "#fff", lineHeight: 1.12, fontSize: "clamp(28px,4.4vw,54px)", margin: 0, textAlign: "center", maxWidth: "18ch" }}>
-        ¿Y si <span style={{ fontFamily: "'Montserrat',sans-serif", fontStyle: "italic", fontWeight: 400, color: "#89D4F0" }}>cualquiera</span> pudiera competir como ellos?
+        {copy.headline.pre}<span style={{ fontFamily: "'Montserrat',sans-serif", fontStyle: "italic", fontWeight: 400, color: "#89D4F0" }}>{copy.headline.accent}</span>{copy.headline.post}
       </h2>
     </section>
   );

@@ -1,6 +1,8 @@
 "use client";
 
 import { type CSSProperties, type ReactNode } from "react";
+import type { Lang } from "@/bootstrap/i18n/locale";
+import { LanguageSwitcher } from "../../../_components/language-switcher.client";
 import dynamic from "next/dynamic";
 import type { NavItem } from "@/feature/core/home/domain/entity/home.entity";
 import { useStoryboard } from "../../vm/use-storyboard.vm";
@@ -37,6 +39,10 @@ const FlightHud =
 interface StoryboardShellProps {
   nav: NavItem[];
   dotLabels: string[];
+  /** Active language — drives the switcher and the hero hint copy. */
+  lang: Lang;
+  /** "Scroll para iniciar" in the active language. */
+  scrollHint: string;
   /** The storyboard slides (server-rendered section components). */
   children: ReactNode;
 }
@@ -61,7 +67,7 @@ const navItemStyle: CSSProperties = {
  * slides themselves are server components passed as `children` (SSR), keeping
  * interactivity to this island only.
  */
-export function StoryboardShell({ nav, dotLabels, children }: StoryboardShellProps) {
+export function StoryboardShell({ nav, dotLabels, lang, scrollHint, children }: StoryboardShellProps) {
   const { setScroller, onScroll, go, goTop, idx } = useStoryboard();
 
   return (
@@ -81,7 +87,7 @@ export function StoryboardShell({ nav, dotLabels, children }: StoryboardShellPro
         <CockpitFrame />
 
         {/* scroll-to-start hint — above the vignette; fades out when leaving S1 */}
-        <HeroScrollHint visible={idx === 0} />
+        <HeroScrollHint visible={idx === 0} label={scrollHint} />
 
         {/* ===== HEADER PROGRESSIVE BLUR BACKDROP ===== */}
         <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 140, zIndex: 35, pointerEvents: "none" }}>
@@ -112,6 +118,7 @@ export function StoryboardShell({ nav, dotLabels, children }: StoryboardShellPro
                 </button>
               ),
             )}
+            <LanguageSwitcher current={lang} />
           </nav>
         </div>
 

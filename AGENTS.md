@@ -122,9 +122,28 @@ export function makeGetThing() {
 Scaffold built. `src/app/` (App Router) + `feature/core/home` (domain/data) +
 `bootstrap/di` trees exist. The **Excelsior design system** lives self-contained at
 `src/excelsior/` (tokens, fonts, core components — see its `README.md`; meant to be
-extractable as `@accentio/excelsior`). The home route `/` renders the **"El viaje de
-crear"** storyboard (12 SSR section components + a client shell that owns the snap
-scroller). `next build` passes.
+extractable as `@accentio/excelsior`). The home route `/[locale]` renders the
+**"El viaje de crear"** storyboard (12 SSR section components + a client shell that
+owns the snap scroller). `next build` passes.
 
-Pending: `git init` (still not a git repo); the **3D toon-shaded render** of the
-storyboard's planets + rocket per `docs/design.md` (currently flat-2D placeholders).
+### i18n (es · en · pt) — hard rule
+
+**Every page and sub-page MUST ship the language selector.** Routing is sub-path
+(`/es`, `/en`, `/pt`) so each language has its own indexable URL, translated
+metadata and its own OG image.
+
+- `src/bootstrap/i18n/locale.ts` — `Lang`, `DEFAULT_LANG`, `matchLang()`, tags.
+- `src/proxy.ts` — **Next 16 renamed `middleware` → `proxy`**. Redirects a
+  locale-less path using: explicit cookie → `Accept-Language` → default.
+- `src/app/[locale]/…` — all routes; `generateStaticParams` prerenders the three.
+  `app/layout.tsx` is a pass-through (CSS only); `<html lang>` lives in
+  `app/[locale]/layout.tsx`.
+- `src/app/_components/language-switcher.client.tsx` — swaps the locale segment,
+  persists to localStorage **and** a cookie (the proxy reads the cookie).
+- Copy: `feature/core/home/data/datasource/content/home.{es,en,pt}.ts`, with
+  locale-independent values (gradients, URLs) in `shared.ts`. Headlines are
+  `{pre, accent, post}` so the italic accent word survives translation.
+
+Pending: the **3D toon-shaded render** of the storyboard's planets + rocket per
+`docs/design.md` (currently flat-2D placeholders); a copywriter pass over the
+EN/PT translations (first draft was machine-written).

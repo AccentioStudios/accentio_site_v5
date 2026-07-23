@@ -78,8 +78,58 @@ export interface ContactInfo {
   note: string;
 }
 
+/**
+ * A headline split into three parts so the ACCENT renders italic — the brand's
+ * "regla madre": one word per headline carries *el acento*. Keep `pre`/`post`
+ * trailing/leading spaces in the copy; the view concatenates verbatim.
+ */
+export interface Headline {
+  pre: string;
+  accent: string;
+  post: string;
+}
+
+/** Every translatable string rendered by the storyboard sections. */
+export interface HomeCopy {
+  hero: {
+    eyebrow: string;
+    headline: Headline;
+    lead: string;
+    cta: string;
+    scrollHint: string;
+    /** Cockpit HUD telemetry + pre-flight checklist labels. */
+    hud: { checklist: string; nav: string; prop: string; ign: string };
+  };
+  planetFront: { eyebrow: string; headline: Headline };
+  planetBehind: { eyebrow: string; headline: Headline };
+  belt: { headline: Headline };
+  clarity: { headline: Headline; body: string };
+  problem: { headline: Headline; body: string };
+  services: {
+    label: string;
+    /** Prefix for each step, e.g. "Servicio 01". */
+    itemPrefix: string;
+    climaxLead: string;
+    climaxHeadline: Headline;
+  };
+  products: { eyebrow: string; headline: Headline };
+  projects: { eyebrow: string; headline: Headline };
+  numbers: { title: string };
+  clients: { eyebrow: string; headline: Headline; cta: string; trust: string };
+  contact: {
+    eyebrow: string;
+    headline: Headline;
+    budgetLabel: string;
+    send: string;
+    contactLabel: string;
+    privacy: string;
+  };
+}
+
 /** The full content model for the home page. */
 export interface HomeContent {
+  /** All section chrome copy (headlines, eyebrows, labels, CTAs). */
+  copy: HomeCopy;
   nav: NavItem[];
   /** Labels for the right-edge dot navigation (one per slide). */
   dotLabels: string[];

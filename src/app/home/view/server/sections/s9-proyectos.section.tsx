@@ -1,19 +1,19 @@
 import { Badge } from "@/excelsior";
-import type { Project } from "@/feature/core/home/domain/entity/home.entity";
+import type { HomeCopy, Project } from "@/feature/core/home/domain/entity/home.entity";
 
 /**
  * S9 · Planetas visitados · Proyectos — "Planetas que ya visitamos".
  * Server-rendered; the project grid is data-driven from the `projects` prop.
  */
-export function S9Proyectos({ projects }: { projects: Project[] }) {
+export function S9Proyectos({ projects, copy }: { projects: Project[]; copy: HomeCopy["projects"] }) {
   return (
     <section
       data-slide
       style={{ minHeight: "100vh", scrollSnapAlign: "start", position: "relative", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "clamp(36px,6vh,58px)", padding: "0 clamp(24px,7vw,110px)", background: "transparent", overflow: "hidden" }}
     >
       <div style={{ position: "relative", textAlign: "center" }}>
-        <div style={{ fontFamily: "'Inter',sans-serif", color: "#89D4F0", fontSize: 13, letterSpacing: "2px", textTransform: "uppercase", marginBottom: 12 }}>Planetas que ya visitamos</div>
-        <h2 style={{ fontFamily: "'Montserrat',sans-serif", fontWeight: 700, color: "#fff", lineHeight: 1.08, fontSize: "clamp(26px,3.8vw,48px)", margin: 0, maxWidth: "20ch" }}>Mundos que ya pusimos <span style={{ fontFamily: "'Montserrat',sans-serif", fontStyle: "italic", fontWeight: 400, color: "#89D4F0" }}>en órbita</span></h2>
+        <div style={{ fontFamily: "'Inter',sans-serif", color: "#89D4F0", fontSize: 13, letterSpacing: "2px", textTransform: "uppercase", marginBottom: 12 }}>{copy.eyebrow}</div>
+        <h2 style={{ fontFamily: "'Montserrat',sans-serif", fontWeight: 700, color: "#fff", lineHeight: 1.08, fontSize: "clamp(26px,3.8vw,48px)", margin: 0, maxWidth: "20ch" }}>{copy.headline.pre}<span style={{ fontFamily: "'Montserrat',sans-serif", fontStyle: "italic", fontWeight: 400, color: "#89D4F0" }}>{copy.headline.accent}</span>{copy.headline.post}</h2>
       </div>
       <div style={{ position: "relative", width: "100%", maxWidth: 1080 }}>
         {/* solid trail through the planet centers (ship now in the 3D canvas) */}

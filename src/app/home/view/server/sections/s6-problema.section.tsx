@@ -1,8 +1,10 @@
+import type { HomeCopy } from "@/feature/core/home/domain/entity/home.entity";
+
 /**
  * S6 · Órbita · principio B — "el problema guía el diseño".
  * Server-rendered; pure literal markup, no interactivity.
  */
-export function S6Problema() {
+export function S6Problema({ copy }: { copy: HomeCopy["problem"] }) {
   return (
     <section
       data-slide
@@ -11,10 +13,10 @@ export function S6Problema() {
       {/* orbit planet + ship now live in the 3D <SpaceCanvas> behind the page */}
       <div style={{ position: "relative", maxWidth: "min(44ch, 100%)" }}>
         <h3 style={{ fontFamily: "'Montserrat',sans-serif", fontWeight: 700, color: "#fff", fontSize: "clamp(26px,3.4vw,44px)", margin: "0 0 16px", borderBottom: "1.4px solid rgba(255,255,255,.2)", paddingBottom: 14 }}>
-          El problema <span style={{ fontFamily: "'Montserrat',sans-serif", fontStyle: "italic", fontWeight: 400, color: "#45D6CE" }}>guía</span> el diseño
+          {copy.headline.pre}<span style={{ fontFamily: "'Montserrat',sans-serif", fontStyle: "italic", fontWeight: 400, color: "#45D6CE" }}>{copy.headline.accent}</span>{copy.headline.post}
         </h3>
         <p style={{ fontFamily: "'Inter',sans-serif", color: "rgba(255,255,255,.8)", fontSize: "clamp(16px,1.5vw,20px)", lineHeight: 1.55, margin: 0 }}>
-          Cada pantalla, interacción y animación sirve a la solución. Si no ayuda a resolver el problema real, no va.
+          {copy.body}
         </p>
       </div>
     </section>

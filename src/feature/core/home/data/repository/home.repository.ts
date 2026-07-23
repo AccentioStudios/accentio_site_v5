@@ -1,3 +1,4 @@
+import type { Lang } from "@/bootstrap/i18n/locale";
 import type { IHomeRepository } from "../../domain/i-repository/i-home.repository";
 import type { HomeContent } from "../../domain/entity/home.entity";
 import type { HomeStaticDataSource } from "../datasource/home.static";
@@ -10,7 +11,7 @@ import type { HomeStaticDataSource } from "../datasource/home.static";
 export class HomeRepository implements IHomeRepository {
   constructor(private readonly dataSource: HomeStaticDataSource) {}
 
-  async getHome(): Promise<HomeContent> {
-    return this.dataSource.get();
+  async getHome(lang: Lang): Promise<HomeContent> {
+    return this.dataSource.get(lang);
   }
 }

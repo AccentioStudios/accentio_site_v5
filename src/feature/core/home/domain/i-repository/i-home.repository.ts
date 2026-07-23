@@ -1,3 +1,4 @@
+import type { Lang } from "@/bootstrap/i18n/locale";
 import type { HomeContent } from "../entity/home.entity";
 
 /**
@@ -5,5 +6,5 @@ import type { HomeContent } from "../entity/home.entity";
  * Implemented in the data layer; the domain depends only on this interface.
  */
 export interface IHomeRepository {
-  getHome(): Promise<HomeContent>;
+  getHome(lang: Lang): Promise<HomeContent>;
 }
