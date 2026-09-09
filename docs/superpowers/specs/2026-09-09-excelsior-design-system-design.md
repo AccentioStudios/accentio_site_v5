@@ -279,6 +279,48 @@ restricción a 19 es de Excelsior y viene de la semilla: los componentes de shad
 funciones planas sin `forwardRef`, con la `ref` llegando por props. En React 18 eso
 instala y tipa sin quejarse, y devuelve una `ref` nula.
 
+### 3.5 `ExcelsiorProvider` y las cadenas de texto
+
+**Las cadenas van por prop, no por diccionario.** Todo componente que tenga texto
+propio, como el `aria-label` del botón de cerrar de un panel, trae un valor por
+defecto **en inglés** y acepta una prop para sobrescribirlo por instancia. Es lo que
+hacen Radix, Base UI y shadcn.
+
+Esto sirve a una app en tres idiomas sin que Excelsior sepa nada de idiomas, y es
+seguro con renderizado en servidor, porque no hay búsqueda en contexto ni detección
+de idioma en el cliente: la cadena es la que pasó el consumidor o la que trae el
+componente. Excelsior no envía diccionario ni depende de ninguna librería de i18n.
+
+**El provider es opcional y tiene dos trabajos.**
+
+```tsx
+<ExcelsiorProvider theme="dark" tokens={{ primary: '#D81926' }}>
+  <App />
+</ExcelsiorProvider>
+```
+
+1. **Tema y sobrescritura de tokens.** Aplica la clase de tema y escribe los tokens
+   recibidos como propiedades personalizadas en línea sobre su propio elemento. Todo
+   lo de adentro las hereda por la cascada normal de CSS, así que un producto reseña
+   la marca sin recompilar. El provider no gobierna las variables, solo abre la puerta
+   de React a un mecanismo que es de CSS.
+2. **Contenedor de portales.** Un tooltip se monta al final de `document.body`, donde
+   se escapa de la clase de tema y, dentro de una ventana emergente de dockview, cae
+   en el documento equivocado. El provider dice a qué contenedor ir.
+
+Sin provider montado, todo funciona: el tema sale de la clase en `<html>` y los
+portales van a `document.body`. Ningún componente lo exige.
+
+### 3.6 Dirección de escritura
+
+**Derecha a izquierda es un no objetivo declarado.** Los tres idiomas del producto,
+español, inglés y portugués, se leen de izquierda a derecha.
+
+En consecuencia, las partes laterales del Scaffold se nombran `edge="left"` y
+`edge="right"`, con vocabulario físico. `start` y `end` en CSS significan dirección
+lógica, y usarlos mientras el CSS y dockview se comportan de forma física sería
+prometer algo que no se cumple.
+
 ---
 
 ## 4. Capa de tokens
@@ -675,9 +717,9 @@ con nombre, que en VS Code vive en `vs/workbench/browser/layout.ts` y dockview n
 <Scaffold layout={layout} onLayoutChange={save} panels={registry}>
   <Scaffold.TitleBar />
   <Scaffold.ActivityBar />
-  <Scaffold.Side edge="start" />
+  <Scaffold.Side edge="left" />
   <Scaffold.Dock />          {/* o <Scaffold.Main />, excluyentes */}
-  <Scaffold.Side edge="end" />
+  <Scaffold.Side edge="right" />
   <Scaffold.Bottom />
   <Scaffold.StatusBar />
 </Scaffold>
@@ -911,8 +953,7 @@ tiempo: es el mismo trabajo en la secuencia donde los errores salen baratos.
    nombrada, `export default` prohibido, `data-slot` sin prefijo.
    b. `.ex-` reservado para CSS escrito a mano.
    c. `ExcelsiorProvider` opcional, con valores por defecto que funcionen, para que
-   ningún átomo lo exija. Provee tema, dirección, contenedor de portales y cadenas
-   traducibles.
+   ningún átomo lo exija. Ver §3.5.
 3. **Cascarón publicado.** Repo con la forma de §0, autenticación de GitHub Packages,
    mapa de exports, build de bunchee, las once guardas con sus fixtures, la matriz de
    instalación, y un paquete cuyo único export es un Button que renderiza un `div` con
@@ -944,18 +985,17 @@ disposiciones; y el sitio corre contra el tarball sin diferencias visuales.
 
 ## 11. Puntos abiertos
 
-Ninguno de estos tiene dueño en este documento. Los tres primeros bloquean el paso 2 de
-§10 y se deciden antes de sembrar el primer átomo.
+Los tres que bloqueaban el paso 2 quedaron cerrados: las cadenas van por prop con valor
+por defecto en inglés (§3.5), el provider existe con dos trabajos (§3.5), y derecha a
+izquierda es no objetivo (§3.6). Lo que sigue abierto no bloquea el arranque.
 
 | # | Abierto | Veredicto |
 |---|---|---|
-| 1 | **Cadenas visibles y de aria** | **Bloquea el paso 2.** El sitio publica en tres idiomas por regla dura, así que un componente con un «Cerrar» incrustado es intraducible. Toca la firma de props de todo átomo con texto. Es la pregunta del `ExcelsiorProvider` |
-| 2 | **Dirección de escritura** | **Bloquea el paso 2.** `Scaffold.Side edge="start"` promete dirección lógica mientras dockview habla de izquierda y derecha y el CSS actual es físico. Comprometerse con propiedades lógicas, o dejar de prometerlas |
-| 3 | **Escala de índice de apilamiento y política de portales** | **Bloquea el paso 8.** El tooltip va a `document.body` y ahí se escapa de la clase de tema; dentro de una ventana emergente de dockview el documento destino es otro |
-| 4 | **Skill instalable de Claude** | Entregable comprometido, diseño diferido. Documenta convenciones, tokens y API para agentes que trabajen en apps consumidoras. Es la respuesta al costo aceptado en §2.2. Referencia: el skill oficial de shadcn se instala con `npx skills add shadcn/ui` |
-| 5 | **Documentación por componente** | Tabla de props, guía de migración y registro de cambios |
-| 6 | **Estados de formulario** | Error, texto de ayuda, marca de obligatorio, deshabilitado contra solo lectura |
-| 7 | **Estado de carga del botón** | Con `aria-busy` y ranuras de icono |
-| 8 | **Subconjunto del font de iconos** | El paquete llevaría 145 glifos y el sitio usa cero. Las primitivas sembradas necesitan unos catorce |
-| 9 | **Espejo de tokens en JavaScript** | `tokens/index.ts` existe hoy, no tiene consumidores y ya diverge del CSS. Generarlo o borrarlo |
-| 10 | **Política de renombres y deprecación de tokens** | La forma en dos niveles vuelve pública cada propiedad cruda |
+| 1 | **Escala de índice de apilamiento** | **Bloquea el paso 8.** El contenedor de portales ya tiene dueño en §3.5; falta la escala de `z-index` para que tooltip, popover y ventana emergente no se pisen |
+| 2 | **Skill instalable de Claude** | Entregable comprometido, diseño diferido. Documenta convenciones, tokens y API para agentes que trabajen en apps consumidoras. Es la respuesta al costo aceptado en §2.2. Referencia: el skill oficial de shadcn se instala con `npx skills add shadcn/ui` |
+| 3 | **Documentación por componente** | Tabla de props, guía de migración y registro de cambios |
+| 4 | **Estados de formulario** | Error, texto de ayuda, marca de obligatorio, deshabilitado contra solo lectura |
+| 5 | **Estado de carga del botón** | Con `aria-busy` y ranuras de icono |
+| 6 | **Subconjunto del font de iconos** | El paquete llevaría 145 glifos y el sitio usa cero. Las primitivas sembradas necesitan unos catorce |
+| 7 | **Espejo de tokens en JavaScript** | `tokens/index.ts` existe hoy, no tiene consumidores y ya diverge del CSS. Generarlo o borrarlo |
+| 8 | **Política de renombres y deprecación de tokens** | La forma en dos niveles vuelve pública cada propiedad cruda |
