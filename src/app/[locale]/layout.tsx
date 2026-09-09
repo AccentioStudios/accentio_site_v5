@@ -10,21 +10,21 @@ const META: Record<Lang, { title: string; description: string; ogImage: string; 
   es: {
     title: "Accentio Studios — El viaje de crear",
     description:
-      "Diseñamos y construimos productos digitales con UX al centro. Sube a bordo — el despegue empieza con un scroll.",
+      "Diseñamos y construimos productos digitales con UX al centro. Sube a bordo. El despegue empieza con un scroll.",
     ogImage: "/OG_ES.png",
     alt: "Accentio Studios — El viaje de crear",
   },
   en: {
     title: "Accentio Studios — The journey of creating",
     description:
-      "We design and build digital products with UX at the core. Come aboard — liftoff starts with a scroll.",
+      "We design and build digital products with UX at the core. Come aboard. Liftoff starts with a scroll.",
     ogImage: "/OG_EN.png",
     alt: "Accentio Studios — The journey of creating",
   },
   pt: {
     title: "Accentio Studios — A viagem de criar",
     description:
-      "Desenhamos e construímos produtos digitais com UX no centro. Embarque — a decolagem começa com um scroll.",
+      "Desenhamos e construímos produtos digitais com UX no centro. Embarque. A decolagem começa com um scroll.",
     ogImage: "/OG_PT.png",
     alt: "Accentio Studios — A viagem de criar",
   },

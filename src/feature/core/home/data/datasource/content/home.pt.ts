@@ -11,7 +11,7 @@ export const homePt: HomeContent = {
     hero: {
       eyebrow: "Accentio Studios",
       headline: { pre: "A viagem de ", accent: "criar", post: "" },
-      lead: "Desenhamos e construímos produtos digitais com UX no centro. Embarque — a decolagem começa com um scroll.",
+      lead: "Desenhamos e construímos produtos digitais com UX no centro. Embarque. A decolagem começa com um scroll.",
       cta: "Iniciar a viagem ↓",
       scrollHint: "Role para começar",
       hud: {
@@ -23,32 +23,32 @@ export const homePt: HomeContent = {
     },
     planetFront: {
       eyebrow: "Planeta 01 · nave à frente",
-      headline: { pre: "Em um mundo que muda ", accent: "constantemente,", post: "" },
+      headline: { pre: "O mundo muda ", accent: "sem parar,", post: "" },
     },
     planetBehind: {
       eyebrow: "Planeta 02 · nave atrás",
       headline: { pre: "a tecnologia de ponta é só dos ", accent: "grandes.", post: "" },
     },
     belt: {
-      headline: { pre: "E se ", accent: "qualquer um", post: " pudesse competir com eles?" },
+      headline: { pre: "Nós a colocamos na ", accent: "sua órbita.", post: "" },
     },
     clarity: {
       headline: { pre: "Começamos com ", accent: "clareza", post: "" },
-      body: "Antes de desenhar, entendemos o que você quer alcançar. Seja lançar um produto ou crescer o seu negócio, o objetivo precisa estar claro.",
+      body: "Antes de desenhar, entendemos o que você quer alcançar, seja lançar um produto ou crescer o seu negócio. Sem esse objetivo claro, não desenhamos.",
     },
     problem: {
       headline: { pre: "O problema ", accent: "guia", post: " o design" },
-      body: "Cada tela, interação e animação serve à solução. Se não ajuda a resolver o problema real, não entra.",
+      body: "Cada tela e cada animação serve à solução. Se não resolve o problema real, não entra.",
     },
     services: {
       label: "O que fazemos",
       itemPrefix: "Serviço",
-      climaxLead: "Design não é só como se vê.",
-      climaxHeadline: { pre: "É como uma faísca vira ", accent: "uma fogueira.", post: "" },
+      climaxLead: "O design faz mais do que ficar bonito.",
+      climaxHeadline: { pre: "Transforma uma faísca em ", accent: "uma fogueira.", post: "" },
     },
     products: {
       eyebrow: "Um sistema de 3 mundos",
-      headline: { pre: "Por isso construímos tecnologia que ", accent: "qualquer um", post: " pode usar" },
+      headline: { pre: "Construímos tecnologia que ", accent: "qualquer um", post: " pode usar" },
     },
     projects: {
       eyebrow: "Planetas que já visitamos",
@@ -82,7 +82,7 @@ export const homePt: HomeContent = {
     "Cabine · pré-decolagem",
     "Planeta 1 · à frente",
     "Planeta 2 · atrás",
-    "Cinturão · a pergunta",
+    "Cinturão · sua órbita",
     "Órbita · clareza",
     "Órbita · problema guia",
     "Serviços",
@@ -117,7 +117,7 @@ export const homePt: HomeContent = {
     },
     {
       name: "Ease",
-      description: "Lean UX para um design system coerente que acelerou todo o fluxo de trabalho.",
+      description: "Lean UX e um design system coerente. O time trabalha mais rápido.",
       badge: "−30% por tarefa",
       ...PROJECT_PLANETS.ease,
     },
@@ -144,7 +144,7 @@ export const homePt: HomeContent = {
 
   testimonial: {
     quote:
-      "Trabalhar com a Accentio Studios foi entrar em uma torrente de criatividade produtiva. Excelente disposição para o trabalho em equipe, altas capacidades técnicas e um toque fresco para o inesperado — alcançando resultados muito além do esperado.",
+      "Trabalhar com a Accentio Studios foi entrar em uma torrente de criatividade produtiva. Excelente disposição para o trabalho em equipe, altas capacidades técnicas e um toque fresco para o inesperado, alcançando resultados muito além do esperado.",
     author: "Octavio Rodríguez",
     role: "CEO & Founder · ConectAldea",
     avatar: "/clients_photos/octavio.jpg",

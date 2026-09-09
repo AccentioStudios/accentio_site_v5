@@ -7,7 +7,7 @@ export const homeEs: HomeContent = {
     hero: {
       eyebrow: "Accentio Studios",
       headline: { pre: "El viaje de ", accent: "crear", post: "" },
-      lead: "Diseñamos y construimos productos digitales con UX al centro. Sube a bordo — el despegue empieza con un scroll.",
+      lead: "Diseñamos y construimos productos digitales con UX al centro. Sube a bordo. El despegue empieza con un scroll.",
       cta: "Iniciar el viaje ↓",
       scrollHint: "Scroll para iniciar",
       hud: {
@@ -19,32 +19,32 @@ export const homeEs: HomeContent = {
     },
     planetFront: {
       eyebrow: "Planeta 01 · nave por delante",
-      headline: { pre: "En un mundo que cambia ", accent: "constantemente,", post: "" },
+      headline: { pre: "El mundo cambia ", accent: "sin parar,", post: "" },
     },
     planetBehind: {
       eyebrow: "Planeta 02 · nave por detrás",
       headline: { pre: "La tecnología de punta solo la tienen ", accent: "los grandes.", post: "" },
     },
     belt: {
-      headline: { pre: "¿Y si ", accent: "cualquiera", post: " pudiera competir como ellos?" },
+      headline: { pre: "Nosotros la ponemos en ", accent: "tu órbita.", post: "" },
     },
     clarity: {
       headline: { pre: "Empezamos con ", accent: "claridad", post: "" },
-      body: "Antes de diseñar, entendemos qué quieres lograr. Sea lanzar un producto o crecer tu negocio, el objetivo debe ser claro.",
+      body: "Antes de diseñar, entendemos qué quieres lograr, sea lanzar un producto o crecer tu negocio. Sin ese objetivo claro, no diseñamos.",
     },
     problem: {
       headline: { pre: "El problema ", accent: "guía", post: " el diseño" },
-      body: "Cada pantalla, interacción y animación sirve a la solución. Si no ayuda a resolver el problema real, no va.",
+      body: "Cada pantalla y cada animación sirve a la solución. Si no resuelve el problema real, no va.",
     },
     services: {
       label: "Lo que hacemos",
       itemPrefix: "Servicio",
-      climaxLead: "El diseño no es solo cómo se ve.",
-      climaxHeadline: { pre: "Es cómo una chispa se vuelve ", accent: "una hoguera.", post: "" },
+      climaxLead: "El diseño hace más que verse bien.",
+      climaxHeadline: { pre: "Convierte una chispa en ", accent: "una hoguera.", post: "" },
     },
     products: {
       eyebrow: "Un sistema de 3 mundos",
-      headline: { pre: "Por eso construimos tecnología que ", accent: "cualquiera", post: " puede usar" },
+      headline: { pre: "Construimos tecnología que ", accent: "cualquiera", post: " puede usar" },
     },
     projects: {
       eyebrow: "Planetas que ya visitamos",
@@ -78,7 +78,7 @@ export const homeEs: HomeContent = {
     "Cabina · pre-despegue",
     "Planeta 1 · por delante",
     "Planeta 2 · por detrás",
-    "Cinturón · pregunta",
+    "Cinturón · tu órbita",
     "Órbita · claridad",
     "Órbita · problema guía",
     "Servicios",
@@ -113,7 +113,7 @@ export const homeEs: HomeContent = {
     },
     {
       name: "Ease",
-      description: "Lean UX para un sistema de diseño coherente que aceleró el flujo de trabajo.",
+      description: "Lean UX y un sistema de diseño coherente. Su equipo trabaja más rápido.",
       badge: "−30% entre tareas",
       ...PROJECT_PLANETS.ease,
     },
@@ -140,7 +140,7 @@ export const homeEs: HomeContent = {
 
   testimonial: {
     quote:
-      "Trabajar con Accentio Studios fue entrar en un torrente de creatividad productiva. Excelente disposición para el trabajo en equipo, altas capacidades técnicas y un toque fresco para lo inesperado — alcanzando logros mucho más allá de lo esperado.",
+      "Trabajar con Accentio Studios fue entrar en un torrente de creatividad productiva. Excelente disposición para el trabajo en equipo, altas capacidades técnicas y un toque fresco para lo inesperado, alcanzando logros mucho más allá de lo esperado.",
     author: "Octavio Rodríguez",
     role: "CEO & Founder · ConectAldea",
     avatar: "/clients_photos/octavio.jpg",

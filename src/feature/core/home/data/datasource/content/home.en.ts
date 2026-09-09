@@ -11,7 +11,7 @@ export const homeEn: HomeContent = {
     hero: {
       eyebrow: "Accentio Studios",
       headline: { pre: "The journey of ", accent: "creating", post: "" },
-      lead: "We design and build digital products with UX at the core. Come aboard — liftoff starts with a scroll.",
+      lead: "We design and build digital products with UX at the core. Come aboard. Liftoff starts with a scroll.",
       cta: "Start the journey ↓",
       scrollHint: "Scroll to begin",
       hud: {
@@ -23,32 +23,32 @@ export const homeEn: HomeContent = {
     },
     planetFront: {
       eyebrow: "Planet 01 · ship in front",
-      headline: { pre: "In a world that changes ", accent: "constantly,", post: "" },
+      headline: { pre: "The world changes ", accent: "nonstop,", post: "" },
     },
     planetBehind: {
       eyebrow: "Planet 02 · ship behind",
       headline: { pre: "cutting-edge technology belongs only to ", accent: "the giants.", post: "" },
     },
     belt: {
-      headline: { pre: "What if ", accent: "anyone", post: " could compete with them?" },
+      headline: { pre: "We bring it into ", accent: "your orbit.", post: "" },
     },
     clarity: {
       headline: { pre: "We start with ", accent: "clarity", post: "" },
-      body: "Before designing, we understand what you want to achieve. Whether you're launching a product or growing your business, the goal has to be clear.",
+      body: "Before designing, we understand what you want to achieve, whether that's launching a product or growing your business. Without a clear goal, we don't design.",
     },
     problem: {
       headline: { pre: "The problem ", accent: "guides", post: " the design" },
-      body: "Every screen, interaction and animation serves the solution. If it doesn't help solve the real problem, it doesn't ship.",
+      body: "Every screen and every animation serves the solution. If it doesn't solve the real problem, it doesn't ship.",
     },
     services: {
       label: "What we do",
       itemPrefix: "Service",
-      climaxLead: "Design isn't only how it looks.",
-      climaxHeadline: { pre: "It's how a spark becomes ", accent: "a wildfire.", post: "" },
+      climaxLead: "Design does more than look good.",
+      climaxHeadline: { pre: "It turns a spark into ", accent: "a wildfire.", post: "" },
     },
     products: {
       eyebrow: "A system of 3 worlds",
-      headline: { pre: "That's why we build technology ", accent: "anyone", post: " can use" },
+      headline: { pre: "We build technology ", accent: "anyone", post: " can use" },
     },
     projects: {
       eyebrow: "Planets we've already visited",
@@ -82,7 +82,7 @@ export const homeEn: HomeContent = {
     "Cockpit · pre-launch",
     "Planet 1 · ahead",
     "Planet 2 · behind",
-    "Belt · the question",
+    "Belt · your orbit",
     "Orbit · clarity",
     "Orbit · problem-led",
     "Services",
@@ -117,7 +117,7 @@ export const homeEn: HomeContent = {
     },
     {
       name: "Ease",
-      description: "Lean UX for a coherent design system that sped up the whole workflow.",
+      description: "Lean UX and a coherent design system. Their team moves faster.",
       badge: "−30% task cycle",
       ...PROJECT_PLANETS.ease,
     },
@@ -144,7 +144,7 @@ export const homeEn: HomeContent = {
 
   testimonial: {
     quote:
-      "Working with Accentio Studios was like stepping into a torrent of productive creativity. Great disposition for teamwork, high technical ability and a fresh touch for the unexpected — reaching results far beyond what we expected.",
+      "Working with Accentio Studios was like stepping into a torrent of productive creativity. Great disposition for teamwork, high technical ability and a fresh touch for the unexpected, reaching results far beyond what we expected.",
     author: "Octavio Rodríguez",
     role: "CEO & Founder · ConectAldea",
     avatar: "/clients_photos/octavio.jpg",
