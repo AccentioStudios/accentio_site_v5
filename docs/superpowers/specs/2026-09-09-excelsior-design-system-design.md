@@ -308,8 +308,26 @@ componente. Excelsior no envía diccionario ni depende de ninguna librería de i
    se escapa de la clase de tema y, dentro de una ventana emergente de dockview, cae
    en el documento equivocado. El provider dice a qué contenedor ir.
 
-Sin provider montado, todo funciona: el tema sale de la clase en `<html>` y los
-portales van a `document.body`. Ningún componente lo exige.
+**El provider es opcional y ningún componente lo exige.** El tema no viaja por React,
+viaja por CSS: las propiedades personalizadas se heredan por el DOM solas, así que un
+botón encuentra `var(--primary)` sin que haya un provider en toda la app. Obligarlo
+tendría además un costo que no se paga solo: Button, Badge e Input dejarían de servir
+como Server Components al pasar a leer contexto, y cada test, cada ruta del
+laboratorio y cada fixture tendría que envolverse. Base UI tomó la misma decisión con
+su propio provider de tooltip, que es opcional y no lanza.
+
+**Red de seguridad, porque opcional no puede significar frágil.** El único caso que
+rompe es un portal escapándose de una sección reteñida: si el provider sobrescribe
+tokens en un subárbol, un tooltip montado en `document.body` sale con los colores de
+afuera. Dos medidas lo cierran por diseño.
+
+1. **Cuando el provider lleva `tokens`, el contenedor de portales apunta por defecto a
+   su propio elemento.** Montarlo bien es automático y no hay nada que configurar.
+2. **En desarrollo, aviso por consola** cuando un portal se montaría fuera del subárbol
+   que lo reteñiría. Aviso, nunca excepción.
+
+Con el tema global en `<html>`, que es como lo hace el sitio hoy, no hay nada que
+cerrar: el portal en `document.body` hereda igual.
 
 ### 3.6 Dirección de escritura
 
