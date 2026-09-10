@@ -159,6 +159,7 @@ directivas.
 | `./switch` | shadcn `base-nova` | sí |
 | `./tooltip` | shadcn `base-nova` | sí |
 | `./field` | shadcn `base-nova` | sí |
+| `./card` | shadcn `base-nova` | no |
 | `./material` | heredado de Excelsior | no |
 | `./avatar` | heredado de Excelsior | no |
 | `./icon` | heredado de Excelsior | no |
@@ -675,10 +676,35 @@ a `onValueChange`.
 
 ### 6.8 Componentes heredados
 
-`Material` (topaz, crystal, metal, con elevación en dp), `Avatar` e `Icon` vienen del
-Excelsior actual, no del registry. Quedan fuera de la tabla de §6.4, del procedimiento
-de §6.1 y de las invariantes de §6.2. Entran al mapa de `exports` y a la tabla de
-directivas, los tres sin directiva.
+`Material`, `Avatar` e `Icon` vienen del Excelsior actual, no del registry. Quedan
+fuera del procedimiento de §6.1 y de las invariantes de §6.2. Entran al mapa de
+`exports` y a la tabla de directivas, los tres sin directiva.
+
+`Card` sí se siembra, con la API compuesta de `base-nova`: `Card`, `CardHeader`,
+`CardTitle`, `CardDescription`, `CardAction`, `CardContent` y `CardFooter`. El `Card`
+que existe hoy en Dash es un esbozo de dos props que no se usa; lo que Dash consume de
+verdad es el compuesto de shadcn.
+
+**Material se envía como utilidades, y el componente es azúcar encima.** Dash ya lo
+resolvió así y su forma es la correcta: los materiales viven como clases de utilidad
+en la capa de tokens, con su `backdrop-filter`, y se consumen dentro de una cadena de
+`cva`.
+
+```css
+@utility bg-topaz-6dp {
+  background: var(--topaz-6dp);
+  backdrop-filter: blur(30px);
+}
+```
+
+```tsx
+variant: { default: 'bg-topaz-6dp text-popover-foreground' }
+```
+
+Un componente `<Material kind="topaz" elevation={6}>` no compone: no entra en una
+variante de `cva`. La utilidad sí, y es lo que un producto necesita. `Material` se
+conserva como envoltorio de conveniencia sobre esas mismas clases, porque el sitio ya
+lo usa en nueve lugares, pero la primitiva es la utilidad.
 
 **Badge pierde su prop `color`.** Hoy escribe el color en un `style` en línea, lo que
 la guarda 9 de §9.3 prohíbe. Se reemplaza por variantes de cva sobre tokens
@@ -998,6 +1024,23 @@ accesibilidad de navegador con área táctil y anillo de foco medidos.
 **El paquete está terminado cuando:** las once guardas pasan en las dos direcciones;
 `publint` y `attw --pack` salen limpios; la matriz de instalación pasa en las tres
 disposiciones; y el sitio corre contra el tarball sin diferencias visuales.
+
+---
+
+### 10.2 Lo que pide el segundo consumidor
+
+Dash es el consumidor real más grande y su superficie define el trabajo que sigue a los
+átomos. Hoy importa veinte primitivas de Radix sueltas, fija `style: "new-york"`, que
+es el estilo viejo, y lleva su propio `excelsior/` con carpetas `atoms`, `molecules` y
+`organisms`.
+
+Lo que Dash usa y Excelsior todavía no tiene: menú desplegable, barra de menú, menú de
+navegación, select, diálogo, popover, pestañas, acordeón, separador, área de
+desplazamiento, deslizador, progreso, tarjeta flotante, colapsable y tabla. Ese es el
+contenido del plan que sigue a este, y el orden lo dicta lo que Dash importa más.
+
+Migrar Dash es trabajo aparte del de migrar el sitio: cambia de familia de primitivas y
+de estilo, no solo de origen de importación.
 
 ---
 
