@@ -12,7 +12,7 @@ export interface PrivacyBlock {
 export interface PrivacyCopy {
   eyebrow: string;
   title: string;
-  metaLabels: { company: string; cnpj: string; updated: string };
+  metaLabels: { company: string; cnpj: string; address: string; contact: string; updated: string };
   updatedValue: string;
   back: string;
   blocks: PrivacyBlock[];
@@ -28,7 +28,7 @@ export const PRIVACY: Record<Lang, PrivacyCopy> = {
   es: {
     eyebrow: "Legal",
     title: "Política de privacidad",
-    metaLabels: { company: "Empresa", cnpj: "CNPJ", updated: "Actualizado" },
+    metaLabels: { company: "Empresa", cnpj: "CNPJ", address: "Dirección", contact: "Contacto", updated: "Actualizado" },
     updatedValue: "21 de mayo del 2023 · Versión 1.0.0",
     back: "← Volver al inicio",
     blocks: [
@@ -72,7 +72,7 @@ export const PRIVACY: Record<Lang, PrivacyCopy> = {
   en: {
     eyebrow: "Legal",
     title: "Privacy policy",
-    metaLabels: { company: "Company", cnpj: "CNPJ", updated: "Updated" },
+    metaLabels: { company: "Company", cnpj: "CNPJ", address: "Address", contact: "Contact", updated: "Updated" },
     updatedValue: "May 21, 2023 · Version 1.0.0",
     back: "← Back to home",
     blocks: [
@@ -116,7 +116,7 @@ export const PRIVACY: Record<Lang, PrivacyCopy> = {
   pt: {
     eyebrow: "Legal",
     title: "Política de privacidade",
-    metaLabels: { company: "Empresa", cnpj: "CNPJ", updated: "Atualizado" },
+    metaLabels: { company: "Empresa", cnpj: "CNPJ", address: "Endereço", contact: "Contato", updated: "Atualizado" },
     updatedValue: "21 de maio de 2023 · Versão 1.0.0",
     back: "← Voltar ao início",
     blocks: [

@@ -10,6 +10,8 @@ import { PRIVACY, COMPANY } from "./content";
 const SITE_URL = "https://accentiostudios.com";
 const CNPJ = "45.024.263/0001-79";
 const PRIVACY_EMAIL = "hello@accentiostudios.com";
+/** Registered address in the CNPJ record (Decreto 7.962/2013, art. 2, II). */
+const ADDRESS = "Rua Doutor Mário Sampaio Martins, 30, Jardim São Dimas, São José dos Campos/SP, CEP 12245‑100, Brasil";
 
 const DESCRIPTIONS = {
   es: "Cómo Accentio Studios recopila, utiliza, comparte y protege tu información personal.",
@@ -84,6 +86,8 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
             <dl style={metaStyle}>
               <div style={metaRow}><dt style={metaKey}>{t.metaLabels.company}</dt><dd style={metaVal}>{COMPANY}</dd></div>
               <div style={metaRow}><dt style={metaKey}>{t.metaLabels.cnpj}</dt><dd style={metaVal}>{CNPJ}</dd></div>
+              <div style={metaRow}><dt style={metaKey}>{t.metaLabels.address}</dt><dd style={metaVal}>{ADDRESS}</dd></div>
+              <div style={metaRow}><dt style={metaKey}>{t.metaLabels.contact}</dt><dd style={metaVal}><a href={`mailto:${PRIVACY_EMAIL}`} style={{ color: "inherit" }}>{PRIVACY_EMAIL}</a></dd></div>
               <div style={metaRow}><dt style={metaKey}>{t.metaLabels.updated}</dt><dd style={metaVal}>{t.updatedValue}</dd></div>
             </dl>
           </header>
@@ -228,4 +232,6 @@ const metaVal: CSSProperties = {
   fontSize: 13,
   margin: 0,
   opacity: 0.85,
+  flex: "1 1 0",
+  minWidth: 0,
 };
