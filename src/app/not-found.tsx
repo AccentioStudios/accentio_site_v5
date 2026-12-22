@@ -24,18 +24,6 @@ export default function NotFound() {
             color: "var(--foreground, #fbfbfe)",
           }}
         >
-          <p
-            style={{
-              fontFamily: "'Inter',sans-serif",
-              color: "#89D4F0",
-              fontSize: 13,
-              letterSpacing: "0.25em",
-              textTransform: "uppercase",
-              margin: 0,
-            }}
-          >
-            404
-          </p>
           <h1
             style={{
               fontFamily: "'Montserrat',sans-serif",
@@ -48,6 +36,7 @@ export default function NotFound() {
           >
             Esta órbita no existe
           </h1>
+          <p style={{ fontFamily: "'Inter',sans-serif", fontSize: 16, margin: 0 }}>Error 404: no encontramos esta página.</p>
           <Link
             href={`/${DEFAULT_LANG}`}
             style={{

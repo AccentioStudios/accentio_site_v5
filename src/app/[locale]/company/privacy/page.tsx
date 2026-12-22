@@ -81,7 +81,6 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
 
         <Material kind="crystal" dp={2} style={surfaceStyle}>
           <header style={{ marginBottom: "var(--space-10)", paddingBottom: "var(--space-6)", borderBottom: "1px solid var(--border)" }}>
-            <div style={eyebrowStyle}>{t.eyebrow}</div>
             <h1 style={h1Style}>{t.title}</h1>
             <dl style={metaStyle}>
               <div style={metaRow}><dt style={metaKey}>{t.metaLabels.company}</dt><dd style={metaVal}>{COMPANY}</dd></div>
@@ -146,15 +145,6 @@ const surfaceStyle: CSSProperties = {
   borderRadius: "var(--radius-xl)",
 };
 
-const eyebrowStyle: CSSProperties = {
-  fontFamily: "'Inter',sans-serif",
-  color: "var(--primary)",
-  fontSize: 13,
-  letterSpacing: "0.25em",
-  textTransform: "uppercase",
-  marginBottom: "var(--space-3)",
-};
-
 const h1Style: CSSProperties = {
   fontFamily: "'Montserrat',sans-serif",
   fontWeight: 700,
@@ -186,11 +176,13 @@ const pStyle: CSSProperties = {
   color: "var(--muted-foreground)",
   fontSize: 16,
   lineHeight: 1.7,
+  maxWidth: "56ch",
   margin: "0 0 var(--space-4)",
 };
 
 const ulStyle: CSSProperties = {
   margin: "0 0 var(--space-4)",
+  maxWidth: "56ch",
   paddingLeft: 22,
   display: "flex",
   flexDirection: "column",
