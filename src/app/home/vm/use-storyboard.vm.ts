@@ -6,7 +6,7 @@ import { flight } from "./flight-progress.store";
 /**
  * Storyboard viewmodel — owns the scroll/snap interaction for the home page.
  * Mirrors the original DCLogic: tracks the active slide, scrolls to a given
- * slide, reveals service steps on intersection, and wires keyboard navigation.
+ * slide, and wires keyboard navigation.
  */
 export function useStoryboard() {
   const scrollerRef = useRef<HTMLDivElement | null>(null);
@@ -168,24 +168,6 @@ export function useStoryboard() {
   // clear the pending snap timer on unmount
   useEffect(() => () => {
     if (endTimerRef.current) clearTimeout(endTimerRef.current);
-  }, []);
-
-  // reveal [data-svc] elements as they scroll into view
-  useEffect(() => {
-    const sc = scrollerRef.current;
-    if (!sc) return;
-    const items = sc.querySelectorAll("[data-svc]");
-    if (!items.length) return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((en) => {
-          if (en.isIntersecting) en.target.classList.add("svc-in");
-        });
-      },
-      { root: sc, threshold: 0.35 },
-    );
-    items.forEach((it) => io.observe(it));
-    return () => io.disconnect();
   }, []);
 
   return { setScroller, onScroll, go, goTop, idx, count };

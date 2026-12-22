@@ -12,45 +12,46 @@ export interface NavItem {
   target?: number;
   /** External URL — when set the item renders as an anchor (new tab). */
   href?: string;
+  /** Stays in the header on phones; the others move to the footer. */
+  keepOnMobile?: boolean;
 }
 
 /** A studio service (the "Servicios" pinned-rocket sequence). */
 export interface Service {
-  num: string;
   name: string;
   description: string;
 }
 
-/** A licensable product world (the "Sistema de 3 mundos" section). */
-export interface Product {
+/** A product of Accentio Labs, the studio's product lab. */
+export interface LabProduct {
   name: string;
-  /** CSS background for the planet sphere (radial gradient). */
-  planet: string;
-  /** Border color for the planet sphere. */
-  border: string;
+  /** One or two sentences: what it is, then what it does for you. */
+  description: string;
+  /** Color behind the photo or the logo. */
+  background: string;
+  /** Image srcs (served from /public). A photo behind a logo is already dimmed in the file. */
+  photo?: string;
+  logo?: string;
+  /** The logo comes alive with this animation once it loads. */
+  animation?: "maneki-cat";
+  /** Share of the card's art the logo fills, e.g. "60%". */
+  logoWidth?: string;
+  /** Last line of the card. Links to `href` or flies to `target`; plain text without them. */
+  action: string;
+  href?: string;
+  /** Zero-based slide index. */
+  target?: number;
 }
 
-/** A delivered project ("Planetas que ya visitamos"). */
+/** A delivered client project. */
 export interface Project {
   name: string;
   description: string;
-  /** Outcome metric shown as a pill badge. */
-  badge: string;
-  /** Brand color for the badge + planet accent. */
-  badgeColor: string;
-  /** CSS background for the planet sphere (radial gradient). */
-  planet: string;
-  /** Border color for the planet sphere. */
-  border: string;
+  /** What changed for the client. */
+  result: string;
 }
 
-/** A headline number ("Y los números lo prueban"). */
-export interface Stat {
-  value: string;
-  label: string;
-}
-
-/** A client testimonial card (#SuccessStories). */
+/** A client testimonial card. */
 export interface Testimonial {
   quote: string;
   author: string;
@@ -59,11 +60,31 @@ export interface Testimonial {
   avatar: string;
 }
 
-/** A single footer link — external when `href` is set, else plain label. */
+/** Someone on the studio's team. */
+export interface TeamMember {
+  name: string;
+  role: string;
+  bio: string;
+  /** Portrait src (served from /public). */
+  photo: string;
+}
+
+/** A client's logo, shown on the dark strip under the hero. */
+export interface ClientLogo {
+  name: string;
+  /** Image src (served from /public). */
+  src: string;
+  /** Rendered height in px, tuned so the logos weigh the same. */
+  height: number;
+}
+
+/** A single footer link — external when `href` is set, else it flies to a slide. */
 export interface FooterLink {
   label: string;
-  /** External/internal URL. When set the item renders as an anchor. */
+  /** External URL. When set the item renders as an anchor. */
   href?: string;
+  /** Zero-based slide index. */
+  target?: number;
 }
 
 /** A footer link column. */
@@ -92,35 +113,47 @@ export interface Headline {
 /** Every translatable string rendered by the storyboard sections. */
 export interface HomeCopy {
   hero: {
-    eyebrow: string;
     headline: Headline;
     lead: string;
     cta: string;
-    scrollHint: string;
-    /** Cockpit HUD telemetry + pre-flight checklist labels. */
-    hud: { checklist: string; nav: string; prop: string; ign: string };
+    /** Line over the client logos. */
+    logosLabel: string;
   };
-  planetFront: { eyebrow: string; headline: Headline };
-  planetBehind: { eyebrow: string; headline: Headline };
+  planetFront: { headline: Headline };
+  planetBehind: { headline: Headline };
   belt: { headline: Headline };
   clarity: { headline: Headline; body: string };
   problem: { headline: Headline; body: string };
   services: {
-    label: string;
-    /** Prefix for each step, e.g. "Servicio 01". */
-    itemPrefix: string;
+    headline: Headline;
     climaxLead: string;
     climaxHeadline: Headline;
   };
-  products: { eyebrow: string; headline: Headline };
-  projects: { eyebrow: string; headline: Headline };
-  numbers: { title: string };
-  clients: { eyebrow: string; headline: Headline; cta: string; trust: string };
-  contact: {
-    eyebrow: string;
+  labs: {
     headline: Headline;
+    lead: string;
+    /** Names of the two wheel buttons, for screen readers. */
+    previous: string;
+    next: string;
+  };
+  projects: { headline: Headline };
+  numbers: { headline: Headline };
+  clients: { headline: Headline };
+  team: { headline: Headline; lead: string };
+  contact: {
+    headline: Headline;
+    nameLabel: string;
     budgetLabel: string;
+    /** Follows the label of a field that can stay empty. */
+    optional: string;
+    messageLabel: string;
     send: string;
+    /** Says what the send button does, before it is pressed. */
+    sendHint: string;
+    /** Replaces `sendHint` once the mail app was asked to open. */
+    openedHint: string;
+    /** Subject of the email; the visitor's name follows it. */
+    mailSubject: string;
     contactLabel: string;
     privacy: string;
   };
@@ -128,18 +161,17 @@ export interface HomeCopy {
 
 /** The full content model for the home page. */
 export interface HomeContent {
-  /** All section chrome copy (headlines, eyebrows, labels, CTAs). */
+  /** All section chrome copy (headlines, labels, CTAs). */
   copy: HomeCopy;
   nav: NavItem[];
   /** Labels for the right-edge dot navigation (one per slide). */
   dotLabels: string[];
   services: Service[];
-  products: Product[];
+  labs: LabProduct[];
   projects: Project[];
-  stats: Stat[];
   testimonial: Testimonial;
-  /** Number of placeholder client logos to render in the trust strip. */
-  clientCount: number;
+  team: TeamMember[];
+  clientLogos: ClientLogo[];
   budgetOptions: string[];
   footerColumns: FooterColumn[];
   contact: ContactInfo;

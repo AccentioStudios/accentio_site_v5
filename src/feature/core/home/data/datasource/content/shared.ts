@@ -1,9 +1,9 @@
-import type { FooterLink } from "../../../domain/entity/home.entity";
+import type { ClientLogo, FooterLink, LabProduct } from "../../../domain/entity/home.entity";
 
 /**
- * Locale-INDEPENDENT content: colors, gradients, URLs. Kept in one place so the
- * three language files only carry actual copy — a planet gradient or a social
- * URL must never drift between locales.
+ * Locale-INDEPENDENT content: URLs and product names. Kept in one place so the
+ * three language files only carry actual copy — a social URL or a
+ * product name must never drift between locales.
  */
 
 export const BLOG_URL = "https://blog.accentiostudios.com";
@@ -17,33 +17,55 @@ export const SOCIAL_LINKS: FooterLink[] = [
   { label: "YouTube", href: "https://www.youtube.com/@accentiostudios?utm_source=web" },
 ];
 
-/** Product planet spheres (CSS gradient + border). */
-export const PRODUCT_PLANETS = {
-  dash: { planet: "radial-gradient(circle at 38% 32%,#3a4f8c,#16203f)", border: "rgba(137,212,240,.45)" },
-  bohemian: { planet: "radial-gradient(circle at 60% 35%,#45d6ce,#123a37)", border: "rgba(69,214,206,.45)" },
-  omeleth: { planet: "radial-gradient(circle at 50% 35%,#8308EC,#2a103f)", border: "rgba(176,89,255,.45)" },
-} as const;
+/** What an Accentio Labs card shows in every language. Each locale adds the words. */
+type LabCard = Omit<LabProduct, "description" | "action">;
 
-/** Project planet spheres + badge accent colors. */
-export const PROJECT_PLANETS = {
-  h500: {
-    badgeColor: "#89D4F0",
-    planet: "radial-gradient(circle at 38% 32%,#3a4f8c,#16203f)",
-    border: "rgba(137,212,240,.5)",
+const CONTACT_SLIDE = 12;
+
+export const LABS = {
+  bohemian: {
+    name: "Bohemian",
+    background: "#141413",
+    photo: "/labs/bohemian.webp",
+    logo: "/labs/bohemian-logo.svg",
+    logoWidth: "72%",
+    href: "https://play.google.com/store/apps/details?id=com.accentiostudios.bohemian",
   },
-  ease: {
-    badgeColor: "#45D6CE",
-    planet: "radial-gradient(circle at 60% 35%,#45d6ce,#123a37)",
-    border: "rgba(69,214,206,.5)",
+  payments: {
+    name: "Accentio Payments",
+    background: "var(--blue-900)",
+    logo: "/labs/payments.svg",
+    logoWidth: "78%",
   },
-  quick: {
-    badgeColor: "#c79bff",
-    planet: "radial-gradient(circle at 50% 35%,#8308EC,#2a103f)",
-    border: "rgba(176,89,255,.5)",
+  maneki: {
+    name: "Maneki",
+    background: "#D4442E",
+    logo: "/labs/maneki.svg",
+    animation: "maneki-cat",
+    logoWidth: "62%",
+    target: CONTACT_SLIDE,
   },
-  gkone: {
-    badgeColor: "#f4a0a0",
-    planet: "radial-gradient(circle at 58% 35%,#d81926,#3a0d12)",
-    border: "rgba(244,72,72,.5)",
+  kanpachi: {
+    name: "Kanpachi",
+    background: "#141210",
+    photo: "/labs/kanpachi-shapes.svg",
+    logo: "/labs/kanpachi.svg",
+    logoWidth: "72%",
+    href: "https://kanpachi.accentio.dev/",
   },
-} as const;
+  dash: {
+    name: "Dash",
+    background: "#12333E",
+    photo: "/labs/dash-dial.svg",
+    logo: "/labs/dash-logo.svg",
+    logoWidth: "56%",
+    target: CONTACT_SLIDE,
+  },
+} satisfies Record<string, LabCard>;
+
+/** Real client logos only. Adding a client is one row here plus its file. */
+export const CLIENT_LOGOS: ClientLogo[] = [
+  { name: "500H", src: "/clients_logos/500h.webp", height: 48 },
+  { name: "Quick Command", src: "/clients_logos/quick-command.svg", height: 38 },
+  { name: "GK One", src: "/clients_logos/gk-one.svg", height: 34 },
+];

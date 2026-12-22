@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320">
+  <rect width="320" height="320" fill="#12333E"/>
+  <g fill="none" stroke-width="30">
+    <circle cx="320" cy="320" r="265" stroke="#173F4B"/>
+    <circle cx="320" cy="320" r="205" stroke="#1B4855"/>
+    <circle cx="320" cy="320" r="85" stroke="#22586A"/>
+    <circle cx="320" cy="320" r="85" stroke="#89D4F0" pathLength="360" stroke-dasharray="38 322" stroke-dashoffset="-184" stroke-linecap="round"/>
+  </g>
+</svg>

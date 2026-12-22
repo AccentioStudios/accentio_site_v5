@@ -1,28 +1,19 @@
 import type { HomeContent } from "../../../domain/entity/home.entity";
-import { PRODUCT_PLANETS, PROJECT_PLANETS, SOCIAL_LINKS, BLOG_URL, CONTACT_EMAIL } from "./shared";
+import { CLIENT_LOGOS, LABS, SOCIAL_LINKS, BLOG_URL, CONTACT_EMAIL } from "./shared";
 
 /** Spanish (default) storyboard content — the original authored copy. */
 export const homeEs: HomeContent = {
   copy: {
     hero: {
-      eyebrow: "Accentio Studios",
       headline: { pre: "El viaje de ", accent: "crear", post: "" },
       lead: "Diseñamos y construimos productos digitales con UX al centro. Sube a bordo. El despegue empieza con un scroll.",
-      cta: "Iniciar el viaje ↓",
-      scrollHint: "Scroll para iniciar",
-      hud: {
-        checklist: "PRE-DESPEGUE",
-        nav: "NAVEGACIÓN",
-        prop: "PROPULSIÓN",
-        ign: "IGNICIÓN",
-      },
+      cta: "Iniciar el viaje",
+      logosLabel: "Confían en nosotros",
     },
     planetFront: {
-      eyebrow: "Planeta 01 · nave por delante",
-      headline: { pre: "El mundo cambia ", accent: "sin parar,", post: "" },
+      headline: { pre: "El mundo cambia ", accent: "sin parar.", post: "" },
     },
     planetBehind: {
-      eyebrow: "Planeta 02 · nave por detrás",
       headline: { pre: "La tecnología de punta solo la tienen ", accent: "los grandes.", post: "" },
     },
     belt: {
@@ -37,31 +28,39 @@ export const homeEs: HomeContent = {
       body: "Cada pantalla y cada animación sirve a la solución. Si no resuelve el problema real, no va.",
     },
     services: {
-      label: "Lo que hacemos",
-      itemPrefix: "Servicio",
+      headline: { pre: "Lo que ", accent: "hacemos", post: "" },
       climaxLead: "El diseño hace más que verse bien.",
       climaxHeadline: { pre: "Convierte una chispa en ", accent: "una hoguera.", post: "" },
     },
-    products: {
-      eyebrow: "Un sistema de 3 mundos",
-      headline: { pre: "Construimos tecnología que ", accent: "cualquiera", post: " puede usar" },
+    labs: {
+      headline: { pre: "El laboratorio va ", accent: "a bordo", post: "" },
+      lead: "El laboratorio de productos del estudio. Creamos para negocios pequeños y personas comunes las herramientas que hoy pagan las grandes empresas.",
+      previous: "Producto anterior",
+      next: "Producto siguiente",
     },
     projects: {
-      eyebrow: "Planetas que ya visitamos",
       headline: { pre: "Mundos que ya pusimos ", accent: "en órbita", post: "" },
     },
-    numbers: { title: "Y los números lo prueban" },
+    numbers: {
+      headline: { pre: "6+ proyectos para clientes y 3+ productos propios, en ", accent: "5 países", post: " y 3 idiomas" },
+    },
     clients: {
-      eyebrow: "08 — Clientes",
-      headline: { pre: "", accent: "#SuccessStories", post: " con Accentio" },
-      cta: "Conocer su historia",
-      trust: "Confían en nosotros",
+      headline: { pre: "Así fue ", accent: "volar", post: " con nosotros" },
+    },
+    team: {
+      headline: { pre: "Conoce a la ", accent: "tripulación", post: "" },
+      lead: "Somos tres. Trabajamos en español, portugués e inglés desde 2022.",
     },
     contact: {
-      eyebrow: "Aterrizaje · hablemos",
       headline: { pre: "Aterrizamos donde ", accent: "empieza", post: " tu proyecto" },
-      budgetLabel: "Presupuesto (USD)",
-      send: "Enviar →",
+      nameLabel: "Nombre",
+      budgetLabel: "Presupuesto en USD",
+      optional: "(opcional)",
+      messageLabel: "¿Qué quieres construir?",
+      send: "Escribir el correo",
+      sendHint: "Se abre tu app de correo con el mensaje listo para enviar.",
+      openedHint: "Revisa tu app de correo y pulsa enviar. Si no se abrió, escríbenos a la dirección de abajo.",
+      mailSubject: "Nuevo proyecto",
       contactLabel: "Contacto",
       privacy: "Política de privacidad",
     },
@@ -71,71 +70,63 @@ export const homeEs: HomeContent = {
     { label: "Estudio", target: 1 },
     { label: "Productos", target: 7 },
     { label: "Blog", href: BLOG_URL },
-    { label: "Contacto", target: 11 },
+    { label: "Contacto", target: 12, keepOnMobile: true },
   ],
 
   dotLabels: [
-    "Cabina · pre-despegue",
-    "Planeta 1 · por delante",
-    "Planeta 2 · por detrás",
-    "Cinturón · tu órbita",
-    "Órbita · claridad",
-    "Órbita · problema guía",
+    "Inicio",
+    "El mundo cambia",
+    "Tecnología de punta",
+    "Tu órbita",
+    "Claridad",
+    "El problema",
     "Servicios",
-    "Sistema de productos",
-    "Proyectos · planetas visitados",
-    "Planeta anillos · números",
-    "Clientes · #SuccessStories",
-    "Aterrizaje · contacto",
+    "Labs",
+    "Proyectos",
+    "Cifras",
+    "Clientes",
+    "Equipo",
+    "Contacto",
   ],
 
   services: [
-    { num: "01", name: "Diseño de producto UX/UI", description: "Investigación, flujos e interfaces. Nuestro servicio insignia." },
-    { num: "02", name: "Software a medida", description: "Apps web y mobile, de la idea al deploy." },
-    { num: "03", name: "Staff Augmentation", description: "Ingenieros senior nearshore, en tu zona horaria." },
-    { num: "04", name: "Productos licenciables", description: "Dash, Bohemian Gym y Omeleth, plug-and-play." },
-    { num: "05", name: "Estrategia de producto", description: "Definimos qué construir y por qué." },
-    { num: "06", name: "IA aplicada · EXA", description: "Agentes y automatizaciones conversacionales que ejecutan." },
+    { name: "Diseño de producto UX/UI", description: "Investigación, flujos e interfaces. Nuestro servicio insignia." },
+    { name: "Software a medida", description: "Apps web y mobile, de la idea al deploy." },
+    { name: "Staff Augmentation", description: "Ingenieros senior nearshore, en tu zona horaria." },
+    { name: "Productos licenciables", description: "Dash, Bohemian Gym y Omeleth, listos para usar." },
+    { name: "Estrategia de producto", description: "Definimos qué construir y por qué." },
+    { name: "IA aplicada · EXA", description: "Agentes y automatizaciones conversacionales que ejecutan." },
   ],
 
-  products: [
-    { name: "Dash", ...PRODUCT_PLANETS.dash },
-    { name: "Bohemian Gym", ...PRODUCT_PLANETS.bohemian },
-    { name: "Omeleth", ...PRODUCT_PLANETS.omeleth },
+  labs: [
+    { ...LABS.bohemian, description: "La app que reemplaza tu cuaderno de entrenamiento, también sin internet. Después llega Bohemian Gym, con la marca de tu gimnasio.", action: "Descargar en Google Play" },
+    { ...LABS.payments, description: "Un motor de cobros y licencias. Junta Stripe, Mercado Pago y PayPal en un solo registro.", action: "Solo para las apps de Accentio" },
+    { ...LABS.maneki, description: "Placas con NFC y QR para negocios locales. Tu cliente acerca el teléfono y llega a tus reseñas en Google.", action: "En desarrollo, pregúntanos" },
+    { ...LABS.kanpachi, description: "Una LAN privada para jugar con amigos por internet. Abre una sala, pasa el código y a jugar. Sin cuentas.", action: "Descargar gratis" },
+    { ...LABS.dash, description: "Un centro de mando para tu empresa. Métricas, proyectos, contratos y clientes en un solo lugar.", action: "En desarrollo, pregúntanos" },
   ],
 
   projects: [
     {
       name: "500H",
-      description: "Plataformas educativas · Camino del Dragón / Arisa. Aprender chino en LatAm, en español.",
-      badge: "1ª en LatAm",
-      ...PROJECT_PLANETS.h500,
+      description: "Plataformas educativas: Camino del Dragón y Arisa. Aprender chino en LatAm, en español.",
+      result: "1ª en LatAm",
     },
     {
       name: "Ease",
       description: "Lean UX y un sistema de diseño coherente. Su equipo trabaja más rápido.",
-      badge: "−30% entre tareas",
-      ...PROJECT_PLANETS.ease,
+      result: "−30% entre tareas",
     },
     {
       name: "Quick Command",
       description: "Elimina la configuración manual de equipos a distancia.",
-      badge: "−70% setup",
-      ...PROJECT_PLANETS.quick,
+      result: "−70% de configuración",
     },
     {
       name: "GK One",
-      description: "Accesibilidad: soluciones de pago para todos, con foco en facilidad y seguridad.",
-      badge: "Pagos para todos",
-      ...PROJECT_PLANETS.gkone,
+      description: "Soluciones de pago accesibles, con foco en facilidad y seguridad.",
+      result: "Pagos para todos",
     },
-  ],
-
-  stats: [
-    { value: "6+", label: "proyectos para clientes" },
-    { value: "3+", label: "productos familia Accentio" },
-    { value: "5", label: "países" },
-    { value: "3", label: "idiomas · EN · ES · PT" },
   ],
 
   testimonial: {
@@ -146,7 +137,28 @@ export const homeEs: HomeContent = {
     avatar: "/clients_photos/octavio.jpg",
   },
 
-  clientCount: 6,
+  team: [
+    {
+      name: "Alvaro Gabriel Gomez",
+      role: "Co-Founder, Dev, UX, CEO",
+      bio: "Flutter, web full-stack y diseño UX/UI.",
+      photo: "/team/alvaro.png",
+    },
+    {
+      name: "Angela Potenza",
+      role: "Co-Founder, CMO, UX Designer",
+      bio: "Inbound marketing, marketing relacional y diseño UX.",
+      photo: "/team/angela.png",
+    },
+    {
+      name: "Victor Lovera",
+      role: "Full-stack Developer",
+      bio: "Mobile y web, sobre todo frontend: Vue, React, Flutter y Laravel.",
+      photo: "/team/victor.png",
+    },
+  ],
+
+  clientLogos: CLIENT_LOGOS,
 
   budgetOptions: ["15K–50K", "50K–150K", "150K+"],
 
@@ -154,9 +166,9 @@ export const homeEs: HomeContent = {
     {
       title: "Navegar",
       links: [
-        { label: "Estudio" },
-        { label: "Productos" },
-        { label: "Servicios" },
+        { label: "Estudio", target: 1 },
+        { label: "Productos", target: 7 },
+        { label: "Servicios", target: 6 },
         { label: "Blog", href: BLOG_URL },
       ],
     },
@@ -165,7 +177,7 @@ export const homeEs: HomeContent = {
 
   contact: {
     email: CONTACT_EMAIL,
-    note: "Tomemos un café ☕ Operamos desde LATAM y trabajamos con equipos de todo el mundo.",
+    note: "Tomemos un café. Operamos desde LATAM y trabajamos con equipos de todo el mundo.",
   },
 
   copyright: `© ${new Date().getFullYear()} Accentio Studios`,

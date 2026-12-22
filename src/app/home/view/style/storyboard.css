@@ -1,54 +1,461 @@
 /* ============================================================
-   Storyboard "El viaje de crear" — animations & scene helpers
-   Ported from the Excelsior hi-fi storyboard. Scoped utilities used
-   by the section server components + the interactive shell.
+   Storyboard "El viaje de crear" — section styles.
+   Colors, spacing and radii come from Excelsior tokens; the
+   type scale is the one in DESIGN.md.
    ============================================================ */
 
-/* service step reveal-on-scroll (driven by IntersectionObserver in the vm) */
-[data-svc] {
-  opacity: 0;
-  transform: translateY(56px);
-  transition:
-    opacity 0.8s cubic-bezier(0.22, 0.61, 0.36, 1),
-    transform 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
-}
-[data-svc].svc-in {
-  opacity: 1;
-  transform: none;
-}
-
 /* hide the scroller's scrollbar */
-.scroller::-webkit-scrollbar {
-  width: 0;
-  height: 0;
+.scroller { scrollbar-width: none; }
+.scroller::-webkit-scrollbar { width: 0; height: 0; }
+
+/* Side margin of every slide. Past 1500px it grows, so the content stays
+   centered in 1280px while the 3D scene fills the screen. */
+.scroller { --sb-gutter: max(clamp(24px, 7vw, 110px), calc((100% - 1280px) / 2)); }
+
+/* ---- slides ---- */
+.sb-slide {
+  position: relative;
+  box-sizing: border-box;
+  min-height: 100vh;
+  scroll-snap-align: start;
+  display: flex;
+  align-items: center;
+  padding: 0 var(--sb-gutter);
+  overflow: hidden;
+}
+.sb-slide--center { justify-content: center; text-align: center; }
+.sb-slide--end { justify-content: flex-end; text-align: right; }
+.sb-stack {
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-10);
+  padding-block: var(--space-24);
+  text-align: center;
 }
 
-/* ---- keyframes ---- */
-@keyframes spinslow { to { transform: rotate(360deg); } }
-@keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
-@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
-@keyframes twinkle { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
-@keyframes s2cross { 0% { transform: translateX(-360px) rotate(22deg); } 50% { transform: translateX(60px) rotate(30deg); } 100% { transform: translateX(-360px) rotate(22deg); } }
-@keyframes s3dive { 0% { transform: translateX(190px) rotate(-10deg); } 48% { transform: translateX(-140px) rotate(-22deg); } 100% { transform: translateX(190px) rotate(-10deg); } }
-@keyframes weave { 0%, 100% { transform: translate(0, 0) rotate(46deg); } 25% { transform: translate(-16px, 12px) rotate(39deg); } 50% { transform: translate(14px, -10px) rotate(52deg); } 75% { transform: translate(-10px, -14px) rotate(43deg); } }
-@keyframes s7sun { 0% { transform: translateY(46px) rotate(-90deg); } 50% { transform: translateY(-22px) rotate(-90deg); } 100% { transform: translateY(46px) rotate(-90deg); } }
-@keyframes s8pass { 0% { transform: translateX(-12vw) rotate(72deg); } 100% { transform: translateX(108vw) rotate(72deg); } }
-@keyframes landbob { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(-7px); } }
-@keyframes hudblink { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
-@keyframes hudsweep { 0% { transform: translateY(0); } 100% { transform: translateY(190px); } }
-@keyframes driftstar { 0% { transform: translateY(-20px); } 100% { transform: translateY(30px); } }
-@keyframes needle { 0%, 100% { transform: rotate(-32deg); } 50% { transform: rotate(40deg); } }
+/* Text that crosses a planet gets a veil: it dims the scene behind the whole
+   slide and fades out at both ends, so it never reads as a box. */
+.sb-veil { isolation: isolate; }
+.sb-veil::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  --veil: color-mix(in srgb, var(--background) 68%, transparent);
+  background: linear-gradient(to bottom, transparent, var(--veil) 24%, var(--veil) 80%, transparent);
+}
 
-/* starfield texture */
-.stars {
-  background-image:
-    radial-gradient(1.4px 1.4px at 20% 30%, #fff, transparent),
-    radial-gradient(1.4px 1.4px at 70% 60%, #cdd3ff, transparent),
-    radial-gradient(1px 1px at 40% 80%, #fff, transparent),
-    radial-gradient(1px 1px at 85% 25%, #fff, transparent),
-    radial-gradient(1.6px 1.6px at 55% 15%, #89d4f0, transparent),
-    radial-gradient(1px 1px at 12% 70%, #fff, transparent),
-    radial-gradient(1.2px 1.2px at 90% 80%, #fff, transparent),
-    radial-gradient(1px 1px at 30% 50%, #cdd3ff, transparent);
-  background-repeat: no-repeat;
+/* ---- type ---- */
+.sb-display, .sb-headline, .sb-title {
+  margin: 0;
+  font-family: var(--font-headline);
+  font-weight: 700;
+  color: var(--foreground);
+  text-wrap: balance;
+}
+.sb-display { font-size: clamp(40px, 7vw, 92px); line-height: 0.98; letter-spacing: -1px; }
+.sb-headline { font-size: clamp(30px, 4.6vw, 58px); line-height: 1.08; max-width: 20ch; }
+/* S3: a narrow column keeps the text off the sun */
+.sb-slide--end .sb-headline { max-width: 13ch; }
+.sb-title { font-size: clamp(26px, 3.4vw, 44px); line-height: 1.1; }
+.sb-accent { white-space: nowrap; font-style: italic; font-weight: 400; color: var(--primary); }
+.sb-lead, .sb-body, .sb-small, .sb-quote { margin: 0; font-family: var(--font-body); }
+.sb-lead { font-size: clamp(16px, 1.5vw, 20px); line-height: 1.5; color: var(--foreground); max-width: 46ch; text-wrap: pretty; }
+.sb-body { font-size: 16px; line-height: 1.6; color: var(--foreground); }
+.sb-small { font-size: 14px; line-height: 1.5; color: var(--muted-foreground); }
+
+/* ---- S1 hero ---- */
+.sb-hero {
+  min-height: max(100vh, 540px);
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-5);
+  text-align: center;
+}
+.sb-hero .ex-btn { margin-top: var(--space-3); }
+/* client strip: full width at the foot of the hero, which reserves its height */
+.sb-hero { --sb-trust-height: 144px; padding-bottom: var(--sb-trust-height); }
+.sb-trust {
+  position: absolute;
+  inset: auto 0 0;
+  box-sizing: border-box;
+  height: var(--sb-trust-height);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+}
+.sb-trust p { color: var(--foreground); }
+.sb-logos {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(28px, 5vw, 72px);
+  margin: 0;
+  padding: 0;
+}
+.sb-logos img { display: block; width: auto; }
+
+/* ---- S5 / S6 principles ---- */
+.sb-principle { display: flex; flex-direction: column; gap: var(--space-4); max-width: 44ch; }
+.sb-principle--end { margin-left: auto; }
+
+/* ---- S7 services ---- */
+.sb-services { position: relative; }
+.sb-services-title {
+  position: absolute;
+  inset: 0 auto auto 0;
+  box-sizing: border-box;
+  width: 50%;
+  height: 86vh;
+  display: flex;
+  align-items: center;
+  padding-left: var(--sb-gutter);
+}
+.sb-service {
+  position: relative;
+  box-sizing: border-box;
+  min-height: 86vh;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 var(--sb-gutter);
+}
+.sb-service-text { width: min(34ch, 40%); display: flex; flex-direction: column; gap: var(--space-4); }
+.sb-service:nth-of-type(odd) { justify-content: flex-start; }
+.sb-climax {
+  box-sizing: border-box;
+  min-height: 100vh;
+  scroll-snap-align: end;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-4);
+  padding: 0 var(--sb-gutter) 9vh;
+  text-align: center;
+}
+
+/* ---- S12: intro on the left, content on the right ----
+   The right column is at least 560px. When it no longer fits beside the intro
+   it drops under it. */
+.sb-split {
+  flex-wrap: wrap;
+  align-content: center;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-16) var(--space-24);
+  padding-block: var(--space-24);
+}
+.sb-split-intro { flex: 1 0 min(320px, 100%); }
+.sb-split-intro .sb-headline { font-size: clamp(36px, 4vw, 52px); }
+/* min-width: 0 keeps the grid from asking for its max-width; the basis is the minimum */
+.sb-split-main { flex: 1 0 min(560px, 100%); min-width: 0; list-style: none; margin: 0; padding: 0; }
+
+/* ---- S8 Labs ----
+   The cards sit on the rim of a big wheel, 6 degrees apart. They share one grid
+   cell, so they all take the height of the tallest. */
+.sb-labs {
+  --card-width: min(70vw, clamp(256px, 37vh, 340px));
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-8);
+  padding-block: 84px var(--space-8);
+  overflow: clip;
+  text-align: center;
+}
+.sb-labs-intro { display: flex; flex-direction: column; align-items: center; gap: var(--space-3); }
+.sb-labs-logo { width: 184px; height: auto; margin-bottom: var(--space-2); }
+.sb-labs-intro .sb-headline { font-size: clamp(32px, 4vw, 52px); max-width: none; }
+.sb-labs-intro .sb-lead { font-size: clamp(16px, 1.25vw, 18px); max-width: 64ch; text-wrap: balance; }
+.sb-labs-wheel { display: flex; flex-direction: column; align-items: center; gap: var(--space-6); }
+.sb-labs-cards {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+.sb-labs-cards[data-dragging], .sb-labs-cards[data-dragging] * { cursor: grabbing; }
+.sb-labs-card {
+  grid-area: 1 / 1;
+  width: var(--card-width);
+  transform-origin: 50% calc(50% + var(--card-width) * 11.5);
+  transform: rotate(calc(var(--offset) * 6deg));
+  transition: transform 600ms var(--ease-standard);
+}
+.sb-labs-cards[data-dragging] .sb-labs-card { transition: none; }
+.sb-labs-card:not([data-front]) { cursor: pointer; }
+.sb-lab {
+  position: relative;
+  box-sizing: border-box;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: var(--space-5);
+  border-radius: 26px;
+  background: var(--lavender-bg);
+  color: var(--space-blue);
+  text-align: left;
+}
+.sb-lab-art { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 1; border-radius: 16px; overflow: hidden; }
+.sb-lab-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.sb-lab-logo { position: relative; }
+.sb-lab-logo img { display: block; width: 100%; height: auto; }
+/* The artboard is 336x288 with the 256px isotype at (40, 32): this box puts the
+   animated cat exactly over the still one. Rive sizes its own container inline,
+   so the box has to be an element of ours. */
+.sb-lab-cat { position: relative; }
+.sb-lab-cat-live { position: absolute; left: -15.625%; top: -12.5%; width: 131.25%; height: 112.5%; opacity: 0; }
+.sb-lab-cat[data-ready] .sb-lab-cat-live { opacity: 1; }
+.sb-lab-cat[data-ready] > img { visibility: hidden; }
+.sb-lab-name { margin: var(--space-4) 0 0; font-family: var(--font-headline); font-size: 22px; font-weight: 600; line-height: 28px; color: inherit; }
+.sb-lab-description { margin: var(--space-1) 0 var(--space-4); font-size: 14px; line-height: 20px; color: var(--gray-600); text-wrap: pretty; }
+.sb-lab-action, .sb-lab-note { margin: auto 0 0; font-family: var(--font-body); font-size: 14px; line-height: 20px; }
+.sb-lab-action {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.sb-lab-action::after { content: ""; position: absolute; inset: 0; border-radius: 26px; }
+.sb-lab-action:hover { text-decoration: underline; text-underline-offset: 3px; }
+.sb-lab-action:focus-visible { outline: none; }
+.sb-lab-action:focus-visible::after { outline: 3px solid var(--accent); outline-offset: 3px; }
+.sb-lab-note { color: var(--gray-600); }
+.sb-labs-controls { display: flex; gap: var(--space-3); }
+.sb-labs-controls .ex-btn { width: 52px; padding: 0; background: var(--background); border-color: var(--muted); }
+.sb-labs-controls .ex-btn:hover { background: var(--accent); }
+@media (prefers-reduced-motion: reduce) {
+  .sb-labs-card { transition: none; }
+}
+
+/* ---- S9 projects, S11 testimonial ---- */
+.sb-project-list { list-style: none; margin: 0; padding: 0; width: min(1080px, 100%); text-align: left; }
+.sb-project {
+  display: grid;
+  grid-template-columns: 11rem 1fr 13rem;
+  gap: var(--space-6);
+  align-items: baseline;
+  padding: var(--space-5) 0;
+}
+.sb-project + .sb-project { border-top: 1px solid var(--border); }
+.sb-project-name, .sb-project-result, .sb-author-name {
+  margin: 0;
+  font-family: var(--font-headline);
+  color: var(--foreground);
+}
+.sb-project-name { font-size: 20px; font-weight: 700; line-height: 1.3; }
+.sb-project-result { font-size: 16px; font-weight: 600; line-height: 1.4; text-align: right; }
+.sb-testimonial { margin: 0; display: flex; flex-direction: column; align-items: center; gap: var(--space-8); }
+.sb-quote { max-width: 46ch; font-size: clamp(18px, 2vw, 26px); line-height: 1.5; color: var(--foreground); text-wrap: pretty; }
+.sb-author { text-align: left; display: flex; align-items: center; gap: var(--space-4); }
+.sb-author-name { font-size: 16px; font-weight: 700; }
+
+/* ---- S10 figures: the planet rises to 42% of the slide, the text stays above ---- */
+.sb-numbers { align-items: flex-start; padding-top: 15vh; }
+.sb-numbers .sb-headline { max-width: 26ch; }
+
+/* ---- S12 team ---- */
+.sb-team-intro { max-width: 360px; display: flex; flex-direction: column; gap: var(--space-5); }
+.sb-team-intro .sb-lead { font-size: clamp(16px, 1.25vw, 18px); color: var(--muted-foreground); }
+.sb-team-list {
+  max-width: 824px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(264px, 100%), 1fr));
+  gap: var(--space-12) var(--space-8);
+}
+.sb-member { display: flex; align-items: flex-start; gap: var(--space-4); }
+.sb-member p, .sb-member h3 { margin: 0; }
+.sb-member-name { font-family: var(--font-headline); font-size: 16px; font-weight: 600; line-height: 24px; color: var(--foreground); }
+.sb-member-role, .sb-member-bio { font-size: 14px; line-height: 20px; }
+.sb-member-role { color: var(--blue-100); }
+.sb-member .sb-member-bio { margin-top: var(--space-2); color: var(--muted-foreground); text-wrap: pretty; }
+
+/* ---- S13 landing ---- */
+.sb-landing {
+  --sb-control-border: #558098; /* Excelsior 1.0 --control-border, missing in src/excelsior */
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: clamp(20px, 3.2vh, 36px);
+  padding-top: 88px;
+  padding-bottom: 32px;
+}
+/* the form stops short of the rocket, which lands on the right */
+.sb-form { width: min(620px, 100%); display: grid; grid-template-columns: 1fr auto; gap: var(--space-5); }
+.sb-form-wide { grid-column: 1 / -1; }
+.sb-form label, .sb-form legend { font-family: var(--font-body); font-size: 14px; font-weight: 500; line-height: 1.5; color: var(--foreground); }
+.sb-field { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+.sb-input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 14px;
+  border: 1px solid var(--sb-control-border);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--background) 55%, transparent);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--foreground);
+  resize: none;
+  transition: border-color var(--duration-fast) var(--ease-standard);
+}
+.sb-input:hover { border-color: var(--primary); }
+.sb-input:focus-visible { border-color: var(--ring); outline: 2px solid var(--ring); outline-offset: 1px; }
+.sb-input:user-invalid { border-color: #FFCBD0; }
+.sb-form-actions { display: flex; align-items: center; gap: var(--space-5); }
+.sb-form-actions p { flex: 1; color: var(--foreground); }
+.sb-budget { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; border: 0; min-width: 0; }
+.sb-budget legend { padding: 0; margin-bottom: var(--space-2); }
+.sb-budget-option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 48px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--sb-control-border);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: border-color var(--duration-fast) var(--ease-standard), background-color var(--duration-fast) var(--ease-standard);
+}
+.sb-budget-option input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.sb-budget-option:hover { border-color: var(--primary); }
+.sb-form .sb-budget-option:has(:checked) { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
+.sb-budget-option:has(:focus-visible) { outline: 2px solid var(--ring); outline-offset: 2px; }
+
+.sb-footer {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--border);
+}
+.sb-footer-columns { display: flex; flex-wrap: wrap; gap: clamp(28px, 5vw, 64px); }
+.sb-footer-column { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); min-width: 130px; }
+.sb-footer-contact { max-width: 340px; }
+.sb-footer-links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); max-width: 260px; }
+.sb-footer-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-headline);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--foreground);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.sb-footer-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.sb-footer-email {
+  font-family: var(--font-headline);
+  font-size: clamp(18px, 2vw, 24px);
+  font-weight: 600;
+  color: var(--foreground);
+  text-decoration-color: var(--primary);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 6px;
+}
+.sb-footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--border);
+}
+.sb-footer-legal { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-5); }
+
+/* ---- fixed chrome ---- */
+/* the veil leaves the landed rocket and the top of the planet clear */
+.sb-landing.sb-veil::before {
+  background:
+    linear-gradient(to top, color-mix(in srgb, var(--background) 88%, transparent) 26%, transparent 52%),
+    linear-gradient(to right, color-mix(in srgb, var(--background) 70%, transparent) 42%, transparent 62%);
+}
+
+.sb-brand { flex-shrink: 0; display: flex; align-items: center; gap: var(--space-5); pointer-events: auto; }
+.sb-brand button { padding: 0; border: 0; background: none; cursor: pointer; }
+.sb-brand img { display: block; height: 24px; width: auto; }
+.sb-altimeter {
+  font-family: var(--font-body);
+  font-size: 12px;
+  letter-spacing: 1px;
+  font-variant-numeric: tabular-nums;
+  color: var(--tech-green);
+}
+.sb-nav { display: flex; align-items: center; gap: var(--space-2); pointer-events: auto; }
+.sb-nav-item {
+  padding: 6px 10px;
+  border: 0;
+  background: none;
+  font-family: var(--font-headline);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--foreground);
+  text-decoration: none;
+  cursor: pointer;
+}
+.sb-nav-item:hover { color: var(--primary); }
+.sb-dots {
+  position: absolute;
+  top: 50%;
+  right: clamp(4px, 1.2vw, 16px);
+  transform: translateY(-50%);
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+}
+.sb-dot { display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+.sb-dot::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--foreground) 45%, transparent);
+  transition: background-color var(--duration-fast) var(--ease-standard);
+}
+.sb-dot:hover::before { background: var(--foreground); }
+.sb-dot[aria-current]::before { width: 11px; height: 11px; background: var(--primary); }
+.sb-nav-item:focus-visible, .sb-dot:focus-visible, .sb-footer-link:focus-visible, .sb-footer-email:focus-visible, .sb-brand button:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* ---- phones and small tablets (Excelsior `rail`) ---- */
+@media (max-width: 759px) {
+  .sb-brand img { height: 16px; }
+  .sb-nav { gap: 0; }
+  /* these sections stay reachable from the footer; contact and language stay up */
+  .sb-nav-item--wide, .sb-altimeter, .sb-dots { display: none; }
+  .sb-services-title { width: 100%; height: auto; padding-top: 96px; padding-right: 24px; }
+  .sb-form { grid-template-columns: 1fr; }
+  .sb-form-actions { flex-direction: column; align-items: flex-start; gap: var(--space-3); }
+  .sb-service-text { width: 100%; }
+  /* one column: the text passes over the rocket */
+  .sb-service { background: linear-gradient(transparent 22%, color-mix(in srgb, var(--background) 72%, transparent) 38% 62%, transparent 78%); }
+  .sb-landing.sb-veil::before { background: color-mix(in srgb, var(--background) 72%, transparent); }
+  .sb-project { grid-template-columns: 1fr; gap: var(--space-1); }
+  .sb-project-result { text-align: left; }
+  .sb-split { gap: var(--space-12); padding-bottom: var(--space-12); }
+  .sb-team-list { row-gap: var(--space-10); }
+  /* no fade at the end: it continues into the landing veil without a seam */
+  .sb-team.sb-veil::before { background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--background) 72%, transparent) 24%); }
 }

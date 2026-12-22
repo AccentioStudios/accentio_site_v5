@@ -25,7 +25,7 @@
  * runtime copies so changes play back live with the scroll.
  */
 
-export const SLIDE_COUNT = 12;
+export const SLIDE_COUNT = 13;
 
 type Vec3 = [number, number, number];
 const v3 = (a: readonly number[]): Vec3 => [a[0], a[1], a[2]];
@@ -177,8 +177,8 @@ export const TRACKS: Record<string, { pos: PosKfSeed[]; rot: RotKfSeed[] }> = {
       { t: 9.84, pos: [-34.67, 4.22, 46.89], scale: 0.05 },
       { t: 10.02, pos: [-35.06, 4.64, 47.12], scale: 0.05 },
       { t: 10.38, pos: [-35.06, 4.68, 47.16], scale: 0.05 },
-      { t: 10.61, pos: [-35.07, 4.70, 47.18], scale: 0.05 },
-      { t: 11, pos: [-34.80, 4.18, 47.33], scale: 0.05 },
+      { t: 11.61, pos: [-35.07, 4.70, 47.18], scale: 0.05 },
+      { t: 12, pos: [-34.80, 4.18, 47.33], scale: 0.05 },
     ],
     rot: [
       { t: 0, rot: [2.758, -0.506, 2.880] },
@@ -203,8 +203,8 @@ export const TRACKS: Record<string, { pos: PosKfSeed[]; rot: RotKfSeed[] }> = {
       { t: 9.84, rot: [0.884, -0.560, 0.371] },
       { t: 10.02, rot: [0.457, -0.972, 0.378] },
       { t: 10.38, rot: [0.596, -0.823, 0.597] },
-      { t: 10.61, rot: [0.480, -0.945, 0.815] },
-      { t: 11, rot: [-0.786, 0.395, 0.655] },
+      { t: 11.61, rot: [0.480, -0.945, 0.815] },
+      { t: 12, rot: [-0.786, 0.395, 0.655] },
     ],
   },
   sun: {
@@ -246,7 +246,7 @@ export const CAM_TRACK: CamKfSeed[] = [
   { t: 9.18, pos: [-33.27, 6.42, 49.70], look: [-34.49, 4.38, 48.11] },
   { t: 9.35, pos: [-33.27, 6.42, 49.70], look: [-34.49, 4.38, 48.11] },
   { t: 9.65, pos: [-33.27, 6.42, 49.70], look: [-34.49, 4.38, 48.11] },
-  { t: 10.92, pos: [-33.88, 6.46, 50.09], look: [-35.37, 3.81, 47.99] },
+  { t: 11.92, pos: [-33.88, 6.46, 50.09], look: [-35.37, 3.81, 47.99] },
 ];
 
 /* ============================== LIVE TRACKS =============================== */

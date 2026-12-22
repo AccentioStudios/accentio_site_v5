@@ -1,6 +1,6 @@
 "use client";
 
-import { type CSSProperties, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import type { Lang } from "@/bootstrap/i18n/locale";
 import { LanguageSwitcher } from "../../../_components/language-switcher.client";
 import dynamic from "next/dynamic";
@@ -8,7 +8,7 @@ import type { NavItem } from "@/feature/core/home/domain/entity/home.entity";
 import { useStoryboard } from "../../vm/use-storyboard.vm";
 import { StoryboardProvider } from "./storyboard-context";
 import { CockpitFrame } from "./cockpit-frame";
-import { HeroScrollHint } from "./hero-launch.client";
+import { Altimeter } from "./altimeter.client";
 import "../style/storyboard.css";
 
 // 3D space scene is browser-only (WebGL/three) — never render it during SSR.
@@ -39,27 +39,11 @@ const FlightHud =
 interface StoryboardShellProps {
   nav: NavItem[];
   dotLabels: string[];
-  /** Active language — drives the switcher and the hero hint copy. */
+  /** Active language — drives the switcher. */
   lang: Lang;
-  /** "Scroll para iniciar" in the active language. */
-  scrollHint: string;
   /** The storyboard slides (server-rendered section components). */
   children: ReactNode;
 }
-
-/** Top-nav item type (shared by the anchor + button variants). */
-const navItemStyle: CSSProperties = {
-  background: "none",
-  border: "none",
-  cursor: "pointer",
-  fontFamily: "'Montserrat',sans-serif",
-  fontSize: 14,
-  fontWeight: 500,
-  letterSpacing: "0.03em",
-  WebkitFontSmoothing: "antialiased",
-  color: "#a7b5c3",
-  padding: "6px 10px",
-};
 
 /**
  * Interactive shell for the storyboard: owns the snap-scroller + viewmodel and
@@ -67,7 +51,7 @@ const navItemStyle: CSSProperties = {
  * slides themselves are server components passed as `children` (SSR), keeping
  * interactivity to this island only.
  */
-export function StoryboardShell({ nav, dotLabels, lang, scrollHint, children }: StoryboardShellProps) {
+export function StoryboardShell({ nav, dotLabels, lang, children }: StoryboardShellProps) {
   const { setScroller, onScroll, go, goTop, idx } = useStoryboard();
 
   return (
@@ -86,9 +70,6 @@ export function StoryboardShell({ nav, dotLabels, lang, scrollHint, children }: 
         {/* ===== GLOBAL COCKPIT FRAME (windshield vignette over every slide) ===== */}
         <CockpitFrame />
 
-        {/* scroll-to-start hint — above the vignette; fades out when leaving S1 */}
-        <HeroScrollHint visible={idx === 0} label={scrollHint} />
-
         {/* ===== HEADER PROGRESSIVE BLUR BACKDROP ===== */}
         <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 140, zIndex: 35, pointerEvents: "none" }}>
           <div style={{ position: "absolute", inset: 0, backdropFilter: "blur(1px)", WebkitBackdropFilter: "blur(1px)", WebkitMaskImage: "linear-gradient(to bottom,#000 0%,#000 38%,transparent 70%)", maskImage: "linear-gradient(to bottom,#000 0%,#000 38%,transparent 70%)" }} />
@@ -98,22 +79,27 @@ export function StoryboardShell({ nav, dotLabels, lang, scrollHint, children }: 
         </div>
 
         {/* ===== FIXED CHROME ===== */}
-        <div style={{ position: "absolute", top: 0, left: 0, right: 0, zIndex: 40, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "18px clamp(20px,4vw,46px)", pointerEvents: "none" }}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            onClick={goTop}
-            src="/accentio_studios_blue.svg"
-            alt="Accentio Studios"
-            style={{ height: 24, width: "auto", display: "block", cursor: "pointer", pointerEvents: "auto" }}
-          />
-          <nav style={{ display: "flex", gap: 8, pointerEvents: "auto" }}>
+        <div style={{ position: "absolute", top: 0, left: 0, right: 0, zIndex: 40, display: "flex", alignItems: "center", justifyContent: "space-between", padding: "18px max(clamp(20px,4vw,46px), calc((100% - 1388px) / 2))", pointerEvents: "none" }}>
+          <div className="sb-brand">
+            <button type="button" onClick={goTop}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/accentio_studios_blue.svg" alt="Accentio Studios" />
+            </button>
+            <Altimeter />
+          </div>
+          <nav className="sb-nav">
             {nav.map((n) =>
               n.href ? (
-                <a key={n.label} href={n.href} target="_blank" rel="noopener noreferrer" style={{ ...navItemStyle, textDecoration: "none" }}>
+                <a key={n.label} href={n.href} target="_blank" rel="noopener noreferrer" className="sb-nav-item sb-nav-item--wide">
                   {n.label}
                 </a>
               ) : (
-                <button key={n.label} onClick={() => go(n.target ?? 0)} style={navItemStyle}>
+                <button
+                  key={n.label}
+                  type="button"
+                  onClick={() => go(n.target ?? 0)}
+                  className={n.keepOnMobile ? "sb-nav-item" : "sb-nav-item sb-nav-item--wide"}
+                >
                   {n.label}
                 </button>
               ),
@@ -123,19 +109,18 @@ export function StoryboardShell({ nav, dotLabels, lang, scrollHint, children }: 
         </div>
 
         {/* dot nav */}
-        <div style={{ position: "absolute", top: "50%", right: "clamp(14px,2vw,26px)", transform: "translateY(-50%)", zIndex: 40, display: "flex", flexDirection: "column", gap: 11 }}>
-          {dotLabels.map((label, i) => {
-            const active = i === idx;
-            return (
-              <button
-                key={i}
-                onClick={() => go(i)}
-                title={label}
-                aria-label={label}
-                style={{ width: active ? 11 : 8, height: active ? 11 : 8, borderRadius: "50%", border: "none", cursor: "pointer", padding: 0, transition: "all .2s", background: active ? "#89D4F0" : "rgba(255,255,255,.32)" }}
-              />
-            );
-          })}
+        <div className="sb-dots">
+          {dotLabels.map((label, i) => (
+            <button
+              key={label}
+              type="button"
+              onClick={() => go(i)}
+              title={label}
+              aria-label={label}
+              aria-current={i === idx ? "true" : undefined}
+              className="sb-dot"
+            />
+          ))}
         </div>
 
         {/* ===== SCROLLER (above the canvas, transparent so the scene shows through) ===== */}

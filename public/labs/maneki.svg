@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>Maneki</title>
+  <defs>
+    <mask id="maneki-claro" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">
+      <rect width="256" height="256" fill="#fff"/>
+      <g fill="none" stroke="#000" stroke-width="13" stroke-linecap="round">
+        <path d="M78 136 Q96 156 114 136"/>
+        <path d="M142 136 Q160 156 178 136"/>
+      </g>
+    </mask>
+  </defs>
+  <g fill="#F4F3EF" mask="url(#maneki-claro)">
+    <g stroke="#F4F3EF" stroke-width="10" stroke-linejoin="round">
+      <path d="M52 122 Q48 44 64 28 Q102 42 124 60 Z"/>
+      <path d="M204 122 Q208 44 192 28 Q154 42 132 60 Z"/>
+    </g>
+    <circle cx="128" cy="144" r="86"/>
+  </g>
+</svg>
