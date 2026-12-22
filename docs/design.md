@@ -1,8 +1,9 @@
-# Accentio — Dirección de diseño
+# Accentio — Dirección de la escena 3D
 
-Cómo se construye el sitio para cumplir el canon de marca. La historia y el "porqué"
-viven en [`docs/brand/narrative.md`](./brand/narrative.md) (fuente única de verdad);
-este documento es el "cómo".
+Este documento cubre la escena: planetas, cohete, sol, cámara y vuelo. La interfaz
+(color, tipografía, superficies y componentes de Excelsior) vive en
+[`DESIGN.md`](../DESIGN.md), y la historia de marca en
+[`docs/brand/narrative.md`](./brand/narrative.md), que es canon.
 
 ## Principios
 
@@ -15,7 +16,7 @@ este documento es el "cómo".
    planeta inicial → pasar planetas por delante/por detrás → orbitar → **aterrizar en
    el footer**, donde empieza el proyecto del visitante.
 4. **Bajar = subir.** La **altitud** es la métrica narrativa y asciende con el scroll
-   (HUD / telemetría en la cabina como hilo).
+   (el altímetro de la cabecera la muestra, de 0 a 400 km).
 5. **El acento.** En cada titular, una palabra en **itálica**.
 6. **Movimiento contenido.** Órbitas, paralaje, oclusión delante/detrás, conteos.
    Easing del DS (`--ease-standard`, 150/250/500ms). Sin animación de dibujos.
@@ -28,73 +29,50 @@ este documento es el "cómo".
 - **Assets 3D:** `public/models/` → servidos en `/models/<archivo>`. Primer asset:
   **`accentio_rocket.glb`** (cohete).
 - **Módulo 3D compartido:** `src/app/_three/` (carpeta privada, no es ruta).
-  `rocket-model.tsx` carga el GLB, lo **centra en el origen** y cae a un cohete
-  placeholder de primitivas si el archivo aún no existe.
+  `rocket-model.tsx` carga el GLB y lo **centra en el origen**.
 - **Sandbox de tuning:** **`/debug/rocket`** — cohete centrado, fondo space-blue,
   panel leva (fondo, escala, auto-rotar, luces) + OrbitControls. `noindex`.
-- **Estado del render:** por ahora el cohete se muestra **FLAT** (materiales propios
-  del modelo / standard). El **toon shading aún NO se aplica** (decisión explícita).
+- **Escena del home:** `src/app/home/view/client/space-canvas.client.tsx` monta un solo
+  `<Canvas>` fijo detrás de las trece secciones, y el scroll mueve la cámara, el cohete
+  y los planetas.
 
-### Cuando se active el toon (pendiente)
+### Toon shading
 
-- La cabina (S1) es el **interior del cohete** — estamos dentro. HUD/telemetría =
-  instrumentos premium de esa cabina.
-- Planetas y cohete pasan a 3D toon: `MeshToonMaterial` (o equivalente) + gradient map
-  para los escalones de luz + **contorno** (outline) para el look cel-shaded.
-- Tech probable: **React Three Fiber** (`@react-three/fiber` + `@react-three/drei`).
-  El `<Canvas>` 3D es **client-only** → vive en una **isla cliente** detrás del
-  contenido; la copy de cada sección sigue siendo **server component (SSR)**. Respeta
-  la arquitectura: nada de `'use client'` a nivel page/layout.
-- Performance: una sola escena/canvas compartida tras el scroller (no 12 canvas);
-  cámara/objetos reaccionan al progreso de scroll del viewmodel. Degradar con
-  `prefers-reduced-motion`.
-- Coherencia de marca: colores de planetas/cohete desde tokens Excelsior; el cohete
-  usa el azul de marca (`--accentio-blue-variant #89D4F0`) / tech-green `#45D6CE`.
+- La cabina (S1) es el **interior del cohete**: estamos dentro. El único
+  instrumento es el altímetro, y marca el avance real del scroll.
+- Los planetas usan `MeshToonMaterial` con un gradient map de 3 escalones de luz.
+- En el cohete, el toon cubre solo el material `Cuerpo`. Los demás son
+  `MeshStandardMaterial` o `MeshBasicMaterial`.
+- El contorno (outline) del look cel-shaded sigue pendiente.
+- El `<Canvas>` es **client-only** y vive en una **isla cliente** detrás del contenido.
+  La copy de cada sección sigue siendo **server component (SSR)**: nada de
+  `'use client'` a nivel page o layout.
+- Una sola escena compartida tras el scroller, nunca un canvas por sección.
+- La escena todavía no respeta `prefers-reduced-motion`.
+- Los colores de marca de la escena son `#89D4F0` y `#45D6CE`.
 
-## Sistema visual — Excelsior
+## Upgrade path (2D → 3D toon)
 
-El sitio se construye sobre **Excelsior** (`src/excelsior/`, ver su `README.md`):
+| Pieza | Estado | Falta |
+|---|---|---|
+| Planetas de la escena | 3D toon de 3 escalones | Contorno |
+| Cohete | 3D, con toon en `Cuerpo` | Toon en los demás materiales y contorno |
+| Estrellas | Partículas en la escena | |
+| Planetas propios de Proyectos (S9) | Sin planeta: lista de texto | Esferas 3D toon |
 
-- **Tema oscuro (space-blue `#0E0B1E`) primario.** `<html class="dark">`.
-- **Tokens semánticos** (`--primary`, `--card`, `--border`, `--muted-foreground`,
-  glows `--glow-*`, motion `--ease-*`) en vez de hex sueltos cuando se pueda.
-- **Tipografía:** Montserrat (titulares, itálica = acento) + Inter (cuerpo/UI).
-- **Superficies / tarjetas:** material **Topaz/Crystal** (`<Material>`) para paneles
-  de UI (testimonios, métricas) — frosted premium. Los **planetas/cohete NO** son
-  tarjetas: son objetos 3D toon de la escena.
-- **CTA:** `<Button variant="brand" pill>` (sin gradiente de relleno).
-- **Iconos:** fuente `Excelsior-Icons` vía `<Icon name="…" />`.
-
-## Upgrade path (2D placeholder → 3D toon)
-
-La estructura de los 12 slides ya sigue el vuelo (narrative §4). El trabajo pendiente
-es **subir la ejecución**, no cambiar el concepto:
-
-| Hoy (placeholder 2D) | Destino 3D toon |
-|---|---|
-| Planeta = `<div>` círculo con `radial-gradient` | Esfera 3D toon (gradient map + outline) |
-| Cohete/nave = `<svg>` de línea | Modelo de cohete 3D toon |
-| Anillo de órbita = `border` + `@keyframes spinslow` | Órbita real de cámara/objeto 3D |
-| Oclusión delante/detrás = orden en el DOM | Profundidad real en la escena 3D |
-| Estrellas = `.stars` (radial-gradients) | Starfield/partículas en la escena (o se conserva) |
-
-La copy, el HUD de telemetría, la cabina y las tarjetas Topaz/Crystal se conservan.
+La copy, el altímetro y la cabina se conservan.
 
 ## Arquitectura de presentación (recordatorio)
 
 Clean Architecture + MVVM (ver §Architecture en `AGENTS.md`):
 `feature/core/home` (domain + data estática con la copy) → `bootstrap/di` →
 `app/` (RSC: `page.tsx` → controller → usecase; secciones server SSR; interactividad
-e isla 3D sólo en cliente + `vm/`). Animaciones 2D actuales en
-`src/app/home/view/style/storyboard.css` (placeholder hasta el render 3D).
+e isla 3D solo en cliente + `vm/`). Las animaciones 2D que quedan están en
+`src/app/home/view/style/storyboard.css`.
 
 ## Estado
 
 - **Concepto y secuencia:** definidos y vigentes (planetas + cohete, vuelo completo).
-- **Three.js:** instalado y listo. Sandbox `/debug/rocket` operativo (`next build` pasa).
-  Falta soltar `public/models/accentio_rocket.glb` (mientras tanto, placeholder).
-- **Render:** cohete **FLAT** por ahora (toon diferido). Storyboard del home aún en
-  **2D placeholder** (`storyboard.css`).
-- **Pendiente:** (1) toon shading 3D; (2) integrar la escena 3D al home (canvas único
-  detrás del scroller, reaccionando al vuelo); (3) `git init`. No ejecutar (1)/(2)
-  hasta acuerdo explícito; al hacerlo, mantener altímetro ascendente + acento itálico.
+- **Escena 3D:** integrada al home. El sandbox `/debug/rocket` sigue disponible.
+- **Pendiente:** el contorno, el toon completo del cohete, los planetas de Proyectos, y una versión quieta con `prefers-reduced-motion`. No empezar el trabajo
+  visual en 3D sin acuerdo explícito.

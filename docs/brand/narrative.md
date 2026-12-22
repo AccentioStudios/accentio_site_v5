@@ -75,11 +75,12 @@ los assets actuales son **2D plano (placeholder)** y deben subir a **3D toon-sha
 | S5 · Órbita · claridad | Órbita | Planeta + anillo + nave | Órbita 3D toon |
 | S6 · Órbita · problema | Órbita | Planeta + anillo + nave | Órbita 3D toon |
 | S7 · Servicios | Crucero (cohete fijo) | Cohete dibujado fijo (apunta abajo) | Cohete **3D toon** fijo |
-| S8 · Productos | Sistema | 3 planetas-producto + nave | Planetas-producto 3D toon |
+| S8 · Accentio Labs | Sistema | Rueda de tarjetas sobre el planeta | Sin cambio |
 | S9 · Proyectos | Planetas visitados | 4 planetas + nave | Planetas 3D toon |
 | S10 · Números | — | Planeta con anillos (Saturno) | Planeta 3D toon |
 | S11 · Clientes | — | Planeta tenue | Planeta 3D toon |
-| S12 · Contacto | **Aterrizaje** | Planeta de aterrizaje tenue | Aterrizaje 3D toon (planeta destino) |
+| S12 · Equipo | — | Planeta tenue | Planeta 3D toon |
+| S13 · Contacto | **Aterrizaje** | Planeta de aterrizaje tenue | Aterrizaje 3D toon (planeta destino) |
 
 **Cumple el motivo hoy:** todos (planetas + cohete presentes). **Pendiente:** subir
 de 2D plano a **3D toon-shaded** premium. No es un cambio de concepto, es de calidad

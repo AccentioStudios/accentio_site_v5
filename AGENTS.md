@@ -26,7 +26,7 @@ inside the rocket (hero) → leave the initial planet → pass planets in front/
 orbit → **land at the footer** (where the client's project begins). Headlines: one word
 in **italic** = "el acento". Altitude rises as the visitor scrolls down.
 
-> Note: the 12 sections already follow this flight sequence, but render the
+> Note: the 13 sections already follow this flight sequence, but render the
 > planets/rocket as **flat-2D placeholders**. Upgrading them to **3D toon-shaded** is
 > the pending visual work — see `docs/design.md` §"Upgrade path" / §"Estado". Don't
 > start it without an explicit go-ahead.
