@@ -1,14 +1,14 @@
 import type { HomeContent } from "../../../domain/entity/home.entity";
-import { CLIENT_LOGOS, LABS, SOCIAL_LINKS, BLOG_URL, CONTACT_EMAIL } from "./shared";
+import { CLIENT_LOGOS, LABS, RESEARCH, TEAM, SOCIAL_LINKS, BLOG_URL, CONTACT_EMAIL } from "./shared";
 
 /** Spanish (default) storyboard content — the original authored copy. */
 export const homeEs: HomeContent = {
   copy: {
     hero: {
-      headline: { pre: "El viaje de ", accent: "crear", post: "" },
-      lead: "Diseñamos y construimos productos digitales con UX al centro. Sube a bordo. El despegue empieza con un scroll.",
+      headline: { pre: "Somos un laboratorio de ", accent: "UX", post: "" },
+      lead: "Diseñamos apps para personas comunes. Sube a bordo. El despegue empieza con un scroll.",
       cta: "Iniciar el viaje",
-      logosLabel: "Confían en nosotros",
+      logosLabel: "Nuestros aliados",
     },
     planetFront: {
       headline: { pre: "El mundo cambia ", accent: "sin parar.", post: "" },
@@ -19,55 +19,57 @@ export const homeEs: HomeContent = {
     belt: {
       headline: { pre: "Nosotros la ponemos en ", accent: "tu órbita.", post: "" },
     },
-    clarity: {
-      headline: { pre: "Empezamos con ", accent: "claridad", post: "" },
-      body: "Antes de diseñar, entendemos qué quieres lograr, sea lanzar un producto o crecer tu negocio. Sin ese objetivo claro, no diseñamos.",
+    journey: {
+      headline: { pre: "De la ", accent: "pregunta", post: " al producto" },
+      body: "Antes de diseñar una app, miramos cómo vive y trabaja la gente que la va a usar. Si no vemos para qué le sirve, no la hacemos.",
     },
-    problem: {
-      headline: { pre: "El problema ", accent: "guía", post: " el diseño" },
-      body: "Cada pantalla y cada animación sirve a la solución. Si no resuelve el problema real, no va.",
+    method: {
+      headline: { pre: "Probamos hasta que se ", accent: "entienda", post: "" },
     },
-    services: {
-      headline: { pre: "Lo que ", accent: "hacemos", post: "" },
-      climaxLead: "El diseño hace más que verse bien.",
-      climaxHeadline: { pre: "Convierte una chispa en ", accent: "una hoguera.", post: "" },
+    research: {
+      headline: { pre: "Lo que ", accent: "investigamos", post: "" },
+      lead: "Tres preguntas que nos hacemos en el laboratorio y lo que sabemos hasta ahora.",
+      read: "Leer en el blog",
+      climax: { pre: "Algunas preguntas se vuelven ", accent: "productos", post: "" },
     },
     labs: {
       headline: { pre: "El laboratorio va ", accent: "a bordo", post: "" },
-      lead: "El laboratorio de productos del estudio. Creamos para negocios pequeños y personas comunes las herramientas que hoy pagan las grandes empresas.",
+      lead: "Estos son nuestros propios productos. Creamos para negocios pequeños y personas comunes las herramientas que hoy pagan las grandes empresas.",
       previous: "Producto anterior",
       next: "Producto siguiente",
     },
     projects: {
-      headline: { pre: "Mundos que ya pusimos ", accent: "en órbita", post: "" },
-    },
-    numbers: {
-      headline: { pre: "6+ proyectos para clientes y 3+ productos propios, en ", accent: "5 países", post: " y 3 idiomas" },
-    },
-    clients: {
-      headline: { pre: "Así fue ", accent: "volar", post: " con nosotros" },
+      headline: { pre: "Lo que ", accent: "comprobamos", post: " con nuestros aliados" },
+      lead: "3+ productos propios y 6+ proyectos con aliados, en 5 países y 3 idiomas.",
+      maintenance: "¿Ya tienes una app? Corregimos sus errores y la cuidamos.",
+      maintenanceLink: { label: "Escríbenos", target: 12 },
     },
     team: {
       headline: { pre: "Conoce a la ", accent: "tripulación", post: "" },
       lead: "Somos tres. Trabajamos en español, portugués e inglés desde 2022.",
     },
+    blog: {
+      headline: { pre: "El cuaderno de ", accent: "bitácora", post: "" },
+      lead: "En el blog escribimos lo que aprendemos en el camino.",
+      visit: "Ver el blog",
+    },
     contact: {
-      headline: { pre: "Aterrizamos donde ", accent: "empieza", post: " tu proyecto" },
+      headline: { pre: "Aterrizamos donde estás ", accent: "tú", post: "" },
       nameLabel: "Nombre",
-      budgetLabel: "Presupuesto en USD",
+      topicLabel: "Tema",
       optional: "(opcional)",
-      messageLabel: "¿Qué quieres construir?",
+      messageLabel: "¿Qué nos quieres contar?",
       send: "Escribir el correo",
       sendHint: "Se abre tu app de correo con el mensaje listo para enviar.",
       openedHint: "Revisa tu app de correo y pulsa enviar. Si no se abrió, escríbenos a la dirección de abajo.",
-      mailSubject: "Nuevo proyecto",
+      mailSubject: "Mensaje desde el sitio",
       contactLabel: "Contacto",
       privacy: "Política de privacidad",
     },
   },
 
   nav: [
-    { label: "Estudio", target: 1 },
+    { label: "Investigación", target: 6 },
     { label: "Productos", target: 7 },
     { label: "Blog", href: BLOG_URL },
     { label: "Contacto", target: 12, keepOnMobile: true },
@@ -78,53 +80,72 @@ export const homeEs: HomeContent = {
     "El mundo cambia",
     "Tecnología de punta",
     "Tu órbita",
-    "Claridad",
-    "El problema",
-    "Servicios",
+    "De la pregunta al producto",
+    "Cómo probamos",
+    "Lo que investigamos",
     "Labs",
-    "Proyectos",
-    "Cifras",
-    "Clientes",
+    "Con nuestros aliados",
+    "Testimonio",
     "Equipo",
+    "Blog",
     "Contacto",
   ],
 
-  services: [
-    { name: "Diseño de producto UX/UI", description: "Investigación, flujos e interfaces. Nuestro servicio insignia." },
-    { name: "Software a medida", description: "Apps web y mobile, de la idea al deploy." },
-    { name: "Staff Augmentation", description: "Ingenieros senior nearshore, en tu zona horaria." },
-    { name: "Productos licenciables", description: "Dash, Bohemian Gym y Omeleth, listos para usar." },
-    { name: "Estrategia de producto", description: "Definimos qué construir y por qué." },
-    { name: "IA aplicada · EXA", description: "Agentes y automatizaciones conversacionales que ejecutan." },
+  method: [
+    { name: "Pensar", description: "Escribimos una hipótesis: qué se le complica a la gente y qué lo resolvería." },
+    { name: "Hacer", description: "Armamos la versión más pequeña que sirve para probarla. A veces basta con papel." },
+    { name: "Comprobar", description: "La ponemos en manos de la gente. Lo que no se entiende vuelve al principio." },
+  ],
+
+  research: [
+    {
+      ...RESEARCH.firstTime,
+      question: "¿Cómo diseñas para quien se conecta por primera vez?",
+      finding: "Con apps ligeras, que sirvan sin conexión y se expliquen con íconos.",
+    },
+    {
+      ...RESEARCH.smallBusiness,
+      question: "¿Por qué cierran tantos negocios pequeños?",
+      finding: "Una razón: compiten sin las herramientas de los grandes. En 2018, 6 de cada 10 microempresas de México no usaban computadora.",
+    },
+    {
+      ...RESEARCH.emotion,
+      question: "¿Por qué da gusto usar algunas apps?",
+      finding: "Porque responden como esperas. Esa alegría se recuerda y te hace volver.",
+    },
   ],
 
   labs: [
-    { ...LABS.bohemian, description: "La app que reemplaza tu cuaderno de entrenamiento, también sin internet. Después llega Bohemian Gym, con la marca de tu gimnasio.", action: "Descargar en Google Play" },
-    { ...LABS.payments, description: "Un motor de cobros y licencias. Junta Stripe, Mercado Pago y PayPal en un solo registro.", action: "Solo para las apps de Accentio" },
     { ...LABS.maneki, description: "Placas con NFC y QR para negocios locales. Tu cliente acerca el teléfono y llega a tus reseñas en Google.", action: "En desarrollo, pregúntanos" },
     { ...LABS.kanpachi, description: "Una LAN privada para jugar con amigos por internet. Abre una sala, pasa el código y a jugar. Sin cuentas.", action: "Descargar gratis" },
     { ...LABS.dash, description: "Un centro de mando para tu empresa. Métricas, proyectos, contratos y clientes en un solo lugar.", action: "En desarrollo, pregúntanos" },
+    { ...LABS.payments, description: "Un motor de cobros y licencias. Junta Stripe, Mercado Pago y PayPal en un solo registro.", action: "Solo para las apps de Accentio" },
+    { ...LABS.bohemian, description: "La app que reemplaza tu cuaderno de entrenamiento, también sin internet. Después llega Bohemian Gym, con la marca de tu gimnasio.", action: "Descargar en Google Play" },
   ],
 
   projects: [
     {
+      question: "¿Se puede aprender chino desde el español?",
       name: "500H",
-      description: "Plataformas educativas: Camino del Dragón y Arisa. Aprender chino en LatAm, en español.",
+      description: "Camino del Dragón y Arisa, plataformas educativas para LatAm.",
       result: "1ª en LatAm",
     },
     {
+      question: "¿Qué hace más rápido a un equipo?",
       name: "Ease",
-      description: "Lean UX y un sistema de diseño coherente. Su equipo trabaja más rápido.",
+      description: "Lean UX y un sistema de diseño coherente.",
       result: "−30% entre tareas",
     },
     {
+      question: "¿Se puede configurar un equipo sin tocarlo?",
       name: "Quick Command",
       description: "Elimina la configuración manual de equipos a distancia.",
       result: "−70% de configuración",
     },
     {
+      question: "¿Un pago puede ser fácil y seguro?",
       name: "GK One",
-      description: "Soluciones de pago accesibles, con foco en facilidad y seguridad.",
+      description: "Soluciones de pago accesibles.",
       result: "Pagos para todos",
     },
   ],
@@ -138,37 +159,24 @@ export const homeEs: HomeContent = {
   },
 
   team: [
-    {
-      name: "Alvaro Gabriel Gomez",
-      role: "Co-Founder, Dev, UX, CEO",
-      bio: "Flutter, web full-stack y diseño UX/UI.",
-      photo: "/team/alvaro.png",
-    },
-    {
-      name: "Angela Potenza",
-      role: "Co-Founder, CMO, UX Designer",
-      bio: "Inbound marketing, marketing relacional y diseño UX.",
-      photo: "/team/angela.png",
-    },
-    {
-      name: "Victor Lovera",
-      role: "Full-stack Developer",
-      bio: "Mobile y web, sobre todo frontend: Vue, React, Flutter y Laravel.",
-      photo: "/team/victor.png",
-    },
+    { ...TEAM.alvaro, role: "Co-Founder, Dev, UX, CEO", bio: "Flutter, web full-stack y diseño UX/UI." },
+    { ...TEAM.angela, role: "Co-Founder, CMO, UX Designer", bio: "Inbound marketing, marketing relacional y diseño UX." },
+    { ...TEAM.victor, role: "Full-stack Developer", bio: "Mobile y web, sobre todo frontend: Vue, React, Flutter y Laravel." },
   ],
 
   clientLogos: CLIENT_LOGOS,
 
-  budgetOptions: ["15K–50K", "50K–150K", "150K+"],
+  topics: ["Productos", "Mantenimiento", "Otro"],
+
+  blogUrl: BLOG_URL,
 
   footerColumns: [
     {
       title: "Navegar",
       links: [
-        { label: "Estudio", target: 1 },
+        { label: "Investigación", target: 6 },
         { label: "Productos", target: 7 },
-        { label: "Servicios", target: 6 },
+        { label: "Equipo", target: 10 },
         { label: "Blog", href: BLOG_URL },
       ],
     },
@@ -177,7 +185,7 @@ export const homeEs: HomeContent = {
 
   contact: {
     email: CONTACT_EMAIL,
-    note: "Tomemos un café. Operamos desde LATAM y trabajamos con equipos de todo el mundo.",
+    note: "Tomemos un café. Creamos desde LATAM para todo el mundo.",
   },
 
   copyright: `© ${new Date().getFullYear()} Accentio Studios`,

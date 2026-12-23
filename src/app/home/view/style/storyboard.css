@@ -74,8 +74,9 @@
   text-align: center;
 }
 .sb-hero .ex-btn { margin-top: var(--space-3); }
-/* client strip: full width at the foot of the hero, which reserves its height */
-.sb-hero { --sb-trust-height: 144px; padding-bottom: var(--sb-trust-height); }
+/* client strip: full width at the foot of the hero. The hero reserves its height
+   above and below, so the text stays at the center of the screen */
+.sb-hero { --sb-trust-height: 144px; padding-block: var(--sb-trust-height); }
 .sb-trust {
   position: absolute;
   inset: auto 0 0;
@@ -97,34 +98,84 @@
   padding: 0;
 }
 .sb-logos img { display: block; width: auto; }
+/* four logos in one row on a phone: the row shrinks as a whole, so they keep their balance */
+@media (max-width: 640px) { .sb-logos { zoom: 0.7; gap: 26px; } }
 
-/* ---- S5 / S6 principles ---- */
-.sb-principle { display: flex; flex-direction: column; gap: var(--space-4); max-width: 44ch; }
-.sb-principle--end { margin-left: auto; }
+/* ---- routes: the line a probe flies, dim ahead of it and bright behind ---- */
+.sb-route, .sb-route-flown { fill: none; stroke: var(--primary); stroke-width: 0.17; }
+.sb-route { opacity: 0.4; }
+.sb-route-flown { stroke-dasharray: 1; }
+.sb-probe { fill: var(--foreground); offset-distance: 100%; offset-rotate: 0deg; }
 
-/* ---- S7 services ---- */
-.sb-services { position: relative; }
-.sb-services-title {
+/* ---- S5 journey: the rocket flies between the two lines of the headline ---- */
+.sb-journey { overflow: clip; view-timeline: --journey; }
+.sb-journey-title { width: 100%; height: 62vh; display: flex; flex-direction: column; justify-content: space-between; }
+.sb-journey-title > :first-child { position: relative; align-self: flex-start; }
+.sb-journey-title > :last-child { align-self: flex-end; }
+.sb-journey-route { position: absolute; left: calc(100% + 1vh); top: 50%; width: 32vh; height: 44vh; overflow: visible; }
+.sb-journey .sb-lead { position: absolute; left: var(--sb-gutter); bottom: 19vh; width: min(38ch, 38%); }
+
+/* ---- S6 method ----
+   Sizes are in vh because the camera of the 3D scene is: the orbit stays around
+   the rocket at any width. */
+.sb-method { view-timeline: --method; }
+.sb-method-stage { position: relative; box-sizing: border-box; height: 100vh; padding: 0 var(--sb-gutter); overflow: clip; }
+.sb-method-stage .sb-headline { padding-top: 11vh; max-width: none; text-align: center; }
+.sb-orbit {
   position: absolute;
-  inset: 0 auto auto 0;
-  box-sizing: border-box;
-  width: 50%;
-  height: 86vh;
-  display: flex;
-  align-items: center;
-  padding-left: var(--sb-gutter);
+  left: calc(50% - 1.3vh);
+  top: 43.5vh;
+  width: min(100vh, 120vw);
+  aspect-ratio: 2;
+  translate: -50% -50%;
+  /* the far half of the orbit goes behind the rocket */
+  mask:
+    linear-gradient(to right, #000 calc(50% - 7vh), transparent calc(50% - 6.2vh) calc(50% + 6.2vh), #000 calc(50% + 7vh)) top / 100% 50% no-repeat,
+    linear-gradient(#000, #000) bottom / 100% 50% no-repeat;
 }
-.sb-service {
+.sb-orbit-stop { fill: var(--primary); stroke: var(--primary); stroke-width: 0.17; }
+.sb-method-steps { list-style: none; margin: 0; padding: 0; }
+.sb-method-step { position: absolute; font-size: clamp(16px, 1.25vw, 18px); line-height: 1.5; color: var(--foreground); text-wrap: pretty; }
+.sb-method-step p { margin: 0; }
+.sb-method-name { margin: 0 0 var(--space-1); font-family: var(--font-headline); font-size: 24px; font-weight: 700; line-height: 1.3; color: inherit; }
+.sb-method-step:nth-child(1) { right: calc(50% + 37vh); top: 48.5vh; width: min(26ch, calc(50% - 37vh - var(--sb-gutter))); translate: 0 -50%; }
+.sb-method-step:nth-child(2) { left: calc(50% + 37vh); top: 37.5vh; width: min(26ch, calc(50% - 37vh - var(--sb-gutter))); translate: 0 -50%; }
+.sb-method-step:nth-child(3) { left: 50%; top: 68vh; width: min(38ch, 100%); translate: -50%; text-align: center; }
+
+/* ---- S7 research ---- */
+.sb-research-row {
   position: relative;
   box-sizing: border-box;
   min-height: 86vh;
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: space-between;
   padding: 0 var(--sb-gutter);
 }
-.sb-service-text { width: min(34ch, 40%); display: flex; flex-direction: column; gap: var(--space-4); }
-.sb-service:nth-of-type(odd) { justify-content: flex-start; }
+.sb-research-row:nth-child(odd) { flex-direction: row-reverse; }
+.sb-research-intro.sb-research-row { flex-direction: row; }
+.sb-research-intro .sb-headline, .sb-research-intro .sb-lead, .sb-research-text { width: 38%; }
+.sb-research-text { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); }
+.sb-research-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-family: var(--font-headline);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--primary);
+  text-decoration: none;
+}
+.sb-research-link::after { content: ""; position: absolute; inset: 14vh var(--sb-gutter); border-radius: var(--radius-lg); }
+.sb-research-topic:hover .sb-research-link { text-decoration: underline; text-underline-offset: 4px; }
+.sb-research-link:focus-visible { outline: none; }
+.sb-research-link:focus-visible::after { outline: 2px solid var(--ring); outline-offset: 12px; }
+/* a window of the ship: the glass darkens toward the frame, like the windshield */
+.sb-porthole { position: relative; width: min(46vh, 34%); aspect-ratio: 1; border-radius: 50%; outline: 1.5px solid rgba(137, 212, 240, 0.4); outline-offset: 10px; overflow: clip; }
+.sb-porthole img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale var(--duration-slow) var(--ease-out); }
+.sb-porthole::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 0 60px 10px rgba(7, 6, 15, 0.7); }
+.sb-research-topic:hover .sb-porthole img { scale: 1.04; }
 .sb-climax {
   box-sizing: border-box;
   min-height: 100vh;
@@ -138,7 +189,7 @@
   text-align: center;
 }
 
-/* ---- S12: intro on the left, content on the right ----
+/* ---- S11: intro on the left, content on the right ----
    The right column is at least 560px. When it no longer fits beside the intro
    it drops under it. */
 .sb-split {
@@ -241,33 +292,50 @@
   .sb-labs-card { transition: none; }
 }
 
-/* ---- S9 projects, S11 testimonial ---- */
+/* ---- S9 results ---- */
+.sb-projects-intro { display: flex; flex-direction: column; align-items: center; gap: var(--space-4); }
+.sb-projects-intro .sb-lead { max-width: none; text-wrap: balance; }
 .sb-project-list { list-style: none; margin: 0; padding: 0; width: min(1080px, 100%); text-align: left; }
 .sb-project {
   display: grid;
-  grid-template-columns: 11rem 1fr 13rem;
-  gap: var(--space-6);
+  grid-template-columns: 5fr 6fr 13rem;
+  gap: var(--space-8);
   align-items: baseline;
   padding: var(--space-5) 0;
 }
 .sb-project + .sb-project { border-top: 1px solid var(--border); }
-.sb-project-name, .sb-project-result, .sb-author-name {
+.sb-project-question, .sb-project-result, .sb-author-name {
   margin: 0;
   font-family: var(--font-headline);
   color: var(--foreground);
 }
-.sb-project-name { font-size: 20px; font-weight: 700; line-height: 1.3; }
+.sb-project-question { font-size: 20px; font-weight: 700; line-height: 1.3; text-wrap: balance; }
+.sb-project strong { display: block; font-weight: 600; }
 .sb-project-result { font-size: 16px; font-weight: 600; line-height: 1.4; text-align: right; }
-.sb-testimonial { margin: 0; display: flex; flex-direction: column; align-items: center; gap: var(--space-8); }
-.sb-quote { max-width: 46ch; font-size: clamp(18px, 2vw, 26px); line-height: 1.5; color: var(--foreground); text-wrap: pretty; }
-.sb-author { text-align: left; display: flex; align-items: center; gap: var(--space-4); }
+.sb-text-link { padding: 0; border: 0; background: none; font: inherit; font-weight: 600; color: var(--primary); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.sb-text-link:focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; border-radius: var(--radius-sm); }
+
+/* ---- S10 testimonial ---- */
+.sb-testimonial { view-timeline: --testimonial; }
+.sb-testimonial-stage {
+  position: relative;
+  box-sizing: border-box;
+  height: 100vh;
+  margin: 0;
+  padding: 0 var(--sb-gutter);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-8);
+}
+.sb-quote { max-width: 1080px; font-family: var(--font-headline); font-size: clamp(24px, 3.1vw, 42px); font-weight: 500; line-height: 1.24; color: var(--foreground); text-wrap: pretty; }
+/* the marks belong to the first and the last word, so they light up with them */
+.sb-quote span:first-child::before { content: open-quote; }
+.sb-quote span:last-child::after { content: close-quote; }
+.sb-author { display: flex; align-items: center; gap: var(--space-4); }
 .sb-author-name { font-size: 16px; font-weight: 700; }
 
-/* ---- S10 figures: the planet rises to 42% of the slide, the text stays above ---- */
-.sb-numbers { align-items: flex-start; padding-top: 15vh; }
-.sb-numbers .sb-headline { max-width: 26ch; }
-
-/* ---- S12 team ---- */
+/* ---- S11 team ---- */
 .sb-team-intro { max-width: 360px; display: flex; flex-direction: column; gap: var(--space-5); }
 .sb-team-intro .sb-lead { font-size: clamp(16px, 1.25vw, 18px); color: var(--muted-foreground); }
 .sb-team-list {
@@ -282,6 +350,27 @@
 .sb-member-role, .sb-member-bio { font-size: 14px; line-height: 20px; }
 .sb-member-role { color: var(--blue-100); }
 .sb-member .sb-member-bio { margin-top: var(--space-2); color: var(--muted-foreground); text-wrap: pretty; }
+/* 20px marks inside 36x44 targets; the margin lines the first mark up with the text */
+.sb-profiles { display: flex; margin: 0 0 -12px -8px; }
+.sb-profile { display: grid; place-items: center; width: 36px; height: 44px; color: var(--muted-foreground); transition: color var(--duration-fast) var(--ease-standard); }
+.sb-profile:hover { color: var(--foreground); }
+.sb-profile:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; border-radius: var(--radius-sm); }
+
+/* ---- S12 blog ---- */
+.sb-blog { flex-direction: column; align-items: stretch; justify-content: center; gap: var(--space-12); padding-block: var(--space-24); }
+.sb-blog-intro { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-8); }
+.sb-blog-intro .sb-lead { margin-top: var(--space-4); }
+.sb-blog-intro .ex-btn { background: var(--background); border-color: var(--muted); }
+.sb-blog-intro .ex-btn:hover { background: var(--accent); }
+.sb-posts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-8); }
+.sb-post { position: relative; display: flex; flex-direction: column; gap: var(--space-4); }
+.sb-post-photo { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 16px; }
+.sb-post-title { margin: 0 0 var(--space-1); font-family: var(--font-headline); font-size: 18px; font-weight: 600; line-height: 1.4; text-wrap: pretty; }
+.sb-post-title a { color: var(--foreground); text-decoration: none; }
+.sb-post-title a::after { content: ""; position: absolute; inset: 0; border-radius: 16px; }
+.sb-post:hover .sb-post-title a { text-decoration: underline; text-underline-offset: 4px; }
+.sb-post-title a:focus-visible { outline: none; }
+.sb-post-title a:focus-visible::after { outline: 2px solid var(--ring); outline-offset: 4px; }
 
 /* ---- S13 landing ---- */
 .sb-landing {
@@ -318,9 +407,9 @@
 .sb-input:user-invalid { border-color: #FFCBD0; }
 .sb-form-actions { display: flex; align-items: center; gap: var(--space-5); }
 .sb-form-actions p { flex: 1; color: var(--foreground); }
-.sb-budget { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; border: 0; min-width: 0; }
-.sb-budget legend { padding: 0; margin-bottom: var(--space-2); }
-.sb-budget-option {
+.sb-topic { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; border: 0; min-width: 0; }
+.sb-topic legend { padding: 0; margin-bottom: var(--space-2); }
+.sb-topic-option {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -331,10 +420,10 @@
   cursor: pointer;
   transition: border-color var(--duration-fast) var(--ease-standard), background-color var(--duration-fast) var(--ease-standard);
 }
-.sb-budget-option input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
-.sb-budget-option:hover { border-color: var(--primary); }
-.sb-form .sb-budget-option:has(:checked) { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
-.sb-budget-option:has(:focus-visible) { outline: 2px solid var(--ring); outline-offset: 2px; }
+.sb-topic-option input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.sb-topic-option:hover { border-color: var(--primary); }
+.sb-form .sb-topic-option:has(:checked) { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
+.sb-topic-option:has(:focus-visible) { outline: 2px solid var(--ring); outline-offset: 2px; }
 
 .sb-footer {
   box-sizing: border-box;
@@ -390,16 +479,9 @@
     linear-gradient(to right, color-mix(in srgb, var(--background) 70%, transparent) 42%, transparent 62%);
 }
 
-.sb-brand { flex-shrink: 0; display: flex; align-items: center; gap: var(--space-5); pointer-events: auto; }
+.sb-brand { flex-shrink: 0; pointer-events: auto; }
 .sb-brand button { padding: 0; border: 0; background: none; cursor: pointer; }
 .sb-brand img { display: block; height: 24px; width: auto; }
-.sb-altimeter {
-  font-family: var(--font-body);
-  font-size: 12px;
-  letter-spacing: 1px;
-  font-variant-numeric: tabular-nums;
-  color: var(--tech-green);
-}
 .sb-nav { display: flex; align-items: center; gap: var(--space-2); pointer-events: auto; }
 .sb-nav-item {
   padding: 6px 10px;
@@ -444,18 +526,99 @@
   .sb-brand img { height: 16px; }
   .sb-nav { gap: 0; }
   /* these sections stay reachable from the footer; contact and language stay up */
-  .sb-nav-item--wide, .sb-altimeter, .sb-dots { display: none; }
-  .sb-services-title { width: 100%; height: auto; padding-top: 96px; padding-right: 24px; }
+  .sb-nav-item--wide, .sb-dots { display: none; }
   .sb-form { grid-template-columns: 1fr; }
   .sb-form-actions { flex-direction: column; align-items: flex-start; gap: var(--space-3); }
-  .sb-service-text { width: 100%; }
-  /* one column: the text passes over the rocket */
-  .sb-service { background: linear-gradient(transparent 22%, color-mix(in srgb, var(--background) 72%, transparent) 38% 62%, transparent 78%); }
   .sb-landing.sb-veil::before { background: color-mix(in srgb, var(--background) 72%, transparent); }
   .sb-project { grid-template-columns: 1fr; gap: var(--space-1); }
   .sb-project-result { text-align: left; }
   .sb-split { gap: var(--space-12); padding-bottom: var(--space-12); }
   .sb-team-list { row-gap: var(--space-10); }
+  .sb-blog-intro { flex-direction: column; align-items: flex-start; gap: var(--space-6); }
+  .sb-posts { grid-template-columns: 1fr; gap: var(--space-6); }
+  .sb-post { flex-direction: row; align-items: center; }
+  .sb-post-photo { width: 104px; flex-shrink: 0; aspect-ratio: 1; border-radius: 12px; }
+  .sb-post-title { font-size: 16px; }
   /* no fade at the end: it continues into the landing veil without a seam */
   .sb-team.sb-veil::before { background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--background) 72%, transparent) 24%); }
+}
+
+/* ---- S5 and S7 without room beside the rocket: one column ---- */
+@media (max-width: 759px), (max-aspect-ratio: 1/1) {
+  .sb-journey { flex-direction: column; align-items: stretch; justify-content: flex-start; }
+  .sb-journey-title { height: 59vh; margin-top: 13vh; }
+  .sb-journey-route { display: none; }
+  .sb-journey .sb-lead { position: static; width: auto; margin-top: var(--space-4); }
+
+  /* the photo and the text pass over the rocket */
+  .sb-research-row.sb-research-row { flex-direction: column-reverse; align-items: flex-start; justify-content: center; gap: var(--space-8); }
+  .sb-research-intro.sb-research-row { flex-direction: column; justify-content: space-between; padding-block: 14vh 10vh; }
+  .sb-research-intro .sb-headline, .sb-research-intro .sb-lead, .sb-research-text { width: 100%; }
+  .sb-research-topic { background: linear-gradient(transparent 30%, color-mix(in srgb, var(--background) 76%, transparent) 50% 76%, transparent 90%); }
+  .sb-research-link::after { inset: 8vh var(--sb-gutter); }
+  .sb-porthole { width: min(62vw, 40vh); }
+  .sb-research-topic:nth-child(odd) .sb-porthole { align-self: flex-end; }
+}
+
+/* ---- S6 without room beside the orbit: the steps go under the rocket ---- */
+@media (max-width: 759px), (max-aspect-ratio: 3/2) {
+  .sb-method-stage { height: auto; min-height: 100vh; padding-bottom: var(--space-12); }
+  .sb-method-stage .sb-headline { min-height: 65vh; box-sizing: border-box; }
+  .sb-method-steps { display: grid; gap: var(--space-6); justify-items: center; }
+  .sb-method-step:nth-child(n) { position: static; width: min(38ch, 100%); translate: none; text-align: center; }
+}
+
+/* ---- the scroll moves S5, S6 and S10 ----
+   Without scroll timelines, with reduced motion, or on a screen too short to pin
+   their text, they show their last frame: the routes flown, every step and every
+   word lit, and no pinned slide. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-height: 500px) {
+    .sb-journey .sb-route-flown { animation: sb-journey-flown linear both; }
+    .sb-journey .sb-probe { animation: sb-journey-probe linear both; }
+    .sb-journey :is(.sb-route-flown, .sb-probe) { animation-timeline: --journey; animation-range: entry 45% entry 100%; }
+
+    .sb-method { height: 200vh; }
+    .sb-method-stage { position: sticky; top: 0; height: 100vh; }
+    .sb-orbit { animation: sb-orbit-drift linear both; animation-timeline: --method; animation-range: contain; }
+    .sb-method .sb-route-flown { animation: sb-lap-flown linear both; }
+    .sb-method .sb-probe { animation: sb-lap-probe linear both; }
+    .sb-method :is(.sb-route-flown, .sb-probe) { animation-timeline: --method; animation-range: contain; }
+    .sb-method-step { animation: sb-step-lit linear both; }
+    .sb-orbit-stop { animation: sb-stop-lit linear both; }
+    .sb-method-step, .sb-orbit-stop { animation-timeline: --method; animation-range: contain calc(var(--at) - 5%) contain calc(var(--at) + 1%); }
+
+    /* under the rocket there is room for one step at a time */
+    @media (max-width: 759px), (max-aspect-ratio: 3/2) {
+      .sb-method-step { grid-area: 1 / 1; animation-name: sb-step-in, sb-step-out; animation-fill-mode: both, forwards; animation-range: contain calc(var(--at) - 3%) contain var(--at), contain calc(var(--at) + 27%) contain calc(var(--at) + 30%); }
+      .sb-method-step:last-child { animation-name: sb-step-in; }
+    }
+
+    .sb-testimonial { height: 190vh; }
+    .sb-testimonial-stage { position: sticky; top: 0; }
+    .sb-quote span {
+      --from: calc(26% + 32% * var(--word) / var(--words));
+      animation: sb-word-lit linear both;
+      animation-timeline: --testimonial;
+      animation-range: cover var(--from) cover calc(var(--from) + 2%);
+    }
+  }
+}
+@keyframes sb-journey-flown { from { stroke-dashoffset: 1; } }
+@keyframes sb-journey-probe { from { offset-distance: 0%; } }
+/* the probe reaches each step at its --at */
+@keyframes sb-lap-flown { 0% { stroke-dashoffset: 1; } 34% { stroke-dashoffset: 0.5; } 67% { stroke-dashoffset: 0.25; } 100% { stroke-dashoffset: 0; } }
+@keyframes sb-lap-probe { 0% { offset-distance: 0%; } 34% { offset-distance: 50%; } 67% { offset-distance: 75%; } 100% { offset-distance: 100%; } }
+@keyframes sb-step-lit { from { color: var(--muted-foreground); } }
+@keyframes sb-step-in { from { opacity: 0; } }
+@keyframes sb-step-out { to { opacity: 0; } }
+@keyframes sb-stop-lit { from { fill: var(--background); } }
+@keyframes sb-word-lit { from { color: color-mix(in srgb, var(--foreground) 58%, var(--background)); } }
+/* where the rocket is while the slide stays pinned (three/flight-keyframes.ts, from 5 to 5.5) */
+@keyframes sb-orbit-drift {
+  0% { transform: none; }
+  24% { transform: translate(-2.2vh, 1.9vh); }
+  50% { transform: translate(-2.9vh, 1.2vh); }
+  76% { transform: translate(0, -1.8vh); }
+  100% { transform: translate(4.8vh, -3.3vh); }
 }

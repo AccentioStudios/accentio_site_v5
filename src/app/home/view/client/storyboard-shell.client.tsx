@@ -8,7 +8,6 @@ import type { NavItem } from "@/feature/core/home/domain/entity/home.entity";
 import { useStoryboard } from "../../vm/use-storyboard.vm";
 import { StoryboardProvider } from "./storyboard-context";
 import { CockpitFrame } from "./cockpit-frame";
-import { Altimeter } from "./altimeter.client";
 import "../style/storyboard.css";
 
 // 3D space scene is browser-only (WebGL/three) — never render it during SSR.
@@ -85,7 +84,6 @@ export function StoryboardShell({ nav, dotLabels, lang, children }: StoryboardSh
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/accentio_studios_blue.svg" alt="Accentio Studios" />
             </button>
-            <Altimeter />
           </div>
           <nav className="sb-nav">
             {nav.map((n) =>

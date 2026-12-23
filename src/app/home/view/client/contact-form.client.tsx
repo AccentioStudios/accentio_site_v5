@@ -11,7 +11,7 @@ const MESSAGE_MAX = 900;
  * Contact form. The site has no message endpoint, so submitting opens the
  * visitor's mail app with the message written. The hint under the button says so.
  */
-export function ContactForm({ email, budgetOptions, copy }: { email: string; budgetOptions: string[]; copy: HomeCopy["contact"] }) {
+export function ContactForm({ email, topics, copy }: { email: string; topics: string[]; copy: HomeCopy["contact"] }) {
   const [opened, setOpened] = useState(false);
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
@@ -19,10 +19,10 @@ export function ContactForm({ email, budgetOptions, copy }: { email: string; bud
     const data = new FormData(e.currentTarget);
     const name = String(data.get("name")).trim();
     const message = String(data.get("message")).trim();
-    const budget = data.get("budget");
+    const topic = data.get("topic");
 
     const lines = [message, ""];
-    if (budget) lines.push(`${copy.budgetLabel}: ${budget}`);
+    if (topic) lines.push(`${copy.topicLabel}: ${topic}`);
     lines.push(name);
 
     const subject = encodeURIComponent(`${copy.mailSubject}: ${name}`);
@@ -38,11 +38,11 @@ export function ContactForm({ email, budgetOptions, copy }: { email: string; bud
         {/* the pattern rejects a name made only of spaces */}
         <input id="contact-name" name="name" className="sb-input" autoComplete="name" required pattern=".*\S.*" maxLength={80} />
       </div>
-      <fieldset className="sb-budget">
-        <legend>{copy.budgetLabel} {copy.optional}</legend>
-        {budgetOptions.map((option) => (
-          <label key={option} className="sb-budget-option">
-            <input type="radio" name="budget" value={option} />
+      <fieldset className="sb-topic">
+        <legend>{copy.topicLabel} {copy.optional}</legend>
+        {topics.map((option) => (
+          <label key={option} className="sb-topic-option">
+            <input type="radio" name="topic" value={option} />
             {option}
           </label>
         ))}

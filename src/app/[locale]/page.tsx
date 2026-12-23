@@ -1,19 +1,20 @@
 import { notFound } from "next/navigation";
 import { isLang } from "@/bootstrap/i18n/locale";
 import { getHome } from "../home/controllers/home.controller";
+import { getLatestPosts } from "../home/controllers/blog.controller";
 import { StoryboardShell } from "../home/view/client/storyboard-shell.client";
 import { S1Cabina } from "../home/view/server/sections/s1-cabina.section";
 import { S2PlanetaDelante } from "../home/view/server/sections/s2-planeta-delante.section";
 import { S3PlanetaDetras } from "../home/view/server/sections/s3-planeta-detras.section";
 import { S4Cinturon } from "../home/view/server/sections/s4-cinturon.section";
-import { S5Claridad } from "../home/view/server/sections/s5-claridad.section";
-import { S6Problema } from "../home/view/server/sections/s6-problema.section";
-import { S7Servicios } from "../home/view/server/sections/s7-servicios.section";
+import { S5Pregunta } from "../home/view/server/sections/s5-pregunta.section";
+import { S6Metodo } from "../home/view/server/sections/s6-metodo.section";
+import { S7Investigacion } from "../home/view/server/sections/s7-investigacion.section";
 import { S8Labs } from "../home/view/server/sections/s8-labs.section";
 import { S9Proyectos } from "../home/view/server/sections/s9-proyectos.section";
-import { S10Numeros } from "../home/view/server/sections/s10-numeros.section";
-import { S11Clientes } from "../home/view/server/sections/s11-clientes.section";
-import { S12Equipo } from "../home/view/server/sections/s12-equipo.section";
+import { S10Testimonio } from "../home/view/server/sections/s10-testimonio.section";
+import { S11Equipo } from "../home/view/server/sections/s11-equipo.section";
+import { S12Blog } from "../home/view/server/sections/s12-blog.section";
 import { S13Contacto } from "../home/view/server/sections/s13-contacto.section";
 
 /**
@@ -27,6 +28,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
 
   const c = await getHome(locale);
   const t = c.copy;
+  const posts = await getLatestPosts(3, c.research.map((topic) => topic.href));
 
   return (
     <StoryboardShell nav={c.nav} dotLabels={c.dotLabels} lang={locale}>
@@ -34,16 +36,16 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       <S2PlanetaDelante copy={t.planetFront} />
       <S3PlanetaDetras copy={t.planetBehind} />
       <S4Cinturon copy={t.belt} />
-      <S5Claridad copy={t.clarity} />
-      <S6Problema copy={t.problem} />
-      <S7Servicios services={c.services} copy={t.services} />
+      <S5Pregunta copy={t.journey} />
+      <S6Metodo steps={c.method} copy={t.method} />
+      <S7Investigacion topics={c.research} copy={t.research} />
       <S8Labs products={c.labs} copy={t.labs} />
       <S9Proyectos projects={c.projects} copy={t.projects} />
-      <S10Numeros copy={t.numbers} />
-      <S11Clientes testimonial={c.testimonial} copy={t.clients} />
-      <S12Equipo team={c.team} copy={t.team} />
+      <S10Testimonio testimonial={c.testimonial} />
+      <S11Equipo team={c.team} copy={t.team} />
+      <S12Blog posts={posts} blogUrl={c.blogUrl} copy={t.blog} />
       <S13Contacto
-        budgetOptions={c.budgetOptions}
+        topics={c.topics}
         footerColumns={c.footerColumns}
         contact={c.contact}
         copyright={c.copyright}

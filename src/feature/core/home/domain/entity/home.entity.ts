@@ -16,10 +16,21 @@ export interface NavItem {
   keepOnMobile?: boolean;
 }
 
-/** A studio service (the "Servicios" pinned-rocket sequence). */
-export interface Service {
+/** One stop of the lab's method, on the orbit around the rocket. */
+export interface MethodStep {
   name: string;
   description: string;
+}
+
+/** A question the lab works on, answered in full by an article of the blog. */
+export interface ResearchTopic {
+  question: string;
+  /** What the article found, in one or two sentences. */
+  finding: string;
+  /** Article URL. */
+  href: string;
+  /** Image URL, served by the blog. */
+  photo: string;
 }
 
 /** A product of Accentio Labs, the studio's product lab. */
@@ -43,11 +54,12 @@ export interface LabProduct {
   target?: number;
 }
 
-/** A delivered client project. */
+/** A project with a partner, told as the question it answered. */
 export interface Project {
+  question: string;
   name: string;
   description: string;
-  /** What changed for the client. */
+  /** What changed for the partner. */
   result: string;
 }
 
@@ -60,6 +72,12 @@ export interface Testimonial {
   avatar: string;
 }
 
+/** A team member's public profile. */
+export interface Profile {
+  network: "LinkedIn" | "GitHub";
+  href: string;
+}
+
 /** Someone on the studio's team. */
 export interface TeamMember {
   name: string;
@@ -67,6 +85,7 @@ export interface TeamMember {
   bio: string;
   /** Portrait src (served from /public). */
   photo: string;
+  profiles: Profile[];
 }
 
 /** A client's logo, shown on the dark strip under the hero. */
@@ -122,12 +141,15 @@ export interface HomeCopy {
   planetFront: { headline: Headline };
   planetBehind: { headline: Headline };
   belt: { headline: Headline };
-  clarity: { headline: Headline; body: string };
-  problem: { headline: Headline; body: string };
-  services: {
+  /** The headline breaks in two lines after the accent: the rocket flies between them. */
+  journey: { headline: Headline; body: string };
+  method: { headline: Headline };
+  research: {
     headline: Headline;
-    climaxLead: string;
-    climaxHeadline: Headline;
+    lead: string;
+    /** Link of every question. */
+    read: string;
+    climax: Headline;
   };
   labs: {
     headline: Headline;
@@ -136,14 +158,19 @@ export interface HomeCopy {
     previous: string;
     next: string;
   };
-  projects: { headline: Headline };
-  numbers: { headline: Headline };
-  clients: { headline: Headline };
+  projects: {
+    headline: Headline;
+    lead: string;
+    /** The maintenance service, for someone who already has an app. */
+    maintenance: string;
+    maintenanceLink: { label: string; target: number };
+  };
   team: { headline: Headline; lead: string };
+  blog: { headline: Headline; lead: string; visit: string };
   contact: {
     headline: Headline;
     nameLabel: string;
-    budgetLabel: string;
+    topicLabel: string;
     /** Follows the label of a field that can stay empty. */
     optional: string;
     messageLabel: string;
@@ -166,13 +193,16 @@ export interface HomeContent {
   nav: NavItem[];
   /** Labels for the right-edge dot navigation (one per slide). */
   dotLabels: string[];
-  services: Service[];
+  method: MethodStep[];
+  research: ResearchTopic[];
+  /** The wheel opens with the first one in front, the second on its right and the last on its left. */
   labs: LabProduct[];
   projects: Project[];
   testimonial: Testimonial;
   team: TeamMember[];
   clientLogos: ClientLogo[];
-  budgetOptions: string[];
+  topics: string[];
+  blogUrl: string;
   footerColumns: FooterColumn[];
   contact: ContactInfo;
   copyright: string;

@@ -12,7 +12,6 @@ colors:
   accentio-blue-variant: "#89D4F0"
   accentio-blue-light: "#B6E5F6"
   accentio-blue-pale: "#E2F5FB"
-  tech-green: "#45D6CE"
   accentio-red: "#D81926"
   creativity-purple: "#8308EC"
   control-border: "#558098"
@@ -116,7 +115,7 @@ components:
 
 **Creative North Star: "La cabina en ascenso"**
 
-El visitante viaja dentro de la nave. Detrás del parabrisas está el espacio en 3D, con sus planetas, el sol y el cohete. Delante están los instrumentos: titulares, botones y altímetro, que salen de Excelsior. Bajar por la página es subir de altitud, y el aterrizaje cae en el contacto, donde empieza el proyecto del visitante.
+El visitante viaja dentro de la nave. Detrás del parabrisas está el espacio en 3D, con sus planetas, el sol y el cohete. Delante están los instrumentos: titulares y botones, que salen de Excelsior. Bajar por la página es subir de altitud, y el aterrizaje cae en el contacto, donde está el visitante.
 
 El registro es premium, sin caricatura. La escena pone el color y el volumen. La interfaz se queda en azul espacial, blanco y un azul claro que marca lo que importa. Cada titular lleva una palabra en itálica: el acento, la segunda lectura del nombre Accentio.
 
@@ -148,7 +147,7 @@ La rama `feat/excelsior-package` ya quita la copia, pero nadie la fusionó y con
 Estas diferencias siguen abiertas, sin un token decidido:
 
 - Los titulares llegan a 92 px y 58 px. La escala de Excelsior marca 96 px y 60 px.
-- La copia vieja no tiene `--control-border`. El presupuesto escribe `#558098` a mano.
+- La copia vieja no tiene `--control-border`. El formulario escribe `#558098` a mano.
 
 ## Colors
 
@@ -159,9 +158,6 @@ Azul espacial de fondo, blanco para leer y un azul claro que señala.
 - **Accentio Blue Light** (#B6E5F6): el botón principal bajo el puntero, los enlaces y el anillo de foco.
 - **Accentio Blue Pale** (#E2F5FB): el texto de una insignia de marca y los enlaces bajo el puntero.
 - **Accentio Blue** (#3BAAE2): el azul del logo. Va en rellenos y degradados, nunca detrás de texto blanco (2,6:1).
-
-### Secondary
-- **Tech Green** (#45D6CE): la lectura del altímetro.
 
 ### Tertiary
 - **Accentio Red** (#D81926) y **Creativity Purple** (#8308EC): planetas y degradados de marca. No pintan texto ni controles.
@@ -187,12 +183,13 @@ Azul espacial de fondo, blanco para leer y un azul claro que señala.
 **Display Font:** Montserrat (con -apple-system, Segoe UI y sans-serif)
 **Body Font:** Inter (con -apple-system, Segoe UI y sans-serif)
 
-Montserrat en negrita da peso a los titulares sobre una escena con movimiento. Inter lleva la lectura, los controles y el altímetro.
+Montserrat en negrita da peso a los titulares sobre una escena con movimiento. Inter lleva la lectura y los controles.
 
 ### Hierarchy
 - **Display** (700, clamp(40px, 7vw, 92px), 0.98, -1px): el titular del hero, uno en el sitio.
-- **Headline** (700, clamp(30px, 4.6vw, 58px), 1.08): el titular de cada sección, con un ancho máximo de 20ch en el propio titular (13ch junto al sol, 26ch en las cifras).
-- **Title** (700, clamp(26px, 3.4vw, 44px), 1.1): los pasos dentro de una sección, como un servicio.
+- **Headline** (700, clamp(30px, 4.6vw, 58px), 1.08): el titular de cada sección, con un ancho máximo de 20ch en el propio titular (13ch junto al sol, sin tope en el método y en Labs).
+- **Title** (700, clamp(26px, 3.4vw, 44px), 1.1): cada pregunta de la investigación.
+- **Quote** (500, clamp(24px, 3.1vw, 42px), 1.24): el testimonio, en Montserrat y hasta 1080px de ancho.
 - **Lead** (400, clamp(16px, 1.5vw, 20px), 1.5): el párrafo bajo un titular, hasta 46ch.
 - **Body** (400, 16px, 1.6): texto corrido.
 - **Button** (500, 16px): los botones de marketing.
@@ -205,13 +202,15 @@ Montserrat en negrita da peso a los titulares sobre una escena con movimiento. I
 
 ## Layout
 
-Cada sección ocupa al menos una pantalla (`min-height: 100vh`) y deja pasar la escena por un fondo transparente. El margen lateral es `clamp(24px, 7vw, 110px)`. Desde 1500px de pantalla el margen crece y el contenido queda centrado en 1280px, el ancho máximo de Excelsior. La escena 3D ocupa siempre toda la pantalla. La lista de proyectos se queda en 1080px. La sección del equipo usa una estructura de dos columnas (`.sb-split`): el título a la izquierda y el contenido a la derecha, con 560px como mínimo. Si la columna derecha no cabe, baja debajo del título.
+Cada sección ocupa al menos una pantalla (`min-height: 100vh`) y deja pasar la escena por un fondo transparente. El margen lateral es `clamp(24px, 7vw, 110px)`. Desde 1500px de pantalla el margen crece y el contenido queda centrado en 1280px, el ancho máximo de Excelsior. La escena 3D ocupa siempre toda la pantalla. La lista de los aliados se queda en 1080px. La sección del equipo usa una estructura de dos columnas (`.sb-split`): el título a la izquierda y el contenido a la derecha, con 560px como mínimo. Si la columna derecha no cabe, baja debajo del título.
+
+El método (S6) dura 200vh y el testimonio (S10), 190vh. Su contenido se queda fijo en la pantalla mientras el scroll lo anima, y después la página sigue. Las demás secciones no fijan nada, y con menos de 500px de alto tampoco estas dos.
 
 Accentio Labs (S8) es la única sección con tarjetas. Van sobre una rueda sin fin, una cada 6 grados, con un radio de 11,5 veces el ancho de la tarjeta. La tarjeta usa `--lavender-bg` opaco, radio de 26px y mide entre 256px y 340px de ancho según el alto de la pantalla. El color lo pone la marca de cada producto.
 
 El espaciado sigue la escala de 4px de Excelsior, de 4px a 96px. Entre un titular y su párrafo van 16px.
 
-Excelsior define dos cortes: `rail` en 760px y `wide` en 1200px. Debajo de `rail`, las columnas pasan a una. La cabecera conserva el logo, Contacto y el selector de idioma, y el resto de los enlaces queda en el pie.
+Excelsior define dos cortes: `rail` en 760px y `wide` en 1200px. Debajo de `rail`, las columnas pasan a una. El cohete ocupa el centro de la escena, y por eso tres secciones miran también la forma de la pantalla. La pregunta (S5) y la investigación (S7) van en una columna si es más alta que ancha, y ahí la pregunta pierde su ruta. El método (S6) baja sus pasos debajo del cohete si mide menos de 3:2. La cabecera conserva el logo, Contacto y el selector de idioma, y el resto de los enlaces queda en el pie.
 
 El orden de capas va de la escena 3D al contenido, después el marco de la cabina y encima la cabecera, el selector de idioma y la navegación por puntos.
 
@@ -262,7 +261,7 @@ Luminosos y sobrios: un botón principal por pantalla.
 - **Disabled / Loading:** opacidad 50 % al desactivar. `loading` cubre el texto con un spinner y conserva el ancho.
 
 ### Chips
-- **Badge:** píldora de 20px con texto de 12px. `outline` pinta borde y texto del tono. Los proyectos usan un tono de marca, `tech`, `creativity` o `energy`.
+- **Badge:** píldora de 20px con texto de 12px. `outline` pinta borde y texto del tono. El home no lleva insignias.
 
 ### Cards / Containers
 - **Topaz panel:** para menús y diálogos que flotan sobre el contenido, con radio de 24.8px y de 24px a 40px de relleno. En Excelsior, `<Material kind="topaz" elevation={16}>`.
@@ -274,9 +273,21 @@ El formulario de contacto usa estas medidas en `storyboard.css`. La copia vieja 
 - **Input:** 48px de alto, radio de 10.8px y borde #558098.
 - **Focus:** contorno de 2px en #B6E5F6.
 - **Error:** borde #FFCBD0 y el mensaje del navegador.
-- **Presupuesto:** opciones de radio en píldora de 48px. La elegida lleva relleno #89D4F0.
+- **Tema:** opciones de radio en píldora de 48px. La elegida lleva relleno #89D4F0.
 
-### Logos de clientes
+### Ruta y sonda
+La línea de vuelo de S5 y S6: un trazo de unos 1,5px en #89D4F0 y un punto blanco que la recorre con el scroll. Muestra un orden real, como los pasos del método. En S6, cada paso se enciende cuando la sonda llega a su punto.
+
+### Portilla
+Una foto en un círculo con un aro fino alrededor, como la ventana de la nave. Solo la usa la investigación (S7), con la foto del artículo.
+
+### Pregunta y hallazgo
+La fila de la investigación: la pregunta como titular, el hallazgo en una o dos frases y el enlace al artículo. Toda la fila es el enlace. La lista de los aliados repite la idea sin foto: pregunta, aliado y resultado.
+
+### Artículos del blog
+Foto de 16:10 con radio de 16px, título y autor, sin tarjeta. Toda la pieza es el enlace. En el teléfono la foto mide 104px y va a la izquierda. No llevan fecha.
+
+### Logos de los aliados
 Una franja de ancho completo al pie del hero, con la frase centrada y los logos en fila, en blanco o en su propio emblema. Solo logos reales, desde `CLIENT_LOGOS` en `shared.ts`.
 
 ### Navigation
@@ -286,9 +297,6 @@ Una franja de ancho completo al pie del hero, con la frase centrada y los logos 
 
 ### Titular con acento
 La firma del sitio: Montserrat 700 en blanco con una palabra en itálica 400 y #89D4F0.
-
-### Altímetro
-La altitud junto al logo, en Inter 12px y Tech Green. Sube de 0 a 400 km con el scroll. Es el único instrumento de la cabina: no hay lecturas inventadas.
 
 ### Marco de la cabina
 Dos pilares laterales, un borde superior y una viñeta interior fijos sobre todas las secciones. No reciben el puntero.

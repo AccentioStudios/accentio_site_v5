@@ -8,29 +8,29 @@ const SITE_URL = "https://accentiostudios.com";
 /** Per-language title/description + the social card shipped for each. */
 const META: Record<Lang, { title: string; description: string; ogImage: string; alt: string }> = {
   es: {
-    title: "Accentio Studios — El viaje de crear",
+    title: "Accentio Studios, laboratorio de UX",
     description:
-      "Diseñamos y construimos productos digitales con UX al centro. Sube a bordo. El despegue empieza con un scroll.",
+      "Somos un laboratorio de UX: diseñamos apps para personas comunes. Sube a bordo. El despegue empieza con un scroll.",
     ogImage: "/OG_ES.png",
-    alt: "Accentio Studios — El viaje de crear",
+    alt: "Accentio Studios, laboratorio de UX",
   },
   en: {
-    title: "Accentio Studios — The journey of creating",
+    title: "Accentio Studios, UX lab",
     description:
-      "We design and build digital products with UX at the core. Come aboard. Liftoff starts with a scroll.",
+      "We are a UX lab: we design apps for everyday people. Come aboard. Liftoff starts with a scroll.",
     ogImage: "/OG_EN.png",
-    alt: "Accentio Studios — The journey of creating",
+    alt: "Accentio Studios, UX lab",
   },
   pt: {
-    title: "Accentio Studios — A viagem de criar",
+    title: "Accentio Studios, laboratório de UX",
     description:
-      "Desenhamos e construímos produtos digitais com UX no centro. Embarque. A decolagem começa com um scroll.",
+      "Somos um laboratório de UX: desenhamos apps para pessoas comuns. Embarque. A decolagem começa com um scroll.",
     ogImage: "/OG_PT.png",
-    alt: "Accentio Studios — A viagem de criar",
+    alt: "Accentio Studios, laboratório de UX",
   },
 };
 
-/** Prerender the three locales at build time (fully static). */
+/** Prerender the three locales at build time. The home page refreshes later, when the blog does. */
 export function generateStaticParams() {
   return LANGS.map((locale) => ({ locale }));
 }

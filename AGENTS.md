@@ -11,7 +11,7 @@ Fifth iteration of the Accentio Studios site. Migration to **Next.js + Clean Arc
 ## Brand & design direction (source of truth)
 
 The site has ONE narrative: **el ascenso** — the scroll is a flight, from pre-despegue
-to aterrizaje, and the landing falls where the visitor's project begins. Read these
+to aterrizaje, and the landing falls where the visitor is. Read these
 before touching any UI/copy/visual:
 
 - **`docs/brand/narrative.md`** — brand canon (the concept, the dual reading
@@ -23,13 +23,13 @@ before touching any UI/copy/visual:
 the core visual language. What's retired is the flat-2D cartoon execution, NOT the
 motif. Agreed technique: **3D with toon shading** (cel-shaded). The site is one flight:
 inside the rocket (hero) → leave the initial planet → pass planets in front/behind →
-orbit → **land at the footer** (where the client's project begins). Headlines: one word
+orbit → **land at the footer** (where the visitor is). Headlines: one word
 in **italic** = "el acento". Altitude rises as the visitor scrolls down.
 
-> Note: the 13 sections already follow this flight sequence, but render the
-> planets/rocket as **flat-2D placeholders**. Upgrading them to **3D toon-shaded** is
-> the pending visual work — see `docs/design.md` §"Upgrade path" / §"Estado". Don't
-> start it without an explicit go-ahead.
+> Note: the 13 sections already follow this flight sequence over one shared 3D scene.
+> The planets are toon-shaded; the outline and the toon on the rest of the rocket are
+> still pending. See `docs/design.md` §"Upgrade path" / §"Estado". Don't start that
+> visual work without an explicit go-ahead.
 
 ## Stack
 
@@ -104,6 +104,7 @@ export function makeGetThing() {
 > "usecase" would be a pure forward to the repository), skip the usecase layer —
 > the factory returns the repository and the controller calls it directly. `home`
 > is such a case: `makeHomeRepository()` → `HomeRepository.getHome()`, no usecase.
+> `blog` is another one: it only reads the articles.
 > Features with actual logic keep the `make<UseCase>` shape above.
 
 ### SSR / data flow
@@ -123,8 +124,18 @@ Scaffold built. `src/app/` (App Router) + `feature/core/home` (domain/data) +
 `bootstrap/di` trees exist. The **Excelsior design system** lives self-contained at
 `src/excelsior/` (tokens, fonts, core components — see its `README.md`; meant to be
 extractable as `@accentio/excelsior`). The home route `/[locale]` renders the
-**"El viaje de crear"** storyboard (12 SSR section components + a client shell that
-owns the snap scroller). `next build` passes.
+**"El viaje de crear"** storyboard (13 SSR section components + a client shell that
+owns the scroller). `next build` passes.
+
+### Blog on the home page
+
+`feature/core/blog` reads the RSS feed of `blog.accentiostudios.com` (Ghost, Spanish
+only) and S12 shows the three newest articles that S7 does not already link.
+
+- The home page is prerendered and refreshes at most once an hour (`revalidate` in
+  `blog.rss.ts`).
+- If the blog fails on the deployed site, the controller throws on purpose: Next keeps
+  serving the last good page. A build and the dev server go on without articles.
 
 ### i18n (es · en · pt) — hard rule
 
@@ -144,6 +155,5 @@ metadata and its own OG image.
   locale-independent values (gradients, URLs) in `shared.ts`. Headlines are
   `{pre, accent, post}` so the italic accent word survives translation.
 
-Pending: the **3D toon-shaded render** of the storyboard's planets + rocket per
-`docs/design.md` (currently flat-2D placeholders); a copywriter pass over the
-EN/PT translations (first draft was machine-written).
+Pending: the rest of the **3D toon-shaded render** per `docs/design.md` §"Upgrade path";
+a copywriter pass over the EN/PT translations (first draft was machine-written).

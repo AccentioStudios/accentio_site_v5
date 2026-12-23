@@ -2,24 +2,44 @@
 
 > Toda la web habla un solo idioma: **el ascenso**. El scroll del visitante es un
 > vuelo — desde el pre-despegue hasta el aterrizaje — y ese aterrizaje cae justo
-> donde empieza su proyecto.
+> donde está esa persona.
 
 Este documento es canon. Cualquier pantalla, copy, imagen o animación del sitio
 se mide contra él.
+
+## Qué es Accentio
+
+Accentio es un **laboratorio de UX**. Dos ideas sostienen todo lo que hace:
+
+- **Tecnología de los grandes para todos.** Accentio democratiza la tecnología: la
+  lleva a negocios pequeños y a personas comunes.
+- **Las cosas no tienen por qué ser complicadas.** Eso es el UX que aplica Accentio.
+
+Hace esto:
+
+- **Crea y opera productos propios**, los de Accentio Labs. Los investiga, los diseña y
+  los lanza.
+- **Mantiene** apps que ya existen: corrige errores y las cuida. Es el único servicio
+  para terceros.
+
+Accentio dejó de vender desarrollo a medida y staff augmentation. El sitio habla de lo
+que Accentio crea y de la gente que lo usa. Evita el lenguaje de agencia: «tu
+proyecto», «tu equipo», «qué quieres lograr», presupuestos. Los trabajos anteriores se
+cuentan en pasado, como trayectoria, y los clientes anteriores son aliados.
 
 ## 1. El concepto
 
 **Accentio es ascender.** El sitio convierte esa idea en experiencia: bajar por la
 página es subir en altitud. El visitante despega en el hero, atraviesa las fases
-del vuelo mientras conoce el estudio, y aterriza en el contacto — el punto donde
-arranca su propia misión.
+del vuelo mientras conoce el laboratorio, y aterriza en el contacto, el punto
+donde está esa persona.
 
 Dos lecturas del nombre sostienen todo:
 
 - **Ascenso.** Un despegue es una subida. La métrica que sube, la sensación de
   elevarse, el lenguaje de misión.
-- **Acento.** Acentuar es resaltar, hacer que una sílaba destaque. Accentio eleva
-  el producto del cliente para que sobresalga. Por eso, **en cada titular una
+- **Acento.** Acentuar es resaltar, hacer que una sílaba destaque. Accentio resalta
+  lo que importa y quita el resto. Por eso, **en cada titular una
   palabra va en itálica — esa palabra es el acento.**
 
 Ambas apuntan hacia arriba. **Énfasis y altitud, la misma dirección.**
@@ -32,10 +52,10 @@ El sitio ES un vuelo continuo. La estructura de slides sigue este recorrido:
    nave. Encendido, y **salimos del planeta inicial**.
 2. **Crucero entre planetas.** Pasamos varios planetas — unos **por delante**, otros
    **por detrás** (profundidad y oclusión: la nave delante/detrás de cada planeta).
-3. **Órbita.** Orbitamos (giramos alrededor) mientras se cuentan los principios y
-   capacidades del estudio.
+3. **Órbita.** Una sonda gira alrededor del cohete mientras el laboratorio cuenta
+   cómo investiga, qué encontró y qué productos salieron de ahí.
 4. **Aterrizaje (footer).** Al final **aterrizamos** — y el aterrizaje cae justo
-   donde empieza el proyecto del visitante (contacto).
+   donde está el visitante (contacto).
 
 La **altitud** es el hilo: sube a medida que el visitante baja.
 
@@ -60,31 +80,30 @@ esferas planas de gradiente ni naves de línea simple.
 > "Se jubila" (mensaje original) = se jubila el **tier 2D plano de caricatura**, NO
 > los planetas ni el cohete. Estos son canon.
 
-## 4. Estado del build (auditoría)
+## 4. Las trece secciones
 
-Implementación actual del storyboard (`src/app/home/view/server/sections/`). La
-**estructura ya sigue la secuencia canónica** (§2); lo que cambia es la **ejecución**:
-los assets actuales son **2D plano (placeholder)** y deben subir a **3D toon-shaded**.
+Cada sección tiene su archivo en `src/app/home/view/server/sections/`. Detrás de todas
+va una sola escena 3D con los planetas, el sol y el cohete.
+[`docs/design.md`](../design.md) lista lo que falta para completar el 3D toon.
 
-| Slide | Fase de vuelo | Hoy (placeholder 2D) | Destino |
-|---|---|---|---|
-| S1 · Cabina pre-despegue | Dentro del cohete, despegue | Cabina + HUD + telemetría + horizonte (2D) | Cabina premium; instrumentos 3D toon |
-| S2 · Planeta por delante | Crucero, nave delante | Planeta gradiente + nave SVG | Planeta + cohete **3D toon** |
-| S3 · Planeta por detrás | Crucero, nave detrás (oclusión) | Planeta + nave SVG | 3D toon |
-| S4 · Tránsito / pregunta | Crucero | Cinturón + nave | 3D toon (reencuadrar como tránsito de vuelo) |
-| S5 · Órbita · claridad | Órbita | Planeta + anillo + nave | Órbita 3D toon |
-| S6 · Órbita · problema | Órbita | Planeta + anillo + nave | Órbita 3D toon |
-| S7 · Servicios | Crucero (cohete fijo) | Cohete dibujado fijo (apunta abajo) | Cohete **3D toon** fijo |
-| S8 · Accentio Labs | Sistema | Rueda de tarjetas sobre el planeta | Sin cambio |
-| S9 · Proyectos | Planetas visitados | 4 planetas + nave | Planetas 3D toon |
-| S10 · Números | — | Planeta con anillos (Saturno) | Planeta 3D toon |
-| S11 · Clientes | — | Planeta tenue | Planeta 3D toon |
-| S12 · Equipo | — | Planeta tenue | Planeta 3D toon |
-| S13 · Contacto | **Aterrizaje** | Planeta de aterrizaje tenue | Aterrizaje 3D toon (planeta destino) |
+| Sección | Fase de vuelo | Qué cuenta |
+|---|---|---|
+| S1 · Cabina | Dentro del cohete, despegue | Qué es Accentio y quiénes son sus aliados |
+| S2 · Planeta por delante | Crucero | El mundo cambia sin parar |
+| S3 · Planeta por detrás | Crucero, con oclusión | Solo los grandes tienen la tecnología de punta |
+| S4 · Cinturón | Crucero | Accentio la pone en la órbita del visitante |
+| S5 · Pregunta | Órbita | De la pregunta al producto, dibujado como una ruta de vuelo |
+| S6 · Método | Órbita | Pensar, hacer y comprobar, con una sonda que da la vuelta al cohete |
+| S7 · Investigación | Órbita | Tres preguntas, lo que el laboratorio sabe hasta ahora y el artículo que lo explica |
+| S8 · Accentio Labs | Sistema | Los productos propios, en una rueda de tarjetas |
+| S9 · Aliados | Planetas visitados | Cuatro preguntas resueltas con aliados, cada una con su resultado |
+| S10 · Testimonio | — | Lo que dice un aliado |
+| S11 · Tripulación | — | Las personas del laboratorio y sus redes |
+| S12 · Bitácora | — | Tres artículos del blog |
+| S13 · Contacto | **Aterrizaje** | El formulario y el pie |
 
-**Cumple el motivo hoy:** todos (planetas + cohete presentes). **Pendiente:** subir
-de 2D plano a **3D toon-shaded** premium. No es un cambio de concepto, es de calidad
-de render.
+S5, S6 y S7 cuentan cómo investiga el laboratorio: la pregunta, el método y los
+hallazgos. Cada pregunta de S7 enlaza el artículo del blog que la responde.
 
 ## 5. Cómo se ejecuta
 

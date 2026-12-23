@@ -3,16 +3,16 @@ import { SlideLink } from "../../client/slide-link.client";
 import { AccentHeadline } from "../components/accent-headline";
 import type { FooterColumn, ContactInfo, HomeCopy } from "@/feature/core/home/domain/entity/home.entity";
 
-/** S13 · Contacto · footer — the landing, where the visitor's project begins. */
+/** S13 · Contacto · footer — the landing, where the visitor is. */
 export function S13Contacto({
-  budgetOptions,
+  topics,
   footerColumns,
   contact,
   copyright,
   copy,
   privacyHref,
 }: {
-  budgetOptions: string[];
+  topics: string[];
   footerColumns: FooterColumn[];
   contact: ContactInfo;
   copyright: string;
@@ -23,7 +23,7 @@ export function S13Contacto({
   return (
     <section data-slide className="sb-slide sb-landing sb-veil">
       <AccentHeadline headline={copy.headline} />
-      <ContactForm email={contact.email} budgetOptions={budgetOptions} copy={copy} />
+      <ContactForm email={contact.email} topics={topics} copy={copy} />
       <div className="sb-footer">
         <div className="sb-footer-columns">
           {footerColumns.map((col) => (
