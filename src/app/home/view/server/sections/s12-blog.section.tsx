@@ -5,9 +5,11 @@ import type { HomeCopy } from "@/feature/core/home/domain/entity/home.entity";
 /** S12 · Blog — the newest articles. Without articles, the section keeps its link to the blog. */
 export function S12Blog({ posts, blogUrl, copy }: { posts: Post[]; blogUrl: string; copy: HomeCopy["blog"] }) {
   return (
-    <section data-slide className="sb-slide sb-blog sb-veil">
+    <section data-slide className="sb-slide sb-blog sb-dim">
       <div className="sb-blog-intro">
         <div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/blog/accentio-blog.png" alt="Accentio Blog" width={309} height={42} className="sb-blog-logo" />
           <AccentHeadline headline={copy.headline} />
           <p className="sb-lead">{copy.lead}</p>
         </div>

@@ -126,9 +126,9 @@ export function StoryboardShell({ nav, dotLabels, lang, children }: StoryboardSh
           ref={setScroller}
           onScroll={onScroll}
           className="scroller"
-          // NO z-index: staying out of a stacking context lets cards inside frost
-          // the z-(-1) fixed canvas via backdrop-filter. The canvas sits behind
-          // (z-1); cockpit/header/chrome above all use z≥30, so order is unchanged.
+          // storyboard.css isolates it, so the layers that dim the scene (z-1) paint
+          // over the canvas (z0). The contact fields still frost the canvas with
+          // backdrop-filter. Cockpit and header use z≥30.
           style={{ position: "relative", height: "100vh", overflowY: "auto", background: "transparent", scrollSnapType: "none", scrollBehavior: "smooth" }}
         >
           {children}

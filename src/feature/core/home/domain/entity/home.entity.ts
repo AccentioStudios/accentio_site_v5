@@ -72,9 +72,9 @@ export interface Testimonial {
   avatar: string;
 }
 
-/** A team member's public profile. */
+/** A public profile, of the studio or of someone on the team. */
 export interface Profile {
-  network: "LinkedIn" | "GitHub";
+  network: "LinkedIn" | "GitHub" | "X" | "Instagram" | "YouTube";
   href: string;
 }
 
@@ -104,12 +104,6 @@ export interface FooterLink {
   href?: string;
   /** Zero-based slide index. */
   target?: number;
-}
-
-/** A footer link column. */
-export interface FooterColumn {
-  title: string;
-  links: FooterLink[];
 }
 
 /** Contact block in the footer / landing section. */
@@ -181,6 +175,9 @@ export interface HomeCopy {
     openedHint: string;
     /** Subject of the email; the visitor's name follows it. */
     mailSubject: string;
+    /** Titles of the three footer columns. */
+    navLabel: string;
+    socialLabel: string;
     contactLabel: string;
     privacy: string;
   };
@@ -203,7 +200,8 @@ export interface HomeContent {
   clientLogos: ClientLogo[];
   topics: string[];
   blogUrl: string;
-  footerColumns: FooterColumn[];
+  footerLinks: FooterLink[];
+  social: Profile[];
   contact: ContactInfo;
   copyright: string;
 }

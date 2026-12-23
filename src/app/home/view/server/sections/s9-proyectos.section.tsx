@@ -5,7 +5,7 @@ import type { HomeCopy, Project } from "@/feature/core/home/domain/entity/home.e
 /** S9 · Resultados — one row per project with a partner: the question, who asked it and what changed. */
 export function S9Proyectos({ projects, copy }: { projects: Project[]; copy: HomeCopy["projects"] }) {
   return (
-    <section data-slide className="sb-slide sb-stack sb-veil">
+    <section data-slide className="sb-slide sb-stack sb-dim">
       <div className="sb-projects-intro">
         <AccentHeadline headline={copy.headline} />
         <p className="sb-lead">{copy.lead}</p>

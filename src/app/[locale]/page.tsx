@@ -46,7 +46,8 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       <S12Blog posts={posts} blogUrl={c.blogUrl} copy={t.blog} />
       <S13Contacto
         topics={c.topics}
-        footerColumns={c.footerColumns}
+        links={c.footerLinks}
+        social={c.social}
         contact={c.contact}
         copyright={c.copyright}
         copy={t.contact}

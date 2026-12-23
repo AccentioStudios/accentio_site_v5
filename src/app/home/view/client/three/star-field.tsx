@@ -13,7 +13,7 @@ export function StarField() {
       radius={120}
       depth={60}
       count={1800}
-      factor={3}
+      factor={5}
       saturation={0}
       fade
       speed={0.4}

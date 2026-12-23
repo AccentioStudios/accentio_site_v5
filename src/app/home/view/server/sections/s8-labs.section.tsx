@@ -5,7 +5,7 @@ import type { HomeCopy, LabProduct } from "@/feature/core/home/domain/entity/hom
 /** S8 · Accentio Labs — the studio's product lab, one card per product on a wheel. */
 export function S8Labs({ products, copy }: { products: LabProduct[]; copy: HomeCopy["labs"] }) {
   return (
-    <section data-slide className="sb-slide sb-labs sb-veil">
+    <section data-slide className="sb-slide sb-labs sb-dim">
       <div className="sb-labs-intro">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/labs/accentio-labs.svg" alt="Accentio Labs" width={663} height={76} className="sb-labs-logo" />

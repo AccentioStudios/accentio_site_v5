@@ -1,5 +1,5 @@
 import type { HomeContent } from "../../../domain/entity/home.entity";
-import { CLIENT_LOGOS, LABS, RESEARCH, TEAM, SOCIAL_LINKS, BLOG_URL, CONTACT_EMAIL } from "./shared";
+import { CLIENT_LOGOS, LABS, RESEARCH, TEAM, SOCIAL, BLOG_URL, CONTACT_EMAIL } from "./shared";
 
 /**
  * Portuguese (pt-BR) storyboard content — Accentio's legal home is Brazil, so
@@ -67,6 +67,8 @@ export const homePt: HomeContent = {
       sendHint: "Seu app de e-mail abre com a mensagem pronta para enviar.",
       openedHint: "Confira seu app de e-mail e clique em enviar. Se ele não abriu, escreva para o endereço abaixo.",
       mailSubject: "Mensagem do site",
+      navLabel: "Navegar",
+      socialLabel: "Redes",
       contactLabel: "Contato",
       privacy: "Política de privacidade",
     },
@@ -129,10 +131,10 @@ export const homePt: HomeContent = {
 
   projects: [
     {
-      question: "Dá para aprender chinês a partir do espanhol?",
-      name: "500H",
-      description: "Camino del Dragón e Arisa, plataformas educacionais para a LatAm.",
-      result: "1ª na LatAm",
+      question: "Dá para aprender jogando?",
+      name: "500 Historias e Camino del Dragón",
+      description: "Vários projetos educacionais com mecânicas de jogo.",
+      result: "Educação gamificada",
     },
     {
       question: "O que deixa um time mais rápido?",
@@ -174,18 +176,13 @@ export const homePt: HomeContent = {
 
   blogUrl: BLOG_URL,
 
-  footerColumns: [
-    {
-      title: "Navegar",
-      links: [
-        { label: "Pesquisa", target: 6 },
-        { label: "Produtos", target: 7 },
-        { label: "Equipe", target: 10 },
-        { label: "Blog", href: BLOG_URL },
-      ],
-    },
-    { title: "Redes", links: SOCIAL_LINKS },
+  footerLinks: [
+    { label: "Pesquisa", target: 6 },
+    { label: "Produtos", target: 7 },
+    { label: "Equipe", target: 10 },
+    { label: "Blog", href: BLOG_URL },
   ],
+  social: SOCIAL,
 
   contact: {
     email: CONTACT_EMAIL,

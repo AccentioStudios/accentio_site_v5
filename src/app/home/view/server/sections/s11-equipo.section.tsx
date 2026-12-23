@@ -6,7 +6,7 @@ import type { HomeCopy, TeamMember } from "@/feature/core/home/domain/entity/hom
 /** S11 · Equipo — the people behind the studio. */
 export function S11Equipo({ team, copy }: { team: TeamMember[]; copy: HomeCopy["team"] }) {
   return (
-    <section data-slide className="sb-slide sb-split sb-team sb-veil">
+    <section data-slide className="sb-slide sb-split sb-team sb-dim">
       <div className="sb-split-intro sb-team-intro">
         <AccentHeadline headline={copy.headline} />
         <p className="sb-lead">{copy.lead}</p>

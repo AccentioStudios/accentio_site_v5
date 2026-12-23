@@ -1,5 +1,5 @@
 import type { HomeContent } from "../../../domain/entity/home.entity";
-import { CLIENT_LOGOS, LABS, RESEARCH, TEAM, SOCIAL_LINKS, BLOG_URL, CONTACT_EMAIL } from "./shared";
+import { CLIENT_LOGOS, LABS, RESEARCH, TEAM, SOCIAL, BLOG_URL, CONTACT_EMAIL } from "./shared";
 
 /**
  * English storyboard content. The accent word of every headline is chosen to
@@ -67,6 +67,8 @@ export const homeEn: HomeContent = {
       sendHint: "Your mail app opens with the message ready to send.",
       openedHint: "Check your mail app and press send. If it did not open, write to the address below.",
       mailSubject: "Message from the site",
+      navLabel: "Navigate",
+      socialLabel: "Social",
       contactLabel: "Contact",
       privacy: "Privacy policy",
     },
@@ -129,10 +131,10 @@ export const homeEn: HomeContent = {
 
   projects: [
     {
-      question: "Can you learn Chinese from Spanish?",
-      name: "500H",
-      description: "Camino del Dragón and Arisa, educational platforms for LatAm.",
-      result: "1st in LatAm",
+      question: "Can you learn by playing?",
+      name: "500 Historias and Camino del Dragón",
+      description: "Several education projects with game mechanics.",
+      result: "Gamified education",
     },
     {
       question: "What makes a team faster?",
@@ -174,18 +176,13 @@ export const homeEn: HomeContent = {
 
   blogUrl: BLOG_URL,
 
-  footerColumns: [
-    {
-      title: "Navigate",
-      links: [
-        { label: "Research", target: 6 },
-        { label: "Products", target: 7 },
-        { label: "Team", target: 10 },
-        { label: "Blog", href: BLOG_URL },
-      ],
-    },
-    { title: "Social", links: SOCIAL_LINKS },
+  footerLinks: [
+    { label: "Research", target: 6 },
+    { label: "Products", target: 7 },
+    { label: "Team", target: 10 },
+    { label: "Blog", href: BLOG_URL },
   ],
+  social: SOCIAL,
 
   contact: {
     email: CONTACT_EMAIL,

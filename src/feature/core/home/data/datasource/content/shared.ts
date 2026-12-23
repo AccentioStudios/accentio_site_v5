@@ -1,4 +1,4 @@
-import type { ClientLogo, FooterLink, LabProduct, ResearchTopic, TeamMember } from "../../../domain/entity/home.entity";
+import type { ClientLogo, LabProduct, Profile, ResearchTopic, TeamMember } from "../../../domain/entity/home.entity";
 
 /**
  * Locale-INDEPENDENT content: URLs and product names. Kept in one place so the
@@ -9,12 +9,12 @@ import type { ClientLogo, FooterLink, LabProduct, ResearchTopic, TeamMember } fr
 export const BLOG_URL = "https://blog.accentiostudios.com";
 export const CONTACT_EMAIL = "hello@accentiostudios.com";
 
-export const SOCIAL_LINKS: FooterLink[] = [
-  { label: "X", href: "https://x.com/accentiostudios/?utm_source=web" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/company/accentiostudios/?utm_source=web" },
-  { label: "Instagram", href: "https://www.instagram.com/Accentiostudios/?utm_source=web" },
-  { label: "GitHub", href: "https://github.com/AccentioStudios/?utm_source=web" },
-  { label: "YouTube", href: "https://www.youtube.com/@accentiostudios?utm_source=web" },
+export const SOCIAL: Profile[] = [
+  { network: "X", href: "https://x.com/accentiostudios/?utm_source=web" },
+  { network: "LinkedIn", href: "https://www.linkedin.com/company/accentiostudios/?utm_source=web" },
+  { network: "Instagram", href: "https://www.instagram.com/Accentiostudios/?utm_source=web" },
+  { network: "GitHub", href: "https://github.com/AccentioStudios/?utm_source=web" },
+  { network: "YouTube", href: "https://www.youtube.com/@accentiostudios?utm_source=web" },
 ];
 
 /** The article behind each research question. Each locale adds the question and the finding. */

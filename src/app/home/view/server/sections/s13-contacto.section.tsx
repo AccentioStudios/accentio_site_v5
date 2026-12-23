@@ -1,19 +1,22 @@
 import { ContactForm } from "../../client/contact-form.client";
 import { SlideLink } from "../../client/slide-link.client";
 import { AccentHeadline } from "../components/accent-headline";
-import type { FooterColumn, ContactInfo, HomeCopy } from "@/feature/core/home/domain/entity/home.entity";
+import { ProfileIcon } from "../components/profile-icon";
+import type { ContactInfo, FooterLink, HomeCopy, Profile } from "@/feature/core/home/domain/entity/home.entity";
 
 /** S13 · Contacto · footer — the landing, where the visitor is. */
 export function S13Contacto({
   topics,
-  footerColumns,
+  links,
+  social,
   contact,
   copyright,
   copy,
   privacyHref,
 }: {
   topics: string[];
-  footerColumns: FooterColumn[];
+  links: FooterLink[];
+  social: Profile[];
   contact: ContactInfo;
   copyright: string;
   copy: HomeCopy["contact"];
@@ -21,29 +24,37 @@ export function S13Contacto({
   privacyHref: string;
 }) {
   return (
-    <section data-slide className="sb-slide sb-landing sb-veil">
+    <section data-slide className="sb-slide sb-landing">
       <AccentHeadline headline={copy.headline} />
       <ContactForm email={contact.email} topics={topics} copy={copy} />
       <div className="sb-footer">
         <div className="sb-footer-columns">
-          {footerColumns.map((col) => (
-            <div key={col.title} className="sb-footer-column">
-              <div className="sb-small">{col.title}</div>
-              <div className="sb-footer-links">
-                {col.links.map((l) =>
-                  l.href ? (
-                    <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" className="sb-footer-link">
-                      {l.label}
-                    </a>
-                  ) : (
-                    <SlideLink key={l.label} target={l.target ?? 0} className="sb-footer-link">
-                      {l.label}
-                    </SlideLink>
-                  ),
-                )}
-              </div>
+          <div className="sb-footer-column">
+            <div className="sb-small">{copy.navLabel}</div>
+            <div className="sb-footer-links">
+              {links.map((l) =>
+                l.href ? (
+                  <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" className="sb-footer-link">
+                    {l.label}
+                  </a>
+                ) : (
+                  <SlideLink key={l.label} target={l.target ?? 0} className="sb-footer-link">
+                    {l.label}
+                  </SlideLink>
+                ),
+              )}
             </div>
-          ))}
+          </div>
+          <div className="sb-footer-column">
+            <div className="sb-small">{copy.socialLabel}</div>
+            <div className="sb-profiles">
+              {social.map((p) => (
+                <a key={p.network} href={p.href} target="_blank" rel="noopener noreferrer" aria-label={p.network} title={p.network} className="sb-profile">
+                  <ProfileIcon network={p.network} />
+                </a>
+              ))}
+            </div>
+          </div>
           <div className="sb-footer-column sb-footer-contact">
             <div className="sb-small">{copy.contactLabel}</div>
             <a href={`mailto:${contact.email}`} className="sb-footer-email">{contact.email}</a>

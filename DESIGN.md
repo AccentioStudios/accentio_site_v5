@@ -124,7 +124,7 @@ La historia completa vive en [`docs/brand/narrative.md`](docs/brand/narrative.md
 **Key Characteristics:**
 - Tema oscuro único sobre azul espacial.
 - Una escena 3D continua detrás de las trece secciones.
-- Texto directo sobre la escena, con un velo sin bordes donde cruza un planeta.
+- Texto directo sobre la escena, sin sombras. La escena se oscurece un poco donde el texto pequeño cruza un planeta.
 - Montserrat para titulares, Inter para lo demás.
 - Una palabra en itálica por titular.
 - Profundidad hecha con luz azul.
@@ -239,9 +239,9 @@ Son cálculos sobre colores planos. En la página, mide el texto con la escena e
 ### Named Rules
 **The Sin Cards Rule.** El contenido va directo sobre la escena. Una card o un panel se usa solo cuando la pieza flota sobre otro contenido, como un menú o un diálogo.
 
-**The Velo Rule.** El texto que cruza un planeta lleva la clase `sb-veil`: oscurece la escena detrás de la sección y se desvanece en los extremos, sin borde ni esquinas.
+**The Velo Rule.** Una sección con texto pequeño sobre un planeta lleva la clase `sb-dim`: una capa de Space Blue al 32 % cubre la pantalla entera, se queda quieta y aparece con el scroll. El aterrizaje (S13) usa su propio degradado, de transparente arriba a Space Blue pleno al final de la página. El testimonio (S10) va sin velo.
 
-**The Texto Pleno Rule.** Sobre un velo o dentro de Topaz, el texto usa Foreground o Muted Foreground. El blanco al 60 % baja a 4,1:1 sobre el sol y no pasa AA.
+**The Texto Pleno Rule.** Sobre la escena, el texto usa Foreground, sin gris. Dentro de Topaz también vale Muted Foreground. El blanco al 60 % baja a 4,1:1 sobre el sol y no pasa AA.
 
 ## Shapes
 
@@ -305,7 +305,7 @@ Dos pilares laterales, un borde superior y una viñeta interior fijos sobre toda
 
 ### Do:
 - **Do** importa cada componente nuevo de Excelsior antes de escribir uno propio.
-- **Do** pon el velo `sb-veil` detrás del texto que cruza un planeta, el sol o el cohete.
+- **Do** pon la clase `sb-dim` en la sección cuyo texto pequeño cruza un planeta.
 - **Do** marca una palabra en itálica por titular, en español, inglés y portugués.
 - **Do** usa `variant="default"`, `size="cta-lg"` y `shape="pill"` en la acción principal.
 - **Do** mantén 4,5:1 en el texto y 3:1 en bordes de control, íconos con significado y foco.
@@ -313,6 +313,7 @@ Dos pilares laterales, un borde superior y una viñeta interior fijos sobre toda
 - **Do** ofrece una versión quieta de la escena con `prefers-reduced-motion`.
 
 ### Don't:
+- **Don't** pongas sombra al texto ni un degradado con borde visible sobre la escena. La única excepción es el cargo del autor en el testimonio (S10), que cruza el planeta sin velo.
 - **Don't** rellenes un botón con un degradado de marca.
 - **Don't** escribas texto blanco sobre #3BAAE2.
 - **Don't** dibujes planetas o naves planos, con aspecto de caricatura.

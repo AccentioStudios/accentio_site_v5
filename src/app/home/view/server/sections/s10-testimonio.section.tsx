@@ -7,7 +7,7 @@ export function S10Testimonio({ testimonial }: { testimonial: Testimonial }) {
   const words = testimonial.quote.split(" ");
   return (
     <section data-slide className="sb-testimonial">
-      <figure className="sb-testimonial-stage sb-veil">
+      <figure className="sb-testimonial-stage">
         <blockquote className="sb-quote" style={{ "--words": words.length } as CSSProperties}>
           {words.map((word, i) => (
             <Fragment key={i}>

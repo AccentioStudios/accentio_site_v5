@@ -71,7 +71,7 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "var(--space-4)", marginBottom: "var(--space-10)", flexWrap: "wrap" }}>
           <Link href={`/${locale}`} aria-label="Accentio Studios">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/accentio_studios_blue.svg" alt="Accentio Studios" style={{ height: 24, width: "auto", display: "block" }} />
+            <img src="/accentio_studios_blue.svg" alt="Accentio Studios" style={{ height: 28, width: "auto", display: "block" }} />
           </Link>
           <div style={{ display: "flex", alignItems: "center", gap: "var(--space-4)" }}>
             <LanguageSwitcher current={locale} />

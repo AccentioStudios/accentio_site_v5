@@ -12,7 +12,7 @@ export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
 
 /**
  * Excelsior Badge — small pill label / metric tag.
- * @example <Badge color="#89D4F0">1ª en LatAm</Badge>
+ * @example <Badge color="#89D4F0">Nuevo</Badge>
  */
 export function Badge({ variant = "outline", color, className, style, ...rest }: BadgeProps) {
   const tint =

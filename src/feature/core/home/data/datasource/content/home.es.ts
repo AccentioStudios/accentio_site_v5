@@ -1,5 +1,5 @@
 import type { HomeContent } from "../../../domain/entity/home.entity";
-import { CLIENT_LOGOS, LABS, RESEARCH, TEAM, SOCIAL_LINKS, BLOG_URL, CONTACT_EMAIL } from "./shared";
+import { CLIENT_LOGOS, LABS, RESEARCH, TEAM, SOCIAL, BLOG_URL, CONTACT_EMAIL } from "./shared";
 
 /** Spanish (default) storyboard content — the original authored copy. */
 export const homeEs: HomeContent = {
@@ -63,6 +63,8 @@ export const homeEs: HomeContent = {
       sendHint: "Se abre tu app de correo con el mensaje listo para enviar.",
       openedHint: "Revisa tu app de correo y pulsa enviar. Si no se abrió, escríbenos a la dirección de abajo.",
       mailSubject: "Mensaje desde el sitio",
+      navLabel: "Navegar",
+      socialLabel: "Redes",
       contactLabel: "Contacto",
       privacy: "Política de privacidad",
     },
@@ -125,10 +127,10 @@ export const homeEs: HomeContent = {
 
   projects: [
     {
-      question: "¿Se puede aprender chino desde el español?",
-      name: "500H",
-      description: "Camino del Dragón y Arisa, plataformas educativas para LatAm.",
-      result: "1ª en LatAm",
+      question: "¿Se puede aprender jugando?",
+      name: "500 Historias y Camino del Dragón",
+      description: "Varios proyectos educativos con mecánicas de juego.",
+      result: "Educación gamificada",
     },
     {
       question: "¿Qué hace más rápido a un equipo?",
@@ -170,18 +172,13 @@ export const homeEs: HomeContent = {
 
   blogUrl: BLOG_URL,
 
-  footerColumns: [
-    {
-      title: "Navegar",
-      links: [
-        { label: "Investigación", target: 6 },
-        { label: "Productos", target: 7 },
-        { label: "Equipo", target: 10 },
-        { label: "Blog", href: BLOG_URL },
-      ],
-    },
-    { title: "Redes", links: SOCIAL_LINKS },
+  footerLinks: [
+    { label: "Investigación", target: 6 },
+    { label: "Productos", target: 7 },
+    { label: "Equipo", target: 10 },
+    { label: "Blog", href: BLOG_URL },
   ],
+  social: SOCIAL,
 
   contact: {
     email: CONTACT_EMAIL,

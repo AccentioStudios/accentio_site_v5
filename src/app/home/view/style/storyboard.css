@@ -33,17 +33,32 @@
   text-align: center;
 }
 
-/* Text that crosses a planet gets a veil: it dims the scene behind the whole
-   slide and fades out at both ends, so it never reads as a box. */
-.sb-veil { isolation: isolate; }
-.sb-veil::before {
+/* A section with small text over a planet dims the scene a little. The layer covers
+   the whole screen, stays still and fades with its section, so it shows no edge.
+   Without scroll timelines it scrolls with the section and fades at both ends. */
+.scroller { isolation: isolate; } /* keeps z-index -1 above the 3D canvas */
+.sb-dim { view-timeline: --dim; }
+.sb-dim::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  --veil: color-mix(in srgb, var(--background) 68%, transparent);
-  background: linear-gradient(to bottom, transparent, var(--veil) 24%, var(--veil) 80%, transparent);
+  --dim: color-mix(in srgb, var(--background) 32%, transparent);
+  background: linear-gradient(transparent, var(--dim) 25% 75%, transparent);
+}
+@supports (animation-timeline: view()) {
+  .sb-dim::before {
+    position: fixed;
+    background: var(--dim);
+    opacity: 0;
+    animation: sb-dim linear both;
+    animation-timeline: --dim;
+  }
+}
+@keyframes sb-dim {
+  entry 0%, exit 100% { opacity: 0; }
+  entry 100%, exit 0% { opacity: 1; }
 }
 
 /* ---- type ---- */
@@ -63,7 +78,7 @@
 .sb-lead, .sb-body, .sb-small, .sb-quote { margin: 0; font-family: var(--font-body); }
 .sb-lead { font-size: clamp(16px, 1.5vw, 20px); line-height: 1.5; color: var(--foreground); max-width: 46ch; text-wrap: pretty; }
 .sb-body { font-size: 16px; line-height: 1.6; color: var(--foreground); }
-.sb-small { font-size: 14px; line-height: 1.5; color: var(--muted-foreground); }
+.sb-small { font-size: 14px; line-height: 1.5; color: var(--foreground); }
 
 /* ---- S1 hero ---- */
 .sb-hero {
@@ -87,7 +102,6 @@
   align-items: center;
   gap: var(--space-4);
 }
-.sb-trust p { color: var(--foreground); }
 .sb-logos {
   list-style: none;
   display: flex;
@@ -106,6 +120,22 @@
 .sb-route { opacity: 0.4; }
 .sb-route-flown { stroke-dasharray: 1; }
 .sb-probe { fill: var(--foreground); offset-distance: 100%; offset-rotate: 0deg; }
+
+/* ---- S4: the belt, two lines across the screen behind the text ---- */
+.sb-belt::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 120vw;
+  height: 130px;
+  translate: -50% -50%;
+  rotate: -12deg;
+  border-block: 1.5px solid;
+  border-color: rgba(137, 212, 240, 0.24) transparent rgba(137, 212, 240, 0.15);
+  pointer-events: none;
+}
+.sb-belt .sb-headline { position: relative; }
 
 /* ---- S5 journey: the rocket flies between the two lines of the headline ---- */
 .sb-journey { overflow: clip; view-timeline: --journey; }
@@ -153,7 +183,8 @@
   padding: 0 var(--sb-gutter);
 }
 .sb-research-row:nth-child(odd) { flex-direction: row-reverse; }
-.sb-research-intro.sb-research-row { flex-direction: row; }
+/* the title shares the first screen with the first question */
+.sb-research-intro.sb-research-row { flex-direction: row; align-items: flex-end; min-height: 0; padding-top: max(14vh, 88px); }
 .sb-research-intro .sb-headline, .sb-research-intro .sb-lead, .sb-research-text { width: 38%; }
 .sb-research-text { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); }
 .sb-research-link {
@@ -312,7 +343,7 @@
 .sb-project-question { font-size: 20px; font-weight: 700; line-height: 1.3; text-wrap: balance; }
 .sb-project strong { display: block; font-weight: 600; }
 .sb-project-result { font-size: 16px; font-weight: 600; line-height: 1.4; text-align: right; }
-.sb-text-link { padding: 0; border: 0; background: none; font: inherit; font-weight: 600; color: var(--primary); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.sb-text-link { padding: 0; border: 0; background: none; font: inherit; font-weight: 600; color: var(--foreground); text-decoration: underline var(--primary); text-underline-offset: 4px; cursor: pointer; }
 .sb-text-link:focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; border-radius: var(--radius-sm); }
 
 /* ---- S10 testimonial ---- */
@@ -328,16 +359,18 @@
   justify-content: center;
   gap: var(--space-8);
 }
-.sb-quote { max-width: 1080px; font-family: var(--font-headline); font-size: clamp(24px, 3.1vw, 42px); font-weight: 500; line-height: 1.24; color: var(--foreground); text-wrap: pretty; }
+.sb-quote { max-width: 1080px; font-family: var(--font-headline); font-size: clamp(24px, 3.1vw, 42px); font-weight: 500; line-height: 1.24; color: var(--white); text-wrap: pretty; }
 /* the marks belong to the first and the last word, so they light up with them */
 .sb-quote span:first-child::before { content: open-quote; }
 .sb-quote span:last-child::after { content: close-quote; }
 .sb-author { display: flex; align-items: center; gap: var(--space-4); }
 .sb-author-name { font-size: 16px; font-weight: 700; }
+/* small text over the red planet, in a section without a dim layer: the only text with a shadow */
+.sb-author .sb-small { text-shadow: 0 1px 2px rgb(14 11 30 / 0.8), 0 0 6px rgb(14 11 30 / 0.8); }
 
 /* ---- S11 team ---- */
 .sb-team-intro { max-width: 360px; display: flex; flex-direction: column; gap: var(--space-5); }
-.sb-team-intro .sb-lead { font-size: clamp(16px, 1.25vw, 18px); color: var(--muted-foreground); }
+.sb-team-intro .sb-lead { font-size: clamp(16px, 1.25vw, 18px); }
 .sb-team-list {
   max-width: 824px;
   display: grid;
@@ -348,19 +381,22 @@
 .sb-member p, .sb-member h3 { margin: 0; }
 .sb-member-name { font-family: var(--font-headline); font-size: 16px; font-weight: 600; line-height: 24px; color: var(--foreground); }
 .sb-member-role, .sb-member-bio { font-size: 14px; line-height: 20px; }
-.sb-member-role { color: var(--blue-100); }
-.sb-member .sb-member-bio { margin-top: var(--space-2); color: var(--muted-foreground); text-wrap: pretty; }
-/* 20px marks inside 36x44 targets; the margin lines the first mark up with the text */
+.sb-member-role { font-weight: 600; }
+.sb-member .sb-member-bio { margin-top: var(--space-2); text-wrap: pretty; }
+/* 20px marks inside 36x44 targets; the margin lines the first mark up with the text.
+   Shared by the team and the footer. */
 .sb-profiles { display: flex; margin: 0 0 -12px -8px; }
-.sb-profile { display: grid; place-items: center; width: 36px; height: 44px; color: var(--muted-foreground); transition: color var(--duration-fast) var(--ease-standard); }
-.sb-profile:hover { color: var(--foreground); }
+.sb-profile { display: grid; place-items: center; width: 36px; height: 44px; color: var(--foreground); transition: color var(--duration-fast) var(--ease-standard); }
+.sb-profile:hover { color: var(--primary); }
 .sb-profile:focus-visible { outline: 2px solid var(--ring); outline-offset: -2px; border-radius: var(--radius-sm); }
 
 /* ---- S12 blog ---- */
 .sb-blog { flex-direction: column; align-items: stretch; justify-content: center; gap: var(--space-12); padding-block: var(--space-24); }
 .sb-blog-intro { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-8); }
+/* 188px makes its "accentio" as wide as the one in the Labs logo */
+.sb-blog-logo { display: block; width: 188px; height: auto; margin-bottom: var(--space-5); }
 .sb-blog-intro .sb-lead { margin-top: var(--space-4); }
-.sb-blog-intro .ex-btn { background: var(--background); border-color: var(--muted); }
+.sb-blog-intro .ex-btn { border-color: var(--muted); }
 .sb-blog-intro .ex-btn:hover { background: var(--accent); }
 .sb-posts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-8); }
 .sb-post { position: relative; display: flex; flex-direction: column; gap: var(--space-4); }
@@ -382,11 +418,28 @@
   padding-top: 88px;
   padding-bottom: 32px;
 }
+/* the page ends in the dark: the footer reads over it and the landed rocket stays clear */
+.sb-landing::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    transparent 20%,
+    color-mix(in srgb, var(--background) 12%, transparent) 38%,
+    color-mix(in srgb, var(--background) 38%, transparent) 58%,
+    color-mix(in srgb, var(--background) 68%, transparent) 78%,
+    var(--background)
+  );
+}
 /* the form stops short of the rocket, which lands on the right */
 .sb-form { width: min(620px, 100%); display: grid; grid-template-columns: 1fr auto; gap: var(--space-5); }
 .sb-form-wide { grid-column: 1 / -1; }
 .sb-form label, .sb-form legend { font-family: var(--font-body); font-size: 14px; font-weight: 500; line-height: 1.5; color: var(--foreground); }
 .sb-field { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+/* frosted: the planet shows through and the text stays readable */
+.sb-input, .sb-topic-option, .sb-blog-intro .ex-btn:not(:hover) { background: color-mix(in srgb, var(--background) 60%, transparent); backdrop-filter: blur(8px); }
 .sb-input {
   box-sizing: border-box;
   width: 100%;
@@ -394,7 +447,6 @@
   padding: 11px 14px;
   border: 1px solid var(--sb-control-border);
   border-radius: var(--radius-md);
-  background: color-mix(in srgb, var(--background) 55%, transparent);
   font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.5;
@@ -406,7 +458,7 @@
 .sb-input:focus-visible { border-color: var(--ring); outline: 2px solid var(--ring); outline-offset: 1px; }
 .sb-input:user-invalid { border-color: #FFCBD0; }
 .sb-form-actions { display: flex; align-items: center; gap: var(--space-5); }
-.sb-form-actions p { flex: 1; color: var(--foreground); }
+.sb-form-actions p { flex: 1; }
 .sb-topic { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; border: 0; min-width: 0; }
 .sb-topic legend { padding: 0; margin-bottom: var(--space-2); }
 .sb-topic-option {
@@ -436,7 +488,7 @@
 .sb-footer-columns { display: flex; flex-wrap: wrap; gap: clamp(28px, 5vw, 64px); }
 .sb-footer-column { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); min-width: 130px; }
 .sb-footer-contact { max-width: 340px; }
-.sb-footer-links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); max-width: 260px; }
+.sb-footer-links { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); }
 .sb-footer-link {
   padding: 0;
   border: 0;
@@ -472,16 +524,9 @@
 .sb-footer-legal { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-5); }
 
 /* ---- fixed chrome ---- */
-/* the veil leaves the landed rocket and the top of the planet clear */
-.sb-landing.sb-veil::before {
-  background:
-    linear-gradient(to top, color-mix(in srgb, var(--background) 88%, transparent) 26%, transparent 52%),
-    linear-gradient(to right, color-mix(in srgb, var(--background) 70%, transparent) 42%, transparent 62%);
-}
-
 .sb-brand { flex-shrink: 0; pointer-events: auto; }
 .sb-brand button { padding: 0; border: 0; background: none; cursor: pointer; }
-.sb-brand img { display: block; height: 24px; width: auto; }
+.sb-brand img { display: block; height: 28px; width: auto; }
 .sb-nav { display: flex; align-items: center; gap: var(--space-2); pointer-events: auto; }
 .sb-nav-item {
   padding: 6px 10px;
@@ -523,13 +568,12 @@
 
 /* ---- phones and small tablets (Excelsior `rail`) ---- */
 @media (max-width: 759px) {
-  .sb-brand img { height: 16px; }
+  .sb-brand img { height: 18px; }
   .sb-nav { gap: 0; }
   /* these sections stay reachable from the footer; contact and language stay up */
   .sb-nav-item--wide, .sb-dots { display: none; }
   .sb-form { grid-template-columns: 1fr; }
   .sb-form-actions { flex-direction: column; align-items: flex-start; gap: var(--space-3); }
-  .sb-landing.sb-veil::before { background: color-mix(in srgb, var(--background) 72%, transparent); }
   .sb-project { grid-template-columns: 1fr; gap: var(--space-1); }
   .sb-project-result { text-align: left; }
   .sb-split { gap: var(--space-12); padding-bottom: var(--space-12); }
@@ -539,8 +583,6 @@
   .sb-post { flex-direction: row; align-items: center; }
   .sb-post-photo { width: 104px; flex-shrink: 0; aspect-ratio: 1; border-radius: 12px; }
   .sb-post-title { font-size: 16px; }
-  /* no fade at the end: it continues into the landing veil without a seam */
-  .sb-team.sb-veil::before { background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--background) 72%, transparent) 24%); }
 }
 
 /* ---- S5 and S7 without room beside the rocket: one column ---- */
@@ -552,9 +594,8 @@
 
   /* the photo and the text pass over the rocket */
   .sb-research-row.sb-research-row { flex-direction: column-reverse; align-items: flex-start; justify-content: center; gap: var(--space-8); }
-  .sb-research-intro.sb-research-row { flex-direction: column; justify-content: space-between; padding-block: 14vh 10vh; }
+  .sb-research-intro.sb-research-row { flex-direction: column; gap: var(--space-4); }
   .sb-research-intro .sb-headline, .sb-research-intro .sb-lead, .sb-research-text { width: 100%; }
-  .sb-research-topic { background: linear-gradient(transparent 30%, color-mix(in srgb, var(--background) 76%, transparent) 50% 76%, transparent 90%); }
   .sb-research-link::after { inset: 8vh var(--sb-gutter); }
   .sb-porthole { width: min(62vw, 40vh); }
   .sb-research-topic:nth-child(odd) .sb-porthole { align-self: flex-end; }
@@ -590,8 +631,8 @@
 
     /* under the rocket there is room for one step at a time */
     @media (max-width: 759px), (max-aspect-ratio: 3/2) {
-      .sb-method-step { grid-area: 1 / 1; animation-name: sb-step-in, sb-step-out; animation-fill-mode: both, forwards; animation-range: contain calc(var(--at) - 3%) contain var(--at), contain calc(var(--at) + 27%) contain calc(var(--at) + 30%); }
-      .sb-method-step:last-child { animation-name: sb-step-in; }
+      .sb-method-step { grid-area: 1 / 1; animation-name: sb-appear, sb-vanish; animation-fill-mode: both, forwards; animation-range: contain calc(var(--at) - 3%) contain var(--at), contain calc(var(--at) + 27%) contain calc(var(--at) + 30%); }
+      .sb-method-step:last-child { animation-name: sb-appear; }
     }
 
     .sb-testimonial { height: 190vh; }
@@ -610,10 +651,11 @@
 @keyframes sb-lap-flown { 0% { stroke-dashoffset: 1; } 34% { stroke-dashoffset: 0.5; } 67% { stroke-dashoffset: 0.25; } 100% { stroke-dashoffset: 0; } }
 @keyframes sb-lap-probe { 0% { offset-distance: 0%; } 34% { offset-distance: 50%; } 67% { offset-distance: 75%; } 100% { offset-distance: 100%; } }
 @keyframes sb-step-lit { from { color: var(--muted-foreground); } }
-@keyframes sb-step-in { from { opacity: 0; } }
-@keyframes sb-step-out { to { opacity: 0; } }
+@keyframes sb-appear { from { opacity: 0; } }
+@keyframes sb-vanish { to { opacity: 0; } }
 @keyframes sb-stop-lit { from { fill: var(--background); } }
-@keyframes sb-word-lit { from { color: color-mix(in srgb, var(--foreground) 58%, var(--background)); } }
+/* see-through white, so an unlit word stays visible over the red planet too */
+@keyframes sb-word-lit { from { color: color-mix(in srgb, var(--white) 40%, transparent); } }
 /* where the rocket is while the slide stays pinned (three/flight-keyframes.ts, from 5 to 5.5) */
 @keyframes sb-orbit-drift {
   0% { transform: none; }
