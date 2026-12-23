@@ -134,9 +134,10 @@ Tailwind.
 - Each group of routes imports its own stylesheet in its layout: `app/[locale]/(site)/`
   and `app/[locale]/labs/`. The two never load together, so every link between them is a
   plain `<a>` (a full page load), never `next/link`.
-- `package.json` takes the package from a file next to this repo
-  (`../excelsior/accentiostudios-excelsior-1.0.0.tgz`). Vercel cannot read that file: the
-  package needs a private registry before the Labs pages go to `main`.
+- The package is internal: it lives in GitHub Packages, private, and never goes into this
+  repo, which is public. `.npmrc` sends the `@accentiostudios` scope there. Reading it needs
+  a classic token with `read:packages`: on Vercel it is in the `NPM_RC` variable, and on a
+  computer in the `.npmrc` of the user.
 
 ### Accentio Labs project pages
 
