@@ -3,7 +3,7 @@
 import { Suspense, useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
 import { Canvas } from "@react-three/fiber";
-import { StarField } from "./three/star-field";
+import { Sky } from "./three/sky";
 import { PlanetField } from "./three/planet-field";
 import { RocketDriver } from "./three/rocket-driver";
 import { Sun } from "./three/sun";
@@ -27,7 +27,7 @@ const DevAuthoring =
  * Fixed, full-viewport, `pointer-events:none` so it never eats scroll/clicks —
  * the rocket is driven purely from scroll progress (no R3F event layer).
  *
- * Scene: starfield + placeholder planets + the scroll-driven rocket. Light rig
+ * Scene: the sky + placeholder planets + the scroll-driven rocket. Light rig
  * + camera baseline copied from the known-good `/debug/rocket`.
  *
  * In dev tune mode the canvas captures pointer events and mounts the authoring
@@ -62,7 +62,7 @@ export function SpaceCanvas() {
             light (a directional emitted from the sun's position by <Sun/>). */}
         <ambientLight intensity={0.3} />
         <Sun />
-        <StarField />
+        <Sky />
         <Suspense fallback={null}>
           <PlanetField />
           <RocketDriver />

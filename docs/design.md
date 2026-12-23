@@ -32,8 +32,8 @@ Este documento cubre la escena: planetas, cohete, sol, cámara y vuelo. La inter
 - **Sandbox de tuning:** **`/debug/rocket`** — cohete centrado, fondo space-blue,
   panel leva (fondo, escala, auto-rotar, luces) + OrbitControls. `noindex`.
 - **Escena del home:** `src/app/home/view/client/space-canvas.client.tsx` monta un solo
-  `<Canvas>` fijo detrás de las trece secciones, y el scroll mueve la cámara, el cohete
-  y los planetas.
+  `<Canvas>` fijo detrás de las trece secciones, y el scroll mueve la cámara, el cohete,
+  los planetas y el cielo.
 
 ### Toon shading
 
@@ -47,8 +47,42 @@ Este documento cubre la escena: planetas, cohete, sol, cámara y vuelo. La inter
   La copy de cada sección sigue siendo **server component (SSR)**: nada de
   `'use client'` a nivel page o layout.
 - Una sola escena compartida tras el scroller, nunca un canvas por sección.
-- La escena todavía no respeta `prefers-reduced-motion`.
+- Con `prefers-reduced-motion`, las luces del cielo se quedan quietas. El vuelo, el sol
+  y las estrellas todavía se mueven.
 - Los colores de marca de la escena son `#89D4F0` y `#45D6CE`.
+
+### Dos vuelos
+
+`three/flight-keyframes.ts` guarda dos vuelos:
+
+- **Pantalla ancha:** `TRACKS` y `CAM_TRACK`.
+- **Pantalla más alta que ancha**, como un teléfono o una tableta en vertical:
+  `PHONE_TRACKS` y `PHONE_CAM_TRACK`.
+
+Los planetas están en el mismo sitio en los dos. La cámara y el cohete tienen posiciones
+propias, para que cada toma quepa en la pantalla y deje libre el texto.
+
+El editor del vuelo trabaja con el de la ventana abierta. Para editar el del teléfono, haz
+la ventana más alta que ancha. Su botón `copy` copia los dos vuelos, y se pegan encima de
+esos cuatro bloques.
+
+### Cielo
+
+`three/sky.tsx` dibuja todo lo lejano: las estrellas, unos destellos pequeños que aparecen
+de vez en cuando y las luces de cada toma.
+
+- Las luces están en `SKY_LIGHTS` (`three/sky-lights.ts`), una fila por luz: galaxia,
+  nebulosa, Vía Láctea, estrella con rayos o cometa. La fila dice en qué toma va y dónde
+  queda en la pantalla, en escritorio y en teléfono. Para sumar una luz, suma una fila.
+- Cada toma tiene su propia combinación, lejos del texto. S8 y S9 no tienen luces propias,
+  porque ahí van las tarjetas y la lista.
+- Las luces están encendidas en todo el recorrido: laten, giran o se mueven despacio. Su
+  brillo no depende del scroll.
+- El cielo entero gira con el scroll, tantos grados por sección como dice `TURNS`. La
+  cámara mira hacia el mismo lado de S6 a S7 y desde S9, y con ese giro cada sección ve
+  otra parte del cielo.
+- En escritorio, S2 y S13 comparten la Vía Láctea mientras los giros de S2 a S12 sumen
+  315 grados.
 
 ### Dibujos 2D atados al vuelo
 
@@ -65,8 +99,9 @@ Las tres muestran su estado final, y ninguna se queda fija en la pantalla, en es
 casos: sin soporte del navegador, con `prefers-reduced-motion` y con menos de 500px de
 alto, como un teléfono en horizontal.
 
-La órbita de S6 copia la posición del cohete. Si cambias el tramo de 5 a 5.5 en
-`three/flight-keyframes.ts`, mide el cohete otra vez y corrige `sb-orbit-drift`.
+La órbita de S6 copia la posición del cohete, que en ese tramo es la misma en los dos
+vuelos. Si cambias el tramo de 5 a 5.5 en `three/flight-keyframes.ts`, cámbialo en los dos,
+mide el cohete otra vez y corrige `sb-orbit-drift`.
 
 ## Upgrade path (2D → 3D toon)
 
@@ -74,7 +109,7 @@ La órbita de S6 copia la posición del cohete. Si cambias el tramo de 5 a 5.5 e
 |---|---|---|
 | Planetas de la escena | 3D toon de 3 escalones | Contorno |
 | Cohete | 3D, con toon en `Cuerpo` | Toon en los demás materiales y contorno |
-| Estrellas | Partículas en la escena | |
+| Cielo | Estrellas, destellos y luces distintas en cada toma | |
 | Planetas propios de los aliados (S9) | Sin planeta: lista de texto | Esferas 3D toon |
 
 La copy y la cabina se conservan.
