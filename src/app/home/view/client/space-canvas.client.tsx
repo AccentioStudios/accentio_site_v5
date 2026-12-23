@@ -3,6 +3,7 @@
 import { Suspense, useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
 import { Canvas } from "@react-three/fiber";
+import { GroundSmoke } from "./three/ground-smoke";
 import { Sky } from "./three/sky";
 import { PlanetField } from "./three/planet-field";
 import { RocketDriver } from "./three/rocket-driver";
@@ -63,6 +64,7 @@ export function SpaceCanvas() {
         <ambientLight intensity={0.3} />
         <Sun />
         <Sky />
+        <GroundSmoke />
         <Suspense fallback={null}>
           <PlanetField />
           <RocketDriver />

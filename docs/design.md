@@ -47,8 +47,8 @@ Este documento cubre la escena: planetas, cohete, sol, cámara y vuelo. La inter
   La copy de cada sección sigue siendo **server component (SSR)**: nada de
   `'use client'` a nivel page o layout.
 - Una sola escena compartida tras el scroller, nunca un canvas por sección.
-- Con `prefers-reduced-motion`, las luces del cielo se quedan quietas. El vuelo, el sol
-  y las estrellas todavía se mueven.
+- Con `prefers-reduced-motion`, las luces del cielo, las llamas y el humo se quedan
+  quietos. El vuelo, el sol y las estrellas todavía se mueven.
 - Los colores de marca de la escena son `#89D4F0` y `#45D6CE`.
 
 ### Dos vuelos
@@ -68,6 +68,23 @@ esos cuatro bloques.
 
 Cada idioma parte los títulos en otro sitio. Si mueves el cohete, la cámara o una luz, mira
 la toma en español, inglés y portugués.
+
+### Propulsores y humo
+
+`three/rocket-fire.tsx` dibuja las llamas de los tres motores, y `three/ground-smoke.tsx`,
+el humo que levantan en el planeta azul al despegar y en el rojo al aterrizar.
+
+- Los motores están encendidos en todo el vuelo, también con el cohete posado.
+- `THRUST` dice el largo de la llama en cada momento, con un valor para la pantalla ancha y
+  otro para el teléfono. En S4, S6 y S9 la cola queda debajo o detrás de un título y la
+  llama es corta. Una llama corta es azul, sin centro blanco, y el texto blanco se lee
+  encima.
+- Cada sitio con humo es una fila de `PADS`: el planeta, los colores, el tamaño y cuánto
+  humo hay con el cohete posado. El texto blanco tiene que leerse sobre los tres colores.
+- La cantidad de humo depende de la distancia entre la cola y el suelo. Si cambias dónde
+  despega o aterriza el cohete, el humo va con él.
+- En el teléfono el cohete toca el suelo en 11.88, un poco antes que en la pantalla ancha,
+  para que la nube se vea entera antes de que el formulario llegue a su altura.
 
 ### Cielo
 
@@ -112,6 +129,7 @@ mide el cohete otra vez y corrige `sb-orbit-drift`.
 |---|---|---|
 | Planetas de la escena | 3D toon de 3 escalones | Contorno |
 | Cohete | 3D, con toon en `Cuerpo` | Toon en los demás materiales y contorno |
+| Llamas y humo | 3D toon | |
 | Cielo | Estrellas, destellos y luces distintas en cada toma | |
 | Planetas propios de los aliados (S9) | Sin planeta: lista de texto | Esferas 3D toon |
 

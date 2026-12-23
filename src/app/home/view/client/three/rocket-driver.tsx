@@ -5,6 +5,7 @@ import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { RocketModel } from "@/app/_three/rocket-model";
 import { flight } from "../../../vm/flight-progress.store";
+import { RocketFire } from "./rocket-fire";
 import {
   ROCKET_CH,
   CAM_CH,
@@ -94,7 +95,7 @@ export function RocketDriver() {
   const lastV = useRef(-1);
   const lastSel = useRef("?"); // `${prop}:${id}` of the last rocket selection
   const lastCamSel = useRef(-999);
-  const prevCanvasOff = useRef(false);
+  const prevCanvasOff = useRef(true); // true from the start, so that the first frame snaps
   const lastProg = useRef(-999); // last scrub progress (to detect active scrubbing)
 
   useFrame((_, delta) => {
@@ -254,7 +255,9 @@ export function RocketDriver() {
 
     // First scroll-driven frame right after leaving canvas-authoring: SNAP to the
     // target instead of easing (avoids ~0.5s drift from the stale authoring pose +
-    // module-level `curLook`). In prod the scroller is always on → never snaps.
+    // module-level `curLook`). In prod the scroller is always on → only the first frame
+    // snaps. Easing it would show the rocket at scale 1, over the whole screen, for as long
+    // as the shaders take to get ready.
     const justLeftCanvas = prevCanvasOff.current;
     prevCanvasOff.current = false;
 
@@ -281,6 +284,7 @@ export function RocketDriver() {
   return (
     <group ref={setGroup}>
       <RocketModel />
+      <RocketFire />
     </group>
   );
 }

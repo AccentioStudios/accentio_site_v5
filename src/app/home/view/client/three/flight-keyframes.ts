@@ -258,7 +258,8 @@ export const CAM_TRACK: CamKfSeed[] = [
 /** The same flight for a screen taller than wide: a phone, or a tablet held upright. The bodies
  * stay where they are. The camera and the rocket have keys of their own, so that each shot fits
  * the narrow screen and leaves its text clear. From 3.95 to 5.51 both flights are one, because
- * S5 and S6 draw around the rocket. */
+ * S5 and S6 draw around the rocket. It lands a little before the end, while the form is still
+ * below the smoke. */
 export const PHONE_TRACKS: Tracks = {
   ...TRACKS,
   rocket: {
@@ -315,7 +316,7 @@ export const PHONE_TRACKS: Tracks = {
       { t: 9.8, pos: [-34.737, 2.978, 45.143], scale: 0.05 },
       { t: 10, pos: [-36.179, 2.931, 44.131], scale: 0.05 },
       { t: 11, pos: [-36.585, 2.430, 43.487], scale: 0.05 },
-      { t: 12, pos: [-34.787, 4.253, 47.436], scale: 0.05 },
+      { t: 11.88, pos: [-34.787, 4.253, 47.436], scale: 0.05 },
     ],
     rot: [
       { t: 0, rot: [2.800, -0.417, 2.728] },
@@ -346,7 +347,7 @@ export const PHONE_TRACKS: Tracks = {
       { t: 9.5, rot: [-2.593, 0.358, 2.023] },
       { t: 10, rot: [3.127, 0.718, 2.346] },
       { t: 11, rot: [-3.039, 0.676, 2.254] },
-      { t: 12, rot: [-3.044, 0.655, 2.406] },
+      { t: 11.88, rot: [-3.044, 0.655, 2.406] },
     ],
   },
 };
@@ -381,8 +382,8 @@ export const PHONE_CAM_TRACK: CamKfSeed[] = [
   { t: 9.35, pos: [-33.27, 6.42, 49.70], look: [-34.49, 4.38, 48.11] },
   { t: 9.65, pos: [-33.27, 6.42, 49.70], look: [-34.49, 4.38, 48.11] },
   { t: 11, pos: [-33.55, 6.18, 49.68], look: [-34.93, 3.78, 47.80] },
-  { t: 12, pos: [-32.67, 7.22, 51.83], look: [-34.16, 4.57, 49.73] },
-  { t: 12.25, pos: [-32.76, 7.94, 52.39], look: [-34.25, 5.29, 50.29] },
+  { t: 12, pos: [-32.67, 7.22, 51.83], look: [-34.12, 4.51, 49.78] },
+  { t: 12.25, pos: [-32.76, 7.94, 52.39], look: [-34.21, 5.23, 50.34] },
 ];
 
 /* ============================== LIVE TRACKS =============================== */
