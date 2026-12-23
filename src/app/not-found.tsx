@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { DEFAULT_LANG } from "@/bootstrap/i18n/locale";
+import "@/excelsior/styles/excelsior.css";
+import "./globals.css";
 
 /**
  * Root 404. Lives OUTSIDE `[locale]`, and the root layout is a pass-through,

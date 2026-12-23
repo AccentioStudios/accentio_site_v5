@@ -1,0 +1,42 @@
+/* The project pages of Accentio Labs run on Excelsior 1.0 and Tailwind. The home page keeps its own
+   stylesheet, so the two are never on the same page: every link between them is a full page load. */
+@import "tailwindcss";
+@import "@accentiostudios/excelsior/react/theme.css";
+@import "@accentiostudios/excelsior/react/styles.css";
+@import "./view/style/lights.css";
+@import "./view/style/index-bar.css";
+@import "./view/style/route.css";
+@import "./view/style/maneki.css";
+@import "./view/style/entrances.css";
+
+/* The type scale of the site (DESIGN.md), the same as on the home page. */
+@theme {
+  --text-site-display: clamp(40px, 7vw, 92px);
+  --text-site-display--line-height: 0.98;
+  --text-site-display--letter-spacing: -1px;
+  --text-site-headline: clamp(30px, 4.6vw, 58px);
+  --text-site-headline--line-height: 1.08;
+  --text-site-title: clamp(26px, 3.4vw, 44px);
+  --text-site-title--line-height: 1.1;
+  --text-site-lead: clamp(16px, 1.5vw, 20px);
+  --text-site-lead--line-height: 1.5;
+  --text-site-body: 16px;
+  --text-site-body--line-height: 1.6;
+  --text-site-label: 14px;
+  --text-site-label--line-height: 1.5;
+}
+
+/* The index of the page stays on top at every width, 57 px tall, and 83 px on a phone, where the
+   logo has its own row. A link to a section and the focus stop right under it. Excelsior only keeps
+   that room below 1200 px, where its menu ends. */
+html {
+  scroll-padding-top: 57px;
+}
+@media (max-width: 759px) {
+  html { scroll-padding-top: 83px; }
+}
+
+/* Space at both sides: the content never passes 1280 px, as on the home page. */
+:root {
+  --site-gutter: max(clamp(24px, 7vw, 110px), (100vw - 1280px) / 2);
+}

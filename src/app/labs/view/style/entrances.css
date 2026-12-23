@@ -1,0 +1,40 @@
+/* ---- How each part of the page comes in ----
+   use-entrances.vm.ts marks an element with data-enter="wait" while it is under the window, and with
+   "in" when it comes into view. `lab-fade` fades in and slides up. `lab-cue` stays still and only
+   starts what is inside it. With no mark, or with reduced motion, everything is in its place. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .lab-fade[data-enter="wait"] { opacity: 0; }
+  .lab-fade[data-enter="in"] { animation: lab-rise 800ms ease-in-out var(--delay) backwards; }
+
+  /* Headlines: "el acento" leans and lights up. */
+  [data-enter="in"] .lab-accent { animation: lab-accent-lean 700ms ease-in-out calc(var(--delay) + 550ms) backwards; }
+
+  /* Shapes: the counter comes in whole, with its pieces on it. Then the cat raises its paw. */
+  .maneki-paw { transform-origin: 0 50px; }
+  [data-enter="in"] .maneki-paw { animation: maneki-paw-up 700ms ease-in-out calc(var(--delay) + 500ms) backwards; }
+
+  /* Panel: the curve goes from the first day to the last. */
+  [data-enter="wait"] .maneki-curve { visibility: hidden; }
+  [data-enter="in"] .maneki-curve { animation: maneki-curve-draw 1200ms ease-in-out calc(var(--delay) + 500ms) backwards; }
+
+  /* Questions: the line over each one is drawn. */
+  .lab-questions > [data-enter="in"]::before { animation: lab-line-draw 900ms ease-in-out var(--delay) backwards; }
+}
+
+@keyframes lab-rise {
+  from { opacity: 0; translate: 0 40px; }
+}
+/* upright: the opposite of the slant of the italic */
+@keyframes lab-accent-lean {
+  from { color: var(--foreground); transform: skewX(12deg); }
+}
+@keyframes maneki-paw-up {
+  from { rotate: 22deg; }
+}
+@keyframes maneki-curve-draw {
+  from { clip-path: inset(-12px 100% -12px -12px); }
+  to { clip-path: inset(-12px); }
+}
+@keyframes lab-line-draw {
+  from { scale: 0 1; }
+}

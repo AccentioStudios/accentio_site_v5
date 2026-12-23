@@ -47,11 +47,20 @@ export interface LabProduct {
   animation?: "maneki-cat";
   /** Share of the card's art the logo fills, e.g. "60%". */
   logoWidth?: string;
-  /** Last line of the card. Links to `href` or flies to `target`; plain text without them. */
+  /** Last line of the card. Opens `page`, links to `href` or flies to `target`; plain text without them. */
   action: string;
+  /** Path of its page on this site, without the language. */
+  page?: string;
   href?: string;
   /** Zero-based slide index. */
   target?: number;
+}
+
+/** A subject to choose in the contact form. */
+export interface ContactTopic {
+  label: string;
+  /** The one about our own products: a link from the page of a product chooses it. */
+  products?: boolean;
 }
 
 /** A project with a partner, told as the question it answered. */
@@ -196,7 +205,7 @@ export interface HomeContent {
   testimonial: Testimonial;
   team: TeamMember[];
   clientLogos: ClientLogo[];
-  topics: string[];
+  topics: ContactTopic[];
   blogUrl: string;
   footerLinks: FooterLink[];
   social: Profile[];

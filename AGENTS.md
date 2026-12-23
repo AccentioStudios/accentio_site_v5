@@ -121,11 +121,41 @@ export function makeGetThing() {
 ## Status
 
 Scaffold built. `src/app/` (App Router) + `feature/core/home` (domain/data) +
-`bootstrap/di` trees exist. The **Excelsior design system** lives self-contained at
-`src/excelsior/` (tokens, fonts, core components — see its `README.md`; meant to be
-extractable as `@accentio/excelsior`). The home route `/[locale]` renders the
+`bootstrap/di` trees exist. The home route `/[locale]` renders the
 **"El viaje de crear"** storyboard (13 SSR section components + a client shell that
 owns the scroller). `next build` passes.
+
+### Two versions of Excelsior
+
+The home page, the privacy page and the 404 use the old copy in `src/excelsior/`. The
+Accentio Labs pages use the package `@accentiostudios/excelsior` 1.0, in React and
+Tailwind.
+
+- Each group of routes imports its own stylesheet in its layout: `app/[locale]/(site)/`
+  and `app/[locale]/labs/`. The two never load together, so every link between them is a
+  plain `<a>` (a full page load), never `next/link`.
+- `package.json` takes the package from a file next to this repo
+  (`../excelsior/accentiostudios-excelsior-1.0.0.tgz`). Vercel cannot read that file: the
+  package needs a private registry before the Labs pages go to `main`.
+
+### Accentio Labs project pages
+
+`/[locale]/labs/[slug]` is the page of one product: what it is, the shapes
+it comes in, a demo to use, the panel of the business, the questions before an order and the
+steps to get one. It presents a finished product, and its link asks for it. Maneki is the only one.
+
+- Text: `feature/core/labs/data/datasource/content/<slug>.ts`, in the three languages.
+- `app/labs/view/server/lab-page.view.tsx` is the shared template. Each product brings its
+  colour, the pattern and the art of the first screen, its demo and its panel. A drawing of
+  the product copies its approved design.
+- The card of the home carousel opens the page with `page: "/labs/<slug>"` in `shared.ts`.
+- Its contact links go to `/<lang>?product=<name>#contact`. The form reads the name, checks it
+  against the products of the home page, and starts with that topic chosen.
+- The card grows into the page with a view transition: `app/_components/labs-opening.tsx`.
+  Its `@view-transition` rule stays inside the HTML, because from a stylesheet Chrome
+  skips it on a first visit. The art of a new product needs
+  `view-transition-name: lab-art`, as in `maneki.css`.
+- Share images: `public/labs/<slug>-og-<lang>.png`, 1200×630.
 
 ### Blog on the home page
 
@@ -147,8 +177,7 @@ metadata and its own OG image.
 - `src/proxy.ts` — **Next 16 renamed `middleware` → `proxy`**. Redirects a
   locale-less path using: explicit cookie → `Accept-Language` → default.
 - `src/app/[locale]/…` — all routes; `generateStaticParams` prerenders the three.
-  `app/layout.tsx` is a pass-through (CSS only); `<html lang>` lives in
-  `app/[locale]/layout.tsx`.
+  `app/layout.tsx` is a pass-through; `<html lang>` lives in `app/[locale]/layout.tsx`.
 - `src/app/_components/language-switcher.client.tsx` — swaps the locale segment,
   persists to localStorage **and** a cookie (the proxy reads the cookie).
 - Copy: `feature/core/home/data/datasource/content/home.{es,en,pt}.ts`, with

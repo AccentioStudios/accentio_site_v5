@@ -117,7 +117,7 @@ export const homeEs: HomeContent = {
   ],
 
   labs: [
-    { ...LABS.maneki, description: "Placas con NFC y QR para negocios locales. Tu cliente acerca el teléfono y llega a tus reseñas en Google.", action: "En desarrollo, pregúntanos" },
+    { ...LABS.maneki, description: "Placas con NFC y QR para negocios locales. Tu cliente acerca el teléfono y llega a tus reseñas en Google.", action: "Ver el proyecto" },
     { ...LABS.kanpachi, description: "Una LAN privada para jugar con amigos por internet. Abre una sala, pasa el código y a jugar. Sin cuentas.", action: "Descargar gratis" },
     { ...LABS.dash, description: "Un centro de mando para tu empresa. Métricas, proyectos, contratos y clientes en un solo lugar.", action: "En desarrollo, pregúntanos" },
     { ...LABS.payments, description: "Un motor de cobros y licencias. Junta Stripe, Mercado Pago y PayPal en un solo registro.", action: "Solo para las apps de Accentio" },
@@ -167,7 +167,7 @@ export const homeEs: HomeContent = {
 
   clientLogos: CLIENT_LOGOS,
 
-  topics: ["Productos", "Mantenimiento", "Otro"],
+  topics: [{ label: "Productos", products: true }, { label: "Mantenimiento" }, { label: "Otro" }],
 
   blogUrl: BLOG_URL,
 

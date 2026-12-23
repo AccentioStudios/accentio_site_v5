@@ -1,7 +1,8 @@
 "use client";
 
-import type { CSSProperties } from "react";
+import { useState, type CSSProperties, type MouseEvent } from "react";
 import { Button, Icon } from "@/excelsior";
+import type { Lang } from "@/bootstrap/i18n/locale";
 import type { LabProduct } from "@/feature/core/home/domain/entity/home.entity";
 import { useLabsWheel } from "../../vm/use-labs-wheel.vm";
 import { useManekiCat } from "../../vm/use-maneki-cat.vm";
@@ -16,8 +17,10 @@ const SIDE_CARDS = 5;
  * product `slot mod n`. The whole card is its link, also on the sides. Only the
  * front card can be reached by keyboard or read aloud.
  */
-export function LabsWheel({ products, previous, next }: { products: LabProduct[]; previous: string; next: string }) {
+export function LabsWheel({ products, lang, previous, next }: { products: LabProduct[]; lang: Lang; previous: string; next: string }) {
   const { step, drag, turnTo, turnBy, dragHandlers, onKeyDown } = useLabsWheel();
+  // the art of this card grows into the page it opens (labs-opening.css): one card, as the wheel repeats its products
+  const [openingSlot, setOpeningSlot] = useState<number>();
   const productAt = (slot: number) => products[((slot % products.length) + products.length) % products.length];
   const slots = Array.from({ length: SIDE_CARDS * 2 + 1 }, (_, i) => step - SIDE_CARDS + i);
 
@@ -27,7 +30,7 @@ export function LabsWheel({ products, previous, next }: { products: LabProduct[]
         {slots.map((slot) => {
           const isFront = slot === step;
           const product = productAt(slot);
-          const hasLink = product.href !== undefined || product.target !== undefined;
+          const hasLink = product.page !== undefined || product.href !== undefined || product.target !== undefined;
           return (
             <li
               key={slot}
@@ -39,7 +42,13 @@ export function LabsWheel({ products, previous, next }: { products: LabProduct[]
               onMouseDown={isFront ? undefined : (e) => e.preventDefault()}
               onClick={isFront || hasLink ? undefined : () => turnTo(slot)}
             >
-              <LabCard product={product} isFront={isFront} />
+              <LabCard
+                product={product}
+                lang={lang}
+                isFront={isFront}
+                isOpening={slot === openingSlot}
+                onOpening={() => setOpeningSlot(slot)}
+              />
             </li>
           );
         })}
@@ -57,11 +66,17 @@ export function LabsWheel({ products, previous, next }: { products: LabProduct[]
   );
 }
 
-function LabCard({ product, isFront }: { product: LabProduct; isFront: boolean }) {
+function LabCard({ product, lang, isFront, isOpening, onOpening }: {
+  product: LabProduct;
+  lang: Lang;
+  isFront: boolean;
+  isOpening: boolean;
+  onOpening: () => void;
+}) {
   // it stays asleep on the cards without the cat
   const cat = useManekiCat();
   return (
-    <div className="sb-lab" onMouseEnter={() => cat.setHovered(true)} onMouseLeave={() => cat.setHovered(false)}>
+    <div className="sb-lab" data-opening={isOpening || undefined} onMouseEnter={() => cat.setHovered(true)} onMouseLeave={() => cat.setHovered(false)}>
       <div className="sb-lab-art" style={{ background: product.background }}>
         {product.photo && (
           // eslint-disable-next-line @next/next/no-img-element
@@ -80,17 +95,46 @@ function LabCard({ product, isFront }: { product: LabProduct; isFront: boolean }
       </div>
       <h3 className="sb-lab-name">{product.name}</h3>
       <p className="sb-lab-description">{product.description}</p>
-      <LabAction product={product} tabIndex={isFront ? undefined : -1} beforeGo={cat.celebrate} />
+      <LabAction
+        product={product}
+        lang={lang}
+        tabIndex={isFront ? undefined : -1}
+        beforeOpening={(open) =>
+          cat.celebrate(() => {
+            onOpening();
+            open();
+          })
+        }
+      />
     </div>
   );
 }
 
 /** The link of the card. Its `::after` covers the whole card. */
-function LabAction({ product, tabIndex, beforeGo }: {
+function LabAction({ product, lang, tabIndex, beforeOpening }: {
   product: LabProduct;
+  lang: Lang;
   tabIndex?: number;
-  beforeGo: (go: () => void) => void;
+  beforeOpening: (open: () => void) => void;
 }) {
+  if (product.page) {
+    const page = `/${lang}${product.page}`;
+    const open = (e: MouseEvent) => {
+      // a new tab or window opens at once
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      beforeOpening(() => {
+        // so that Back returns to this section
+        window.history.replaceState(null, "", "#labs");
+        window.location.assign(page);
+      });
+    };
+    return (
+      <a href={page} onClick={open} draggable={false} tabIndex={tabIndex} className="sb-lab-action">
+        {product.action} <Icon name="chevron-right" size={14} />
+      </a>
+    );
+  }
   if (product.href) {
     return (
       <a href={product.href} target="_blank" rel="noopener noreferrer" draggable={false} tabIndex={tabIndex} className="sb-lab-action">
@@ -100,7 +144,7 @@ function LabAction({ product, tabIndex, beforeGo }: {
   }
   if (product.target !== undefined) {
     return (
-      <SlideLink target={product.target} tabIndex={tabIndex} beforeGo={beforeGo} className="sb-lab-action">
+      <SlideLink target={product.target} tabIndex={tabIndex} className="sb-lab-action">
         {product.action} <Icon name="chevron-right" size={14} />
       </SlideLink>
     );

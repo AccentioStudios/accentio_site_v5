@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import "@/excelsior/styles/excelsior.css";
+import "../globals.css";
 
 /**
  * The root layout is a pass-through (the real <html>/<body> live under

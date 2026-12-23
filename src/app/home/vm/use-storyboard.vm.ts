@@ -158,6 +158,16 @@ export function useStoryboard() {
     return () => window.removeEventListener("keydown", onKey);
   }, [go]);
 
+  // The address of a section (`/es#labs`, from a project page or with Back) lands on it
+  // at once. After that every scroll flies.
+  useEffect(() => {
+    document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
+    const fly = () => scrollerRef.current?.style.setProperty("scroll-behavior", "smooth");
+    if (document.readyState === "complete") return fly();
+    window.addEventListener("load", fly, { once: true });
+    return () => window.removeEventListener("load", fly);
+  }, []);
+
   // re-measure flight slide tops on resize (heights change → progress mapping)
   useEffect(() => {
     const onResize = () => flight.measure();

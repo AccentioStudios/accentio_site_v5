@@ -1,0 +1,65 @@
+/* ---- The steps to get the product: a flight route with three stops ---- */
+.lab-route {
+  --stop: 56px;
+  container-type: inline-size;
+  position: relative;
+}
+.lab-route-wide path, .lab-route-down path { fill: none; stroke: #eac43b; stroke-width: 2.5px; stroke-dasharray: 8 7; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.lab-route li { position: relative; }
+/* opaque: the route ends at its edge, and the rocket comes out from behind it */
+.lab-route-stop {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--stop);
+  height: var(--stop);
+  border: 1px solid rgb(137 212 240 / 0.38);
+  border-radius: 10px;
+  background: #181b2f;
+}
+.lab-route-stop > span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #c9bdfb; color: var(--background); }
+
+/* Below 1200 px the route goes down beside the words, a piece from each stop to the next. */
+.lab-route-wide { display: none; }
+.lab-route li { display: grid; grid-template-columns: var(--stop) minmax(0, 60ch); gap: 20px; padding-bottom: 72px; }
+.lab-route li:last-child { padding-bottom: 0; }
+/* room for the rocket between two stops, also where the words take two lines */
+.lab-route li:not(:last-child) { min-height: 200px; }
+.lab-route-down { position: absolute; left: 0; top: var(--stop); width: var(--stop); height: calc(100% - var(--stop)); overflow: visible; }
+/* the drawing looks 21 degrees down: this turns its nose to the next stop */
+.lab-route-rocket-down { position: absolute; left: -22px; bottom: 6px; width: 100px; height: auto; max-width: none; rotate: 69deg; }
+
+@media (min-width: 1200px) {
+  .lab-route { --u: calc(100cqw / 1280); }
+  .lab-route-wide { display: block; position: absolute; left: 0; top: 0; width: 100%; height: auto; overflow: visible; }
+  .lab-route-down, .lab-route-rocket-down { display: none; }
+  .lab-route ol { --u: calc(100cqw / 1280); position: relative; display: grid; grid-template-columns: calc(452 * var(--u)) 1fr 290px; align-items: start; }
+  .lab-route li { display: flex; flex-direction: column; gap: 26px; padding-bottom: 0; }
+  .lab-route li:not(:last-child) { min-height: 0; }
+  .lab-route li > div { max-width: 280px; }
+  .lab-route li:nth-child(1) { padding-top: calc(60 * var(--u) - var(--stop) / 2); }
+  .lab-route li:nth-child(2) { padding-top: calc(150 * var(--u) - var(--stop) / 2); }
+  .lab-route li:nth-child(2) > div { max-width: 290px; }
+  /* the last stop is by the right edge, with its words above it */
+  .lab-route li:nth-child(3) { flex-direction: column-reverse; align-items: flex-end; justify-content: flex-start; gap: 18px; height: calc(190 * var(--u) + var(--stop) / 2); text-align: right; }
+
+  .lab-route-rocket { offset-distance: 64%; offset-rotate: auto -21.4deg; }
+}
+
+/* The rocket flies from the first stop while the route comes into view. Without support for this, or
+   with reduced motion, it is already in its place. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .lab-route { view-timeline: --route; }
+    .lab-route-rocket { animation: lab-route-fly linear backwards; animation-timeline: --route; animation-range: entry 55% entry 100%; }
+    .lab-route-rocket-down { animation: lab-route-fly-down cubic-bezier(0.2, 0.8, 0.2, 1) backwards; animation-timeline: --route; animation-range: entry 80px entry 380px; }
+  }
+}
+@keyframes lab-route-fly {
+  from { offset-distance: 22%; }
+}
+@keyframes lab-route-fly-down {
+  from { translate: 0 -52px; }
+}

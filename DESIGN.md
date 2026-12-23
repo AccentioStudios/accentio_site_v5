@@ -131,9 +131,9 @@ La historia completa vive en [`docs/brand/narrative.md`](docs/brand/narrative.md
 
 ### Estado de adopción de Excelsior
 
-La norma es el paquete `@accentiostudios/excelsior` 1.0, en el repo hermano `excelsior`. Los valores de este documento salen de su commit `d77cb01` (rama `feat/24-tablero-y-lista`), leídos el 2026-12-22. El sitio todavía no lo usa:
+La norma es el paquete `@accentiostudios/excelsior` 1.0, en el repo hermano `excelsior`. Los valores de este documento salen de su commit `d77cb01` (rama `feat/24-tablero-y-lista`), leídos el 2026-12-22. Las páginas de los productos de Accentio Labs ya lo usan. El home, la página de privacidad y el 404 siguen con la copia vieja:
 
-| Tema | Hoy en el sitio | Con el paquete 1.0 |
+| Tema | Hoy en el home | Con el paquete 1.0 |
 |---|---|---|
 | Origen | Copia vieja en `src/excelsior`, importada en 5 archivos | Una subruta por componente, como `@accentiostudios/excelsior/react/button` |
 | Colores de las secciones | Tokens de la copia vieja, en `storyboard.css` | Tokens del paquete |
@@ -297,6 +297,27 @@ Una franja de ancho completo al pie del hero, con la frase centrada y los logos 
 
 ### Titular con acento
 La firma del sitio: Montserrat 700 en blanco con una palabra en itálica 400 y #89D4F0.
+
+### Páginas de producto de Labs
+No llevan la escena 3D. El fondo es Space Blue con luces suaves, y el color fuerte lo pone la ventana del producto en la primera pantalla.
+- **Luces:** círculos de 78vw, con 640px como mínimo, que se apagan hacia el borde y llevan grano. Asoman desde un lado, detrás del texto, y no se mueven. Están en `lights.css`.
+- **Primera pantalla:** nombre, frase, qué es el producto en una línea y el botón para pedirlo («Pide tu Maneki»). La página presenta un producto terminado: no dice en qué etapa está.
+- **Contacto:** un botón en la primera pantalla, un enlace después del panel y otro botón al final. Los tres abren el formulario con el producto elegido.
+- **Patrones:** la ventana de la primera pantalla lleva escamas de patrones más oscuros que el color del producto. No pasan por detrás de un texto ni de un botón.
+- **Índice:** cuando se pega arriba, es una barra de Topaz a 16dp, sin borde ni degradado. Ahí aparece el logo de Accentio Labs, en 350ms con `ease-in-out`: desde 760px los enlaces se corren y le hacen sitio, y en un teléfono el logo tiene su propia fila. Usa 16dp en lugar de 6dp porque el mostrador claro de la demo pasa por debajo. Sus textos van en Foreground: los atenuados bajan de 4,5:1 sobre ese mostrador. El enlace de la sección a la vista sube un paso: 14 % de luz (12dp) sobre un velo de Space Blue al 10 %. Debajo de 400px los enlaces se juntan para que el cuarto asome en el borde.
+- **Formas:** la figura de Maneki, la placa, el tótem y una pieza a medida, de pie sobre un mostrador que cruza la pantalla. La figura es la carita del gato con la patita en alto, sin cuerpo. Es la más grande y en un teléfono ocupa su propia fila. Son dibujos SVG con dos tonos por color y comparten una escala. Están en `maneki-forms.view.tsx`.
+- **Demo:** el visitante escribe el nombre de su negocio, y el tótem y el teléfono lo muestran. El nombre no sale de la página. La demo se mueve sola y en bucle mientras está en pantalla. Tocar una opción la inicia de nuevo. Lleva un botón de pausa en una esquina, y con movimiento reducido queda quieta.
+- **Panel del negocio:** dos teléfonos con la pantalla de inicio del producto, copiada de su diseño aprobado: medidas, colores, textos y cifras de ejemplo. En pantallas de menos de 760px es un solo teléfono. El gato de arriba está vivo, con los tiempos del producto: descansa, a ratos abre los ojos o duerme, y si lo tocas salta y saluda. Con movimiento reducido queda quieto. Un lector de pantalla lee una frase con lo que muestra.
+- **Preguntas:** lo que un negocio pregunta antes de pedir, en filas separadas por una línea, con la respuesta a la vista.
+- **Pasos para pedirlo:** una ruta de vuelo punteada en amarillo (`#EAC43B`) con tres paradas: escribir, fabricar la pieza y ponerla en la caja. El cohete va de la primera a la segunda. Desde 1200px la ruta cruza la pantalla en horizontal y el cohete la recorre con el scroll. Debajo de 1200px baja a la izquierda del texto, y el cohete baja un tramo corto. Con movimiento reducido el cohete queda en su lugar. Está en `route.css`.
+- **Entradas de las secciones:** cada bloque aparece y sube 40px cuando entra en pantalla, en 800ms con `ease-in-out`, una sola vez. Van uno tras otro, con 110ms entre ellos y sin adelantar al de arriba; los que comparten fila entran juntos. Los botones del final no esperan: se ven desde el salto a «Pídelo». Después cada sección suma un detalle propio: la palabra en itálica del titular empieza recta y blanca, se inclina y pasa a azul; el mostrador sube entero con sus piezas y el gato levanta la patita; la curva del panel se dibuja del primer día al último; y se traza la línea de cada pregunta. Sin JavaScript o con movimiento reducido, todo está en su lugar. Están en `entrances.css` y `use-entrances.vm.ts`.
+- **Apertura:** la ventana de la tarjeta crece hasta ser la primera pantalla, en 620ms. Con movimiento reducido, la página carga sin animación.
+
+| Luz | Color | Dónde |
+|---|---|---|
+| Vino | `rgb(198 96 110 / 0.26)` | Resumen y pasos para pedirlo |
+| Morado | `rgb(159 24 195 / 0.46)` | Cabecera y final de la demo |
+| Azul | `rgb(59 170 226 / 0.22)` | Demo y pie |
 
 ### Marco de la cabina
 Dos pilares laterales, un borde superior y una viñeta interior fijos sobre todas las secciones. No reciben el puntero.

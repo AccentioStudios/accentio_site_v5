@@ -63,7 +63,7 @@ export const LABS = {
     logo: "/labs/maneki.svg",
     animation: "maneki-cat",
     logoWidth: "62%",
-    target: CONTACT_SLIDE,
+    page: "/labs/maneki",
   },
   kanpachi: {
     name: "Kanpachi",

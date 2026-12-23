@@ -2,11 +2,12 @@ import { ContactForm } from "../../client/contact-form.client";
 import { SlideLink } from "../../client/slide-link.client";
 import { AccentHeadline } from "../components/accent-headline";
 import { ProfileIcon } from "../components/profile-icon";
-import type { ContactInfo, FooterLink, HomeCopy, Profile } from "@/feature/core/home/domain/entity/home.entity";
+import type { ContactInfo, ContactTopic, FooterLink, HomeCopy, Profile } from "@/feature/core/home/domain/entity/home.entity";
 
 /** S13 · Contacto · footer — the landing, where the visitor is. */
 export function S13Contacto({
   topics,
+  products,
   links,
   social,
   contact,
@@ -14,7 +15,9 @@ export function S13Contacto({
   copy,
   privacyHref,
 }: {
-  topics: string[];
+  topics: ContactTopic[];
+  /** Names of our products. */
+  products: string[];
   links: FooterLink[];
   social: Profile[];
   contact: ContactInfo;
@@ -24,9 +27,9 @@ export function S13Contacto({
   privacyHref: string;
 }) {
   return (
-    <section data-slide className="sb-slide sb-landing">
+    <section id="contact" data-slide className="sb-slide sb-landing">
       <AccentHeadline headline={copy.headline} />
-      <ContactForm email={contact.email} topics={topics} copy={copy} />
+      <ContactForm email={contact.email} topics={topics} products={products} copy={copy} />
       <div className="sb-footer">
         <div className="sb-footer-columns">
           <div className="sb-footer-column">

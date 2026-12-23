@@ -1,0 +1,89 @@
+/* ---- The index of the page ----
+   A bar of Topaz 16dp, the material of the panels on the home page, from edge to edge and with no
+   line. Until it sticks nothing passes under it, so it leaves the lights as they are. Once it sticks
+   it shows the logo that left with the header, and the links make room for it, as in an iOS app. */
+.lab-index {
+  --move: 350ms ease-in-out;
+  --logo: 16px; /* its height */
+}
+.lab-index::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(rgba(var(--mat-blue), var(--ovl-16)) 0 0),
+    rgba(var(--mat-dark), var(--topaz-veil-16));
+  backdrop-filter: blur(var(--topaz-blur-16));
+  opacity: 0;
+  transition: opacity var(--move);
+}
+.lab-index[data-stuck]::before { opacity: 1; }
+@media (scripting: none) {
+  .lab-index::before { opacity: 1; }
+}
+/* The light counter of a demo passes under the bar, and there the muted text drops to 3.4:1. The fill
+   marks the current link, with no line, as in the rest of the bar. */
+.lab-index nav a { border-color: transparent; color: var(--foreground); }
+/* One step of Excelsior above its own fill: twice the light of 2dp. The veil under it keeps the text at
+   4.5:1 while that light counter passes. */
+.lab-index nav a[aria-current="true"] {
+  background:
+    linear-gradient(rgba(var(--mat-blue), var(--ovl-12)) 0 0),
+    rgba(var(--mat-dark), 0.1);
+}
+
+/* The links uncover the logo while they move: the edge of its cut travels right behind them. */
+.lab-index ul { width: max-content; transition: transform var(--move); }
+.lab-index[data-stuck] ul { transform: translateX(calc(var(--logo) * 663 / 76 + 24px)); }
+.lab-index-logo {
+  position: absolute;
+  left: var(--site-gutter);
+  top: calc(50% - var(--logo) / 2);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateX(-24px);
+  clip-path: inset(-8px 100% -8px -8px);
+  transition: visibility 350ms, opacity var(--move), transform var(--move), clip-path var(--move);
+}
+.lab-index-logo img { width: auto; height: var(--logo); }
+.lab-index[data-stuck] .lab-index-logo { visibility: visible; opacity: 1; transform: none; clip-path: inset(-8px); }
+
+@media (max-width: 759px) {
+  .lab-index {
+    --logo: 14px;
+    --row: 26px; /* what the bar grows, so that the logo has its own row and no link is lost */
+  }
+  .lab-index::before { bottom: calc(-1 * var(--row)); }
+  /* it comes down from the edge of the bar, ahead of the links, and the cut hides what is still above that edge */
+  .lab-index-logo { top: 14px; transform: translateY(-28px); clip-path: inset(14px -8px -8px); }
+  .lab-index[data-stuck] .lab-index-logo { clip-path: inset(-14px -8px -8px); }
+  /* the list runs from edge to edge of the screen and fades there, so it reads as a list that goes on */
+  .lab-index ul {
+    --side: calc(var(--site-gutter) - 12px);
+    width: auto;
+    margin-inline: calc(-1 * var(--side));
+    padding-inline: var(--side) 36px;
+    scroll-padding-inline: var(--side) 36px;
+    scroll-behavior: smooth;
+    mask: linear-gradient(90deg, transparent, #000 12px calc(100% - 36px), transparent);
+  }
+  .lab-index[data-stuck] ul { transform: translateY(var(--row)); }
+}
+
+/* On a small phone the links sit closer, so that the fourth one shows at the edge of the screen. */
+@media (max-width: 399px) {
+  .lab-index ul {
+    --side: calc(var(--site-gutter) - 8px);
+    gap: 2px;
+    mask: linear-gradient(90deg, transparent, #000 12px calc(100% - 24px), transparent);
+  }
+  .lab-index nav a { padding-inline: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lab-index { --move: 0s; }
+  .lab-index-logo { transition: none; }
+  .lab-index ul { scroll-behavior: auto; }
+}

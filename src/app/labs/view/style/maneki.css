@@ -1,0 +1,290 @@
+/* ---- The cat of the first screen, cut by the lower edge as by a counter ---- */
+:root {
+  /* the patterns behind the cat grow with it */
+  --maneki-cat: min(84%, 340px);
+}
+@media (min-width: 1200px) {
+  :root { --maneki-cat: clamp(360px, 30vw, 430px); }
+}
+.maneki-hero {
+  position: relative;
+  justify-self: center;
+  align-self: end;
+  width: var(--maneki-cat);
+  aspect-ratio: 256 / 190;
+  margin-top: 28px;
+  cursor: pointer;
+  /* cut at the counter also while it travels from the card of the home page */
+  clip-path: inset(-40% -40% 0);
+  view-transition-name: lab-art;
+}
+@media (min-width: 1200px) {
+  .maneki-hero { aspect-ratio: 256 / 220; margin-top: 0; }
+}
+.maneki-hero > img { position: absolute; left: 0; top: 0; width: 100%; height: auto; }
+/* the artboard is 336x288 with the 256px isotype at (40, 32), as in the carousel */
+.maneki-hero-live { position: absolute; left: -15.625%; top: 0; width: 131.25%; aspect-ratio: 336 / 288; opacity: 0; transform: translateY(-11.11%); }
+.maneki-hero[data-ready] .maneki-hero-live { opacity: 1; }
+.maneki-hero[data-ready] > img { visibility: hidden; }
+
+/* The patterns share the axis of the cat: the middle of the window, and of its right half on a wide
+   screen. Below 1200 px the counter cuts the cat higher, and them too. */
+.maneki-patterns {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: calc(var(--maneki-cat) * 4.3);
+  max-width: none;
+  transform: translate(-50%, 15%);
+}
+@media (min-width: 1200px) {
+  .maneki-patterns { left: 75%; transform: translate(-50%, 0); }
+}
+
+/* ---- The shapes of the piece, on one counter ---- */
+.maneki-forms { --u: 0.82px; --gap: 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); }
+/* the drawing, the name and the words of a row line up */
+.maneki-forms li { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; grid-row: span 3; }
+.maneki-forms li:is([data-form="figure"], [data-form="custom"]) { grid-column: 1 / -1; }
+.maneki-forms li:not(:last-child) { padding-bottom: 48px; }
+.maneki-form-art { position: relative; display: flex; align-items: flex-end; padding-bottom: 26px; }
+.maneki-form-art > svg { position: relative; z-index: 1; display: block; flex: none; max-width: 100%; height: auto; overflow: visible; }
+/* The counter goes from side to side of the window: its top, and its edge. Each piece brings its own
+   stretch, up to the next piece, so no stretch covers another piece while they come in. */
+.maneki-form-art::before { content: ""; position: absolute; inset: auto var(--right, -100vw) 0 var(--left, -100vw); height: 50px; background: linear-gradient(#2a2642 0 36px, #1b1731 36px); }
+.maneki-forms [data-form="plate"] { --right: calc(-1px - var(--gap)); }
+.maneki-forms [data-form="stand"] { --left: 0px; }
+.maneki-form-name { font-family: var(--font-headline); font-size: 20px; font-weight: 700; }
+@media (min-width: 1200px) {
+  .maneki-forms { --u: min(1px, 100vw / 1440); grid-template-columns: 1.3fr 1.06fr 0.9fr 1.2fr; --gap: 32px; }
+  .maneki-forms li:is([data-form="figure"], [data-form="custom"]) { grid-column: auto; }
+  .maneki-forms li:not(:last-child) { --right: calc(-1px - var(--gap)); }
+  .maneki-forms li:not(:first-child) { --left: 0px; }
+  .maneki-forms li:not(:last-child) { padding-bottom: 0; }
+}
+
+/* ---- The stage of the demo: a counter with the piece, and a phone ---- */
+.maneki-stage {
+  --u: min(1px, 100cqw / 700); /* the piece and the phone scale with this: full size from 700 px of stage */
+  --ink: #17171b;
+  --light: #f4f3ef;
+  --shop: #6b2d5c; /* the color the business picked for its page */
+  container-type: inline-size;
+  position: relative;
+  align-self: start;
+  aspect-ratio: 700 / 620;
+  max-height: 620px;
+  overflow: hidden;
+  border-radius: 28px;
+  background: linear-gradient(var(--light) 0 78%, #e4dfd3 78%);
+  color: var(--ink);
+  line-height: 1.35;
+}
+.maneki-piece, .maneki-phone { font-size: calc(14 * var(--u)); }
+
+.maneki-piece {
+  position: absolute;
+  left: 13%;
+  bottom: calc(82 * var(--u));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: calc(248 * var(--u));
+  padding: calc(24 * var(--u)) calc(20 * var(--u)) calc(16 * var(--u));
+  border-radius: calc(22 * var(--u)) calc(22 * var(--u)) calc(6 * var(--u)) calc(6 * var(--u));
+  background: #d4442e;
+  color: #fff;
+  text-align: center;
+}
+/* the foot of the L, seen from above */
+.maneki-piece::after {
+  content: "";
+  position: absolute;
+  left: calc(-10 * var(--u));
+  right: calc(-10 * var(--u));
+  top: 100%;
+  height: calc(26 * var(--u));
+  clip-path: polygon(calc(10 * var(--u)) 0, calc(100% - 10 * var(--u)) 0, 100% 100%, 0 100%);
+  background: #a93020;
+}
+.maneki-piece-name { max-width: 100%; overflow-wrap: anywhere; text-wrap: balance; font-family: var(--font-headline); font-size: calc(23 * var(--u)); font-weight: 700; line-height: 1.15; }
+.maneki-tap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: calc(92 * var(--u));
+  height: calc(92 * var(--u));
+  margin-top: calc(16 * var(--u));
+  border-radius: 50%;
+  background: var(--ink);
+}
+.maneki-tap img { width: 64%; }
+/* the waves of the reading */
+.maneki-tap::before,
+.maneki-tap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: calc(3 * var(--u)) solid #fff;
+  border-radius: 50%;
+  opacity: 0;
+}
+.maneki-piece-hint { margin-top: calc(12 * var(--u)); font-weight: 600; font-size: calc(14 * var(--u)); text-wrap: balance; }
+.maneki-qr { padding: calc(12 * var(--u)); border-radius: calc(12 * var(--u)); background: #fff; color: var(--ink); }
+.maneki-qr svg { display: block; width: calc(128 * var(--u)); height: calc(128 * var(--u)); }
+.maneki-piece > .maneki-qr { margin-top: calc(12 * var(--u)); }
+.maneki-piece-foot { margin-top: calc(12 * var(--u)); font-size: calc(12 * var(--u)); }
+
+.maneki-phone {
+  position: absolute;
+  right: 11%;
+  top: calc(40 * var(--u));
+  width: calc(258 * var(--u));
+  height: calc(524 * var(--u));
+  padding: calc(9 * var(--u));
+  border-radius: calc(40 * var(--u));
+  background: var(--ink);
+  box-shadow: 0 calc(18 * var(--u)) calc(36 * var(--u)) rgb(23 23 27 / 0.22);
+  transition: transform 520ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.maneki-screen { position: relative; height: 100%; overflow: hidden; border-radius: calc(32 * var(--u)); }
+
+.maneki-lock {
+  height: 100%;
+  padding-top: calc(72 * var(--u));
+  background: radial-gradient(circle at 50% 122%, #4a4a5c 0 48%, transparent 48.4%), #26262d;
+  color: #fff;
+  font-family: var(--font-headline);
+  font-size: calc(58 * var(--u));
+  font-weight: 600;
+  line-height: 1;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+/* the camera aimed at the code: the piece fills the view, between the bars of the camera */
+.maneki-camera { position: relative; display: grid; place-items: center; height: 100%; border-block: calc(56 * var(--u)) solid var(--ink); border-bottom-width: calc(104 * var(--u)); background: #d4442e padding-box; }
+.maneki-camera > .maneki-qr { position: relative; }
+.maneki-camera > .maneki-qr::after {
+  content: "";
+  position: absolute;
+  inset: calc(-14 * var(--u));
+  border: calc(4 * var(--u)) solid #fff;
+  border-radius: calc(18 * var(--u));
+  /* only the four corners of the frame show */
+  mask: linear-gradient(#000 0 0) 0 0, linear-gradient(#000 0 0) 100% 0, linear-gradient(#000 0 0) 0 100%, linear-gradient(#000 0 0) 100% 100%;
+  mask-size: 30% 30%;
+  mask-repeat: no-repeat;
+}
+.maneki-camera::after { content: ""; position: absolute; left: 50%; bottom: calc(-80 * var(--u)); width: calc(48 * var(--u)); height: calc(48 * var(--u)); margin-left: calc(-24 * var(--u)); border: calc(4 * var(--u)) solid #fff; border-radius: 50%; }
+
+.maneki-app { display: flex; flex-direction: column; height: 100%; padding: calc(20 * var(--u)) calc(18 * var(--u)); background: #fff; }
+.maneki-app-bar { display: flex; align-items: center; gap: calc(10 * var(--u)); font-size: calc(13 * var(--u)); color: #55555e; }
+.maneki-app-title { overflow-wrap: anywhere; font-family: var(--font-headline); font-size: calc(20 * var(--u)); font-weight: 700; line-height: 1.2; }
+.maneki-app-bar + .maneki-app-title { margin-top: calc(26 * var(--u)); }
+.maneki-stars { display: flex; justify-content: space-between; margin-top: calc(18 * var(--u)); color: #8b6100; }
+.maneki-field { height: calc(130 * var(--u)); margin-top: calc(22 * var(--u)); padding: calc(12 * var(--u)); border: 1px solid #8a8a93; border-radius: calc(12 * var(--u)); color: #63636c; }
+.maneki-publish { align-self: flex-end; margin-top: calc(16 * var(--u)); padding: calc(10 * var(--u)) calc(20 * var(--u)); border-radius: 999px; background: var(--ink); color: #fff; font-weight: 600; }
+
+.maneki-avatar { display: grid; place-items: center; flex: none; width: calc(36 * var(--u)); height: calc(36 * var(--u)); border-radius: 50%; background: var(--shop); color: var(--light); font-family: var(--font-headline); font-size: calc(13 * var(--u)); font-weight: 700; }
+.maneki-links { align-items: stretch; gap: calc(8 * var(--u)); padding-top: calc(78 * var(--u)); background: linear-gradient(var(--shop) calc(112 * var(--u)), var(--light) 0); text-align: center; }
+.maneki-links .maneki-avatar { align-self: center; width: calc(66 * var(--u)); height: calc(66 * var(--u)); box-shadow: 0 0 0 calc(5 * var(--u)) var(--light); font-size: calc(20 * var(--u)); }
+.maneki-links .maneki-app-title { margin-block: calc(4 * var(--u)) calc(6 * var(--u)); font-size: calc(18 * var(--u)); }
+.maneki-link { padding-block: calc(9 * var(--u)); border: 1px solid #e4e2dc; border-radius: calc(10 * var(--u)); background: #fff; font-weight: 600; }
+.maneki-link[data-main] { border-color: var(--shop); background: var(--shop); color: #fff; }
+.maneki-app-foot { margin-top: auto; font-size: calc(11 * var(--u)); color: #56536a; }
+
+.maneki-chat { background: #efece4; color: var(--ink); }
+.maneki-chat .maneki-app-bar { margin: calc(-20 * var(--u)) calc(-18 * var(--u)) 0; padding: calc(18 * var(--u)) calc(16 * var(--u)) calc(12 * var(--u)); background: #fff; color: var(--ink); font-size: calc(15 * var(--u)); font-weight: 600; }
+.maneki-message { display: flex; align-items: center; justify-content: space-between; gap: calc(8 * var(--u)); margin-top: auto; padding: calc(12 * var(--u)) calc(14 * var(--u)); border-radius: calc(20 * var(--u)); background: #fff; }
+
+/* The reading: the phone comes to the piece, and the destination opens. */
+.maneki-stage[data-phase="reading"][data-channel="nfc"] .maneki-phone { transform: translate(calc(439 * var(--u) - 76cqw), calc(-14 * var(--u))) rotate(-7deg); }
+.maneki-stage[data-phase="reading"][data-channel="qr"] .maneki-phone { transform: translate(-16%, calc(18 * var(--u))); }
+.maneki-stage[data-phase="reading"][data-channel="nfc"] .maneki-tap::before { animation: maneki-wave 700ms 260ms ease-out; }
+.maneki-stage[data-phase="reading"][data-channel="nfc"] .maneki-tap::after { animation: maneki-wave 700ms 420ms ease-out; }
+.maneki-lock, .maneki-camera { animation: maneki-wake 240ms ease-out; }
+.maneki-app { animation: maneki-open 320ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.maneki-camera > .maneki-qr { animation: maneki-aim 900ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+
+@keyframes maneki-wave {
+  from { transform: scale(1); opacity: 0.9; }
+  to { transform: scale(2.6); opacity: 0; }
+}
+@keyframes maneki-wake {
+  from { opacity: 0; }
+}
+@keyframes maneki-open {
+  from { transform: translateY(6%); opacity: 0; }
+}
+@keyframes maneki-aim {
+  from { transform: scale(0.7) translateY(14%); }
+}
+
+/* pauses the loop, in the free corner of the counter */
+.maneki-pause { position: absolute; right: 10px; bottom: 10px; color: var(--ink); }
+.maneki-pause:hover { background: rgb(23 23 27 / 0.1); color: var(--ink); }
+.maneki-pause:focus-visible { outline: 3px solid var(--ink); outline-offset: -3px; }
+
+/* On a phone screen the stage is as wide as the first screen. The piece and the phone stand side by
+   side, and what they say is larger for their size. */
+@media (max-width: 559px) {
+  .maneki-stage { aspect-ratio: 366 / 430; margin-inline: calc(12px - var(--site-gutter)); border-radius: 24px; }
+  .maneki-piece { --u: 0.18cqw; left: 2.2cqw; }
+  .maneki-piece-hint { font-size: calc(17 * var(--u)); }
+  .maneki-piece-foot { display: none; }
+  .maneki-phone { --u: 0.2cqw; top: 12cqw; right: 2.2cqw; width: calc(232 * var(--u)); height: calc(450 * var(--u)); }
+  .maneki-stage[data-phase="reading"][data-channel="nfc"] .maneki-phone { transform: translate(-22cqw, 0) rotate(-6deg); }
+}
+
+/* with reduced motion the loop does not run: only the opened screen changes, at once */
+@media (prefers-reduced-motion: reduce) {
+  .maneki-app { animation: none; }
+}
+
+/* ---- The panel of the business ----
+   Two phones with the home screen of the product, at its real size. Below 760 px there is room for
+   one phone, so the two parts of the screen join in it. */
+.maneki-panel {
+  --ink: #f4f3ef;
+  --soft: rgb(244 243 239 / 0.62);
+  --line: rgb(137 212 240 / 0.14);
+  --frame: 0 0 0 1px rgb(137 212 240 / 0.18), 0 0 0 7px #05040a, 0 0 0 8px rgb(255 255 255 / 0.07);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.5;
+}
+/* the 256px isotype of the first screen, at the size of the product. Its margins are the empty space around the head */
+.maneki-panel-cat { position: relative; flex: none; width: 56px; aspect-ratio: 1; margin: -5px -9px -6px; cursor: pointer; }
+.maneki-panel-cat > img { width: 100%; }
+.maneki-panel-cat > div { position: absolute; left: -15.625%; top: -12.5%; width: 131.25%; height: 112.5%; opacity: 0; }
+.maneki-panel-cat[data-ready] > div { opacity: 1; }
+.maneki-panel-cat[data-ready] > img { visibility: hidden; }
+.maneki-panel-card { margin-inline: 16px; padding: 16px; border-radius: 18px; background: rgb(137 212 240 / 0.05); box-shadow: inset 0 0 0 1px var(--line); }
+.maneki-panel-tabs {
+  position: absolute;
+  inset: auto 12px 12px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  place-items: center;
+  height: 68px;
+  border-radius: 24px;
+  background: linear-gradient(rgb(137 212 240 / 0.09) 0 0), rgb(14 11 30 / 0.74);
+  backdrop-filter: blur(30px);
+  box-shadow: inset 0 0 0 1px rgb(137 212 240 / 0.22);
+  color: var(--soft);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.maneki-panel-tabs > span { display: grid; place-items: center; place-content: center; gap: 4px; width: calc(100% - 8px); height: 52px; border-radius: 16px; }
+.maneki-panel-tabs > [data-current] { background: rgb(244 243 239 / 0.09); color: var(--ink); }
+.maneki-panel-tabs > img { width: 58px; height: 58px; max-width: none; margin-top: -26px; padding: 12px; border-radius: 20px; background: #d4442e; }
+
+@media (max-width: 759px) {
+  /* as wide as the first screen, like the stage of the demo */
+  .maneki-panel { position: relative; overflow: hidden; margin-inline: calc(20px - var(--site-gutter)); padding-bottom: 106px; border-radius: 40px; background: #0e0b1e; box-shadow: var(--frame); }
+}
+@media (min-width: 760px) {
+  .maneki-panel { display: grid; grid-template-columns: repeat(2, minmax(0, 318px)); gap: clamp(32px, 3.4vw, 48px); padding: 8px; }
+  .maneki-panel > div { position: relative; overflow: hidden; aspect-ratio: 9 / 20; border-radius: 40px; background: #0e0b1e; box-shadow: var(--frame); }
+}

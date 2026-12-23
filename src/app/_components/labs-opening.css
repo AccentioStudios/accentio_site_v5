@@ -1,0 +1,31 @@
+/* The art of a card grows into the first screen of its page: the window, the art and the words are
+   parts of their own. Each page names its parts. */
+
+/* On the home page, only the card that opens has the names: the wheel repeats its products. */
+.sb-lab[data-opening] .sb-lab-art { view-transition-name: lab-window; }
+.sb-lab[data-opening] .sb-lab-logo { view-transition-name: lab-art; }
+
+::view-transition { pointer-events: none; }
+::view-transition-group(lab-window),
+::view-transition-group(lab-art) {
+  animation-duration: 620ms;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+/* the window is the same plain colour on both sides, so it stretches: the pattern of the page is soft enough to
+   stretch with it */
+::view-transition-old(lab-window),
+::view-transition-new(lab-window) {
+  height: 100%;
+}
+/* without a card to close into, the window leaves with the rest of the page */
+::view-transition-old(lab-window):only-child { animation-duration: 250ms; }
+/* the art moves on its own: the pose it had goes away at once, so there are never two of them */
+::view-transition-old(lab-art) { animation-duration: 90ms; mix-blend-mode: normal; }
+::view-transition-new(lab-art) { animation: none; mix-blend-mode: normal; }
+/* the words of the first screen arrive when the window is almost open */
+::view-transition-new(lab-words) {
+  animation: lab-words-in 380ms 240ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+@keyframes lab-words-in {
+  from { opacity: 0; transform: translateY(12px); }
+}

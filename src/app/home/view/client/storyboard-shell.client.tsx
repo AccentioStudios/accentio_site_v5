@@ -129,7 +129,7 @@ export function StoryboardShell({ nav, dotLabels, lang, children }: StoryboardSh
           // storyboard.css isolates it, so the layers that dim the scene (z-1) paint
           // over the canvas (z0). The contact fields still frost the canvas with
           // backdrop-filter. Cockpit and header use z≥30.
-          style={{ position: "relative", height: "100dvh", overflowY: "auto", background: "transparent", scrollSnapType: "none", scrollBehavior: "smooth" }}
+          style={{ position: "relative", height: "100dvh", overflowY: "auto", background: "transparent", scrollSnapType: "none" }}
         >
           {children}
         </div>

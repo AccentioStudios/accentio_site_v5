@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, useSyncExternalStore, type FormEvent } from "react";
 import { Button } from "@/excelsior";
-import type { HomeCopy } from "@/feature/core/home/domain/entity/home.entity";
+import type { ContactTopic, HomeCopy } from "@/feature/core/home/domain/entity/home.entity";
 
 /** Mail apps drop long mailto links (Windows cuts them near 2,000 characters). */
 const MESSAGE_MAX = 900;
@@ -10,9 +10,21 @@ const MESSAGE_MAX = 900;
 /**
  * Contact form. The site has no message endpoint, so submitting opens the
  * visitor's mail app with the message written, and then a hint says what to do next.
+ * From the page of a product it starts with that product as the topic.
  */
-export function ContactForm({ email, topics, copy }: { email: string; topics: string[]; copy: HomeCopy["contact"] }) {
+export function ContactForm({
+  email,
+  topics,
+  products,
+  copy,
+}: {
+  email: string;
+  topics: ContactTopic[];
+  products: string[];
+  copy: HomeCopy["contact"];
+}) {
   const [opened, setOpened] = useState(false);
+  const product = useProductOfLink(products);
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -40,12 +52,16 @@ export function ContactForm({ email, topics, copy }: { email: string; topics: st
       </div>
       <fieldset className="sb-topic">
         <legend>{copy.topicLabel} {copy.optional}</legend>
-        {topics.map((option) => (
-          <label key={option} className="sb-topic-option">
-            <input type="radio" name="topic" value={option} />
-            {option}
-          </label>
-        ))}
+        {topics.map(({ label, products: isProducts }) => {
+          const chosen = isProducts ? product : null;
+          const option = chosen ? `${label} (${chosen})` : label;
+          return (
+            <label key={option} className="sb-topic-option">
+              <input type="radio" name="topic" value={option} defaultChecked={!!chosen} />
+              {option}
+            </label>
+          );
+        })}
       </fieldset>
       <div className="sb-field sb-form-wide">
         <label htmlFor="contact-message">{copy.messageLabel}</label>
@@ -59,5 +75,16 @@ export function ContactForm({ email, topics, copy }: { email: string; topics: st
         <p role="status" className="sb-small">{opened && copy.openedHint}</p>
       </div>
     </form>
+  );
+}
+
+const subscribeToNothing = () => () => {};
+
+/** The product of `/es?product=Maneki#contact`, only if it is one of ours. Null while the server renders. */
+function useProductOfLink(products: string[]): string | null {
+  return useSyncExternalStore(
+    subscribeToNothing,
+    () => products.find((name) => name === new URLSearchParams(window.location.search).get("product")) ?? null,
+    () => null,
   );
 }
