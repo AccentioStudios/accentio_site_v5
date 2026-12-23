@@ -54,15 +54,15 @@ export const SKY_LIGHTS: SkyLight[] = [
   { kind: "galaxy", at: 5.25, wide: { x: -0.7, y: -0.42, size: 0.34 }, phone: { x: -0.34, y: 0.12, size: 0.2 }, flat: 0.35, tilt: 0.35, colors: [GOLD, VIOLET], seed: 0.9 },
   { kind: "galaxy", at: 5.25, wide: { x: 0.6, y: -0.58, size: 0.2 }, phone: { x: 0.33, y: -0.22, size: 0.13 }, flat: 0.16, tilt: -0.5, colors: [SKY, VIOLET], seed: 0.66 },
   // S7, research: a light for each question and the big one for the closing
-  { kind: "nebula", at: 6.05, wide: { x: -0.35, y: -0.7, size: 0.6 }, phone: { x: 0.05, y: -0.82, size: 0.36 }, flat: 0.85, tilt: 0, colors: [TEAL, INDIGO], seed: 0.03 },
-  { kind: "flare", at: 6.27, wide: { x: 0.72, y: 0.6, size: 0.55 }, phone: { x: 0.34, y: -0.78, size: 0.34 }, flat: 1, tilt: 0, colors: [SKY, PURPLE], seed: 0.8 },
-  { kind: "galaxy", at: 6.5, wide: { x: -0.62, y: 0.62, size: 0.36 }, phone: { x: -0.2, y: -0.76, size: 0.23 }, flat: 0.6, tilt: -0.3, colors: [VIOLET, SKY], seed: 0.82 },
+  { kind: "nebula", at: 6.05, wide: { x: -0.35, y: -0.7, size: 0.6 }, phone: { x: 0.32, y: -0.9, size: 0.36 }, flat: 0.85, tilt: 0, colors: [TEAL, INDIGO], seed: 0.03 },
+  { kind: "flare", at: 6.27, wide: { x: 0.72, y: 0.6, size: 0.55 }, phone: { x: 0.38, y: -0.9, size: 0.34 }, flat: 1, tilt: 0, colors: [SKY, PURPLE], seed: 0.8 },
+  { kind: "galaxy", at: 6.5, wide: { x: -0.62, y: 0.62, size: 0.36 }, phone: { x: -0.2, y: -0.82, size: 0.23 }, flat: 0.6, tilt: -0.3, colors: [VIOLET, SKY], seed: 0.82 },
   { kind: "nebula", at: 6.74, wide: { x: 0.2, y: 0.25, size: 1.1 }, phone: { x: 0.08, y: 0.25, size: 0.7 }, flat: 0.8, tilt: 0.1, colors: [RED, BLUE], seed: 0.26 },
   // S8, labs, and S9, allies: nothing behind the cards and the list
   // S10, testimonial
   { kind: "galaxy", at: 9.25, wide: { x: 0.4, y: 0.78, size: 0.32 }, phone: { x: 0.2, y: 0.7, size: 0.2 }, flat: 0.45, tilt: 0.5, colors: [SKY, VIOLET], seed: 0.1 },
   // S11, crew
-  { kind: "flare", at: 10, wide: { x: 0.62, y: 0.58, size: 0.45 }, phone: { x: 0.38, y: 0.35, size: 0.24 }, flat: 1, tilt: 0, colors: [GOLD, VIOLET], seed: 0.65 },
+  { kind: "flare", at: 10, wide: { x: 0.62, y: 0.58, size: 0.45 }, phone: { x: 0.42, y: 0.25, size: 0.24 }, flat: 1, tilt: 0, colors: [GOLD, VIOLET], seed: 0.65 },
   // S13, landing: the Milky Way rises behind the planet, from S12 on
   { kind: "milkyWay", at: 12, wide: { x: 0.75, y: 0.5, size: 1.3 }, phone: { x: 0.31, y: 0.5, size: 0.83 }, flat: 0.42, tilt: 1, colors: [INDIGO, ROSE], seed: 0.25 },
 ];

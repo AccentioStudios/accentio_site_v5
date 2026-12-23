@@ -66,6 +66,9 @@ El editor del vuelo trabaja con el de la ventana abierta. Para editar el del tel
 la ventana más alta que ancha. Su botón `copy` copia los dos vuelos, y se pegan encima de
 esos cuatro bloques.
 
+Cada idioma parte los títulos en otro sitio. Si mueves el cohete, la cámara o una luz, mira
+la toma en español, inglés y portugués.
+
 ### Cielo
 
 `three/sky.tsx` dibuja todo lo lejano: las estrellas, unos destellos pequeños que aparecen
