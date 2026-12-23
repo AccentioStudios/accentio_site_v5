@@ -23,6 +23,10 @@
  * the origin (from /debug/rocket). The consts below are the pristine source you
  * paste back into (the tuner's `copy` emits every track); the dev tuner edits
  * runtime copies so changes play back live with the scroll.
+ *
+ * There are TWO flights: the one of a wide screen (TRACKS + CAM_TRACK) and the one of a
+ * screen taller than wide (PHONE_TRACKS + PHONE_CAM_TRACK). Everything below reads and
+ * edits the one of the screen in use, so a narrow window authors the phone's.
  */
 
 export const SLIDE_COUNT = 13;
@@ -153,10 +157,12 @@ export function listChannels(): ChannelInfo[] {
 
 /* ============================ PRISTINE TRACKS ============================= */
 
+export type Tracks = Record<string, { pos: PosKfSeed[]; rot: RotKfSeed[] }>;
+
 /** Pose channels' pristine property tracks (authored in the dev tuner —
  * `copy` emits this literal; paste it back here to persist a session). Tracks
  * are independent: rocket rot has keys pos doesn't (and vice versa). */
-export const TRACKS: Record<string, { pos: PosKfSeed[]; rot: RotKfSeed[] }> = {
+export const TRACKS: Tracks = {
   rocket: {
     pos: [
       { t: 0, pos: [1.07, 0.35, -1.91], scale: 0.05 },
@@ -249,39 +255,187 @@ export const CAM_TRACK: CamKfSeed[] = [
   { t: 11.92, pos: [-33.88, 6.46, 50.09], look: [-35.37, 3.81, 47.99] },
 ];
 
+/** The same flight for a screen taller than wide: a phone, or a tablet held upright. The bodies
+ * stay where they are. The camera and the rocket have keys of their own, so that each shot fits
+ * the narrow screen and leaves its text clear. From 3.95 to 5.51 both flights are one, because
+ * S5 and S6 draw around the rocket. */
+export const PHONE_TRACKS: Tracks = {
+  ...TRACKS,
+  rocket: {
+    pos: [
+      { t: 0, pos: [1.115, 0.386, -1.732], scale: 0.05 },
+      { t: 0.1, pos: [1.136, 0.441, -1.775], scale: 0.05 },
+      { t: 0.25, pos: [0.143, 1.189, -1.766], scale: 0.05 },
+      { t: 0.5, pos: [0.067, 2.306, -2.375], scale: 0.05 },
+      { t: 0.75, pos: [0.950, 1.898, -1.391], scale: 0.05 },
+      { t: 1, pos: [0.965, 1.403, -0.070], scale: 0.05 },
+      { t: 1.25, pos: [-5.181, 5.475, -3.635], scale: 0.05 },
+      { t: 1.45, pos: [-8.770, 5.731, -3.440], scale: 0.05 },
+      { t: 1.7, pos: [-8.197, 2.873, -5.024], scale: 0.05 },
+      { t: 1.96, pos: [-10.362, 2.770, -9.226], scale: 0.05 },
+      { t: 2.2, pos: [-11.904, 4.403, -8.102], scale: 0.05 },
+      { t: 2.4, pos: [-14.055, 3.591, -8.105], scale: 0.05 },
+      { t: 2.6, pos: [-12.394, 1.446, -11.046], scale: 0.05 },
+      { t: 2.75, pos: [-11.858, 2.744, -10.672], scale: 0.05 },
+      { t: 3.01, pos: [-13.721, 2.997, -8.509], scale: 0.05 },
+      { t: 3.12, pos: [-13.651, 2.516, -6.379], scale: 0.05 },
+      { t: 3.25, pos: [-13.538, 1.711, -3.144], scale: 0.05 },
+      { t: 3.42, pos: [-14.300, 0.816, -1.599], scale: 0.05 },
+      { t: 3.6, pos: [-14.589, 2.007, -0.657], scale: 0.05 },
+      { t: 3.85, pos: [-16.415, 4.089, 2.090], scale: 0.05 },
+      { t: 3.95, pos: [-17.011, 4.238, 3.192], scale: 0.05 },
+      { t: 4.45, pos: [-20.086, 5.007, 8.866], scale: 0.05 },
+      { t: 4.95, pos: [-23.273, 5.800, 14.762], scale: 0.05 },
+      { t: 5.4, pos: [-26.190, 6.518, 20.196], scale: 0.05 },
+      { t: 5.51, pos: [-26.904, 6.692, 21.536], scale: 0.05 },
+      { t: 5.56, pos: [-27.229, 6.770, 22.146], scale: 0.05 },
+      { t: 5.72, pos: [-28.392, 6.816, 22.937], scale: 0.05 },
+      { t: 5.9, pos: [-28.478, 5.117, 24.473], scale: 0.05 },
+      { t: 6.05, pos: [-30.026, 4.404, 27.000], scale: 0.05 },
+      { t: 6.1, pos: [-29.429, 4.499, 28.129], scale: 0.05 },
+      { t: 6.17, pos: [-31.331, 4.587, 29.141], scale: 0.05 },
+      { t: 6.24, pos: [-32.719, 4.137, 29.882], scale: 0.05 },
+      { t: 6.29, pos: [-32.922, 4.157, 30.705], scale: 0.05 },
+      { t: 6.33, pos: [-33.310, 4.676, 32.510], scale: 0.05 },
+      { t: 6.4, pos: [-32.780, 4.848, 32.070], scale: 0.05 },
+      { t: 6.47, pos: [-33.154, 4.889, 31.235], scale: 0.05 },
+      { t: 6.52, pos: [-33.547, 5.116, 31.577], scale: 0.05 },
+      { t: 6.57, pos: [-33.004, 5.627, 32.703], scale: 0.05 },
+      { t: 6.61, pos: [-33.293, 5.763, 36.380], scale: 0.05 },
+      { t: 6.65, pos: [-36.176, 7.315, 37.664], scale: 0.05 },
+      { t: 6.74, pos: [-37.028, 10.232, 38.882], scale: 0.05 },
+      { t: 7, pos: [-36.061, 10.724, 46.441], scale: 0.05 },
+      { t: 7.25, pos: [-35.157, 8.029, 48.831], scale: 0.05 },
+      { t: 7.8, pos: [-37.209, 4.549, 47.361], scale: 0.05 },
+      { t: 8.6, pos: [-34.335, 4.352, 49.440], scale: 0.05 },
+      { t: 8.75, pos: [-34.042, 4.771, 48.598], scale: 0.05 },
+      { t: 8.9, pos: [-33.671, 5.179, 47.695], scale: 0.05 },
+      { t: 9.35, pos: [-33.413, 3.174, 45.065], scale: 0.05 },
+      { t: 9.8, pos: [-34.736, 2.980, 45.144], scale: 0.05 },
+      { t: 10, pos: [-35.593, 3.263, 45.278], scale: 0.05 },
+      { t: 11, pos: [-35.755, 3.158, 45.250], scale: 0.05 },
+      { t: 12, pos: [-35.003, 4.162, 47.641], scale: 0.05 },
+    ],
+    rot: [
+      { t: 0, rot: [2.800, -0.417, 2.728] },
+      { t: 0.1, rot: [2.849, -0.289, 2.768] },
+      { t: 1, rot: [-2.957, 0.173, 2.438] },
+      { t: 1.7, rot: [2.094, -0.318, 3.134] },
+      { t: 1.96, rot: [1.416, -0.442, 1.368] },
+      { t: 2.75, rot: [2.195, -0.851, 1.124] },
+      { t: 3.01, rot: [2.258, -0.972, 0.951] },
+      { t: 3.3, rot: [2.565, -0.278, 0.734] },
+      { t: 3.85, rot: [2.048, -0.854, 0.523] },
+      { t: 5.56, rot: [1.870, -0.611, -0.125] },
+      { t: 5.92, rot: [1.869, -0.346, 0.104] },
+      { t: 6.05, rot: [1.685, -0.459, -0.038] },
+      { t: 6.11, rot: [2.107, -0.239, 1.143] },
+      { t: 6.19, rot: [2.276, -0.127, 1.471] },
+      { t: 6.27, rot: [1.419, -0.657, -0.549] },
+      { t: 6.34, rot: [0.964, 0.102, -1.750] },
+      { t: 6.42, rot: [1.371, 0.251, -2.307] },
+      { t: 6.5, rot: [1.677, -0.463, -0.860] },
+      { t: 6.57, rot: [1.230, -0.088, -1.794] },
+      { t: 6.65, rot: [0.835, 0.785, -2.056] },
+      { t: 6.74, rot: [1.067, -0.692, -0.511] },
+      { t: 7, rot: [0.380, -0.688, -0.614] },
+      { t: 7.25, rot: [0.792, -0.728, -0.215] },
+      { t: 8.6, rot: [1.647, 0.588, -2.559] },
+      { t: 8.9, rot: [1.624, 0.592, -2.546] },
+      { t: 9.5, rot: [-2.592, 0.359, 2.022] },
+      { t: 10, rot: [-3.046, 0.632, 2.260] },
+      { t: 11, rot: [-3.135, 0.703, 2.325] },
+      { t: 12, rot: [-2.936, 0.530, 2.304] },
+    ],
+  },
+};
+
+export const PHONE_CAM_TRACK: CamKfSeed[] = [
+  { t: 0, pos: [4.72, 1.42, -2.29], look: [0.76, 0.76, -1.03] },
+  { t: 0.5, pos: [5.73, 1.80, 0.28], look: [2.48, 1.35, -0.73] },
+  { t: 1, pos: [5.72, 1.24, 4.80], look: [2.61, 0.62, 2.09] },
+  { t: 1.26, pos: [-0.93, 2.84, 1.69], look: [-3.73, 2.47, -1.02] },
+  { t: 1.5, pos: [-2.38, 3.15, -1.04], look: [-4.37, 2.77, -2.40] },
+  { t: 1.75, pos: [-1.92, 4.20, -8.19], look: [-2.89, 3.81, -7.96] },
+  { t: 1.96, pos: [-10.15, 3.83, -14.66], look: [-10.12, 3.14, -13.24] },
+  { t: 2.25, pos: [-12.62, 6.10, -12.89], look: [-11.57, 4.04, -10.16] },
+  { t: 2.58, pos: [-13.05, 6.27, -11.86], look: [-11.25, 2.67, -8.21] },
+  { t: 3.01, pos: [-15.28, 5.59, -9.64], look: [-12.94, 2.84, -7.94] },
+  { t: 3.283, pos: [-14.66, 4.28, -4.31], look: [-13.37, 3.06, -3.91] },
+  { t: 3.9495, pos: [-17.53, 5.21, 4.84], look: [-17.01, 4.27, 3.17] },
+  { t: 4.5809, pos: [-20.99, 6.76, 10.75], look: [-20.94, 5.20, 10.44] },
+  { t: 4.8685, pos: [-22.77, 7.39, 14.05], look: [-22.76, 5.66, 13.89] },
+  { t: 5.1912, pos: [-24.77, 8.02, 17.92], look: [-24.77, 6.18, 17.72] },
+  { t: 5.5069, pos: [-26.88, 8.55, 21.68], look: [-26.89, 6.68, 21.63] },
+  { t: 5.7735, pos: [-28.61, 9.06, 24.90], look: [-28.63, 7.10, 24.79] },
+  { t: 6.2576, pos: [-31.60, 9.35, 31.05], look: [-31.70, 7.81, 30.77] },
+  { t: 6.3769, pos: [-32.39, 9.60, 32.34], look: [-32.46, 8.00, 32.19] },
+  { t: 6.5663, pos: [-33.28, 9.56, 35.11], look: [-33.61, 8.23, 34.51] },
+  { t: 6.8329, pos: [-40.00, 15.05, 40.32], look: [-39.10, 12.82, 40.94] },
+  { t: 7, pos: [-39.40, 14.85, 41.92], look: [-37.84, 12.26, 43.34] },
+  { t: 7.3, pos: [-38.57, 10.71, 43.55], look: [-36.84, 8.22, 44.98] },
+  { t: 7.6676, pos: [-37.29, 8.73, 46.81], look: [-36.46, 6.87, 46.77] },
+  { t: 7.93, pos: [-33.27, 6.42, 49.70], look: [-34.49, 4.38, 48.11] },
+  { t: 9.18, pos: [-33.27, 6.42, 49.70], look: [-34.49, 4.38, 48.11] },
+  { t: 9.35, pos: [-33.27, 6.42, 49.70], look: [-34.49, 4.38, 48.11] },
+  { t: 9.65, pos: [-33.27, 6.42, 49.70], look: [-34.49, 4.38, 48.11] },
+  { t: 11, pos: [-33.55, 6.18, 49.68], look: [-34.93, 3.78, 47.80] },
+  { t: 12, pos: [-32.85, 6.93, 51.66], look: [-34.34, 4.28, 49.56] },
+  { t: 12.25, pos: [-32.76, 7.94, 52.39], look: [-34.25, 5.29, 50.29] },
+];
+
 /* ============================== LIVE TRACKS =============================== */
+
+/** The runtime copy of a flight: what the scroll plays and the tuner edits. */
+export interface Flight {
+  pos: Record<string, PosKf[]>;
+  rot: Record<string, RotKf[]>;
+  cam: CamKf[];
+}
 
 let nextId = 1;
 const byT = (a: { t: number }, b: { t: number }) => a.t - b.t;
-
-const posTracks: Record<string, PosKf[]> = {};
-const rotTracks: Record<string, RotKf[]> = {};
 
 const interpOf = (k: KfInterp): KfInterp => ({
   ...(k.interp ? { interp: k.interp } : {}),
   ...(k.bez ? { bez: [...k.bez] as Bez } : {}),
 });
 
-function seedChannel(ch: string): void {
-  const seed = TRACKS[ch];
+function seedChannel(flight: Flight, tracks: Tracks, ch: string): void {
+  const seed = tracks[ch];
   const base = getBodyDef(ch)?.base;
   const posSeed: PosKfSeed[] = seed?.pos ?? (base ? [{ t: 0, pos: base.pos, scale: base.scale }] : []);
   const rotSeed: RotKfSeed[] = seed?.rot ?? (base ? [{ t: 0, rot: base.rot }] : []);
-  posTracks[ch] = posSeed.map((k) => ({ id: nextId++, t: k.t, pos: v3(k.pos), scale: k.scale, ...interpOf(k) }));
-  rotTracks[ch] = rotSeed.map((k) => ({ id: nextId++, t: k.t, rot: v3(k.rot), ...interpOf(k) }));
+  flight.pos[ch] = posSeed.map((k) => ({ id: nextId++, t: k.t, pos: v3(k.pos), scale: k.scale, ...interpOf(k) }));
+  flight.rot[ch] = rotSeed.map((k) => ({ id: nextId++, t: k.t, rot: v3(k.rot), ...interpOf(k) }));
 }
-seedChannel(ROCKET_CH);
-for (const def of ALL_BODY_DEFS()) seedChannel(def.id);
 
-let camTrack: CamKf[] = CAM_TRACK.map((k) => ({ id: nextId++, t: k.t, pos: v3(k.pos), look: v3(k.look), ...interpOf(k) }));
-if (camTrack.length === 0) camTrack = [{ id: nextId++, t: 0, pos: [0, 0.6, 6], look: [0, 0, 0] }];
+function seedFlight(tracks: Tracks, camTrack: CamKfSeed[]): Flight {
+  const flight: Flight = {
+    pos: {},
+    rot: {},
+    cam: camTrack.map((k) => ({ id: nextId++, t: k.t, pos: v3(k.pos), look: v3(k.look), ...interpOf(k) })),
+  };
+  if (flight.cam.length === 0) flight.cam = [{ id: nextId++, t: 0, pos: [0, 0.6, 6], look: [0, 0, 0] }];
+  seedChannel(flight, tracks, ROCKET_CH);
+  for (const def of ALL_BODY_DEFS()) seedChannel(flight, tracks, def.id);
+  return flight;
+}
+
+export const wideFlight = seedFlight(TRACKS, CAM_TRACK);
+export const phoneFlight = seedFlight(PHONE_TRACKS, PHONE_CAM_TRACK);
+
+const tallerThanWide = typeof window === "undefined" ? null : window.matchMedia("(max-aspect-ratio: 1/1)");
+
+/** The flight of the screen in use. It asks on every call, so turning a tablet changes it. */
+const live = (): Flight => (tallerThanWide?.matches ? phoneFlight : wideFlight);
 
 /** A body registered after module init (future dynamic registries) gets base
  * tracks on first access. */
 function ensureChannel(ch: string): boolean {
-  if (posTracks[ch]) return true;
+  if (live().pos[ch]) return true;
   if (!getBodyDef(ch)) return false;
-  seedChannel(ch);
+  seedChannel(live(), {}, ch);
   return true;
 }
 
@@ -292,15 +446,15 @@ export function isCamChannel(ch: string): boolean {
 /* ------------------------------ track reads ------------------------------ */
 
 export function getPosTrack(ch: string): PosKf[] {
-  return ensureChannel(ch) ? posTracks[ch] : [];
+  return ensureChannel(ch) ? live().pos[ch] : [];
 }
 
 export function getRotTrack(ch: string): RotKf[] {
-  return ensureChannel(ch) ? rotTracks[ch] : [];
+  return ensureChannel(ch) ? live().rot[ch] : [];
 }
 
 export function getCamTrack(): CamKf[] {
-  return camTrack;
+  return live().cam;
 }
 
 export function getPosKf(ch: string, id: number): PosKf | undefined {
@@ -312,11 +466,11 @@ export function getRotKf(ch: string, id: number): RotKf | undefined {
 }
 
 export function getCamKf(id: number): CamKf | undefined {
-  return camTrack.find((k) => k.id === id);
+  return live().cam.find((k) => k.id === id);
 }
 
 function trackOf(ch: string, prop: Prop): ({ id: number; t: number } & KfInterp)[] {
-  if (prop === "cam") return camTrack;
+  if (prop === "cam") return live().cam;
   return prop === "pos" ? getPosTrack(ch) : getRotTrack(ch);
 }
 
@@ -375,21 +529,21 @@ export function updatePosKf(ch: string, id: number, patch: Partial<PosKfSeed>): 
   const k = getPosKf(ch, id);
   if (!k) return;
   Object.assign(k, patch);
-  if (patch.t !== undefined) posTracks[ch].sort(byT);
+  if (patch.t !== undefined) live().pos[ch].sort(byT);
 }
 
 export function updateRotKf(ch: string, id: number, patch: Partial<RotKfSeed>): void {
   const k = getRotKf(ch, id);
   if (!k) return;
   Object.assign(k, patch);
-  if (patch.t !== undefined) rotTracks[ch].sort(byT);
+  if (patch.t !== undefined) live().rot[ch].sort(byT);
 }
 
 export function updateCamKf(id: number, patch: Partial<CamKfSeed>): void {
-  const k = camTrack.find((x) => x.id === id);
+  const k = getCamKf(id);
   if (!k) return;
   Object.assign(k, patch);
-  if (patch.t !== undefined) camTrack.sort(byT);
+  if (patch.t !== undefined) live().cam.sort(byT);
 }
 
 /** Two keys closer than this on one track render as ONE diamond and make the
@@ -413,8 +567,8 @@ export function addPosKf(ch: string, t: number): number {
   if (!ensureChannel(ch)) return -1;
   const v = samplePos(ch, t);
   const id = nextId++;
-  posTracks[ch].push({ id, t, pos: v.pos, scale: v.scale });
-  posTracks[ch].sort(byT);
+  live().pos[ch].push({ id, t, pos: v.pos, scale: v.scale });
+  live().pos[ch].sort(byT);
   return id;
 }
 
@@ -423,8 +577,8 @@ export function addRotKf(ch: string, t: number): number {
   if (!ensureChannel(ch)) return -1;
   const rot = sampleRot(ch, t);
   const id = nextId++;
-  rotTracks[ch].push({ id, t, rot });
-  rotTracks[ch].sort(byT);
+  live().rot[ch].push({ id, t, rot });
+  live().rot[ch].sort(byT);
   return id;
 }
 
@@ -438,8 +592,8 @@ export function addCamKf(t: number): number {
  * camera away from where the user free-roamed it). */
 export function addCamKfWith(t: number, v: CamPose): number {
   const id = nextId++;
-  camTrack.push({ id, t, pos: v3(v.pos), look: v3(v.look) });
-  camTrack.sort(byT);
+  live().cam.push({ id, t, pos: v3(v.pos), look: v3(v.look) });
+  live().cam.sort(byT);
   return id;
 }
 
@@ -610,7 +764,7 @@ export function evalRotSeg(ch: string, p: number): { a: Vec3; b: Vec3; f: number
 /** Camera shot at `p` — pos AND look are splined (the look point drives the
  * camera's rotation, so orientation smooths out too). (Scratch-backed.) */
 export function evalCam(p: number): { pos: Vec3; look: Vec3 } {
-  const seg = segmentOf(camTrack, p)!; // cam track is never empty (guarded at init)
+  const seg = segmentOf(live().cam, p)!; // cam track is never empty (guarded at init)
   outCam.pos[0] = evalScalar(seg, (k) => k.pos[0]);
   outCam.pos[1] = evalScalar(seg, (k) => k.pos[1]);
   outCam.pos[2] = evalScalar(seg, (k) => k.pos[2]);

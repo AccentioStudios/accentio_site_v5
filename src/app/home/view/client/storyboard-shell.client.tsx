@@ -59,7 +59,7 @@ export function StoryboardShell({ nav, dotLabels, lang, children }: StoryboardSh
           fixed 3D canvas (z0) and the scroller, so cards inside the scroller can
           backdrop-filter (frost) the canvas. Without it Chromium won't sample the
           canvas from inside the scroller's stacking context. */}
-      <div style={{ position: "relative", isolation: "isolate", height: "100vh", background: "#0E0B1E", fontFamily: "'Inter',sans-serif" }}>
+      <div style={{ position: "relative", isolation: "isolate", height: "100dvh", background: "#0E0B1E", fontFamily: "'Inter',sans-serif" }}>
         {/* ===== 3D SPACE SCENE (fixed background, z0) ===== */}
         <SpaceCanvas />
         <FlightTuner />
@@ -129,7 +129,7 @@ export function StoryboardShell({ nav, dotLabels, lang, children }: StoryboardSh
           // storyboard.css isolates it, so the layers that dim the scene (z-1) paint
           // over the canvas (z0). The contact fields still frost the canvas with
           // backdrop-filter. Cockpit and header use z≥30.
-          style={{ position: "relative", height: "100vh", overflowY: "auto", background: "transparent", scrollSnapType: "none", scrollBehavior: "smooth" }}
+          style={{ position: "relative", height: "100dvh", overflowY: "auto", background: "transparent", scrollSnapType: "none", scrollBehavior: "smooth" }}
         >
           {children}
         </div>

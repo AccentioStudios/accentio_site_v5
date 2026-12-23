@@ -202,15 +202,15 @@ Montserrat en negrita da peso a los titulares sobre una escena con movimiento. I
 
 ## Layout
 
-Cada sección ocupa al menos una pantalla (`min-height: 100vh`) y deja pasar la escena por un fondo transparente. El margen lateral es `clamp(24px, 7vw, 110px)`. Desde 1500px de pantalla el margen crece y el contenido queda centrado en 1280px, el ancho máximo de Excelsior. La escena 3D ocupa siempre toda la pantalla. La lista de los aliados se queda en 1080px. La sección del equipo usa una estructura de dos columnas (`.sb-split`): el título a la izquierda y el contenido a la derecha, con 560px como mínimo. Si la columna derecha no cabe, baja debajo del título.
+Cada sección ocupa al menos una pantalla (`min-height: 100dvh`) y deja pasar la escena por un fondo transparente. El margen lateral es `clamp(24px, 7vw, 110px)`. Desde 1500px de pantalla el margen crece y el contenido queda centrado en 1280px, el ancho máximo de Excelsior. La escena 3D ocupa siempre toda la pantalla. La lista de los aliados se queda en 1080px. La sección del equipo usa una estructura de dos columnas (`.sb-split`): el título a la izquierda y el contenido a la derecha, con 560px como mínimo. Si la columna derecha no cabe, baja debajo del título.
 
-El método (S6) dura 200vh y el testimonio (S10), 190vh. Su contenido se queda fijo en la pantalla mientras el scroll lo anima, y después la página sigue. Las demás secciones no fijan nada, y con menos de 500px de alto tampoco estas dos.
+El método (S6) dura 200dvh y el testimonio (S10), 190dvh. Su contenido se queda fijo en la pantalla mientras el scroll lo anima, y después la página sigue. Las demás secciones no fijan nada, y con menos de 500px de alto tampoco estas dos.
 
 Accentio Labs (S8) es la única sección con tarjetas. Van sobre una rueda sin fin, una cada 6 grados, con un radio de 11,5 veces el ancho de la tarjeta. La tarjeta usa `--lavender-bg` opaco, radio de 26px y mide entre 256px y 340px de ancho según el alto de la pantalla. El color lo pone la marca de cada producto.
 
 El espaciado sigue la escala de 4px de Excelsior, de 4px a 96px. Entre un titular y su párrafo van 16px.
 
-Excelsior define dos cortes: `rail` en 760px y `wide` en 1200px. Debajo de `rail`, las columnas pasan a una. El cohete ocupa el centro de la escena, y por eso tres secciones miran también la forma de la pantalla. La pregunta (S5) y la investigación (S7) van en una columna si es más alta que ancha, y ahí la pregunta pierde su ruta. El método (S6) baja sus pasos debajo del cohete si mide menos de 3:2. La cabecera conserva el logo, Contacto y el selector de idioma, y el resto de los enlaces queda en el pie.
+Excelsior define dos cortes: `rail` en 760px y `wide` en 1200px. Debajo de `rail`, las columnas pasan a una. El cohete ocupa el centro de la escena, y por eso tres secciones miran también la forma de la pantalla. La pregunta (S5) y la investigación (S7) van en una columna si es más alta que ancha, y ahí la pregunta pierde su ruta. En esa pantalla la cámara y el cohete siguen un vuelo propio. El método (S6) baja sus pasos debajo del cohete si mide menos de 3:2. La cabecera conserva el logo, Contacto y el selector de idioma, y el resto de los enlaces queda en el pie.
 
 El orden de capas va de la escena 3D al contenido, después el marco de la cabina y encima la cabecera, el selector de idioma y la navegación por puntos.
 

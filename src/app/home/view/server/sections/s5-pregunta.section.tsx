@@ -1,6 +1,6 @@
 import type { HomeCopy } from "@/feature/core/home/domain/entity/home.entity";
 
-/** From the end of the first line to the top of the second. One unit is 1vh. */
+/** From the end of the first line to the top of the second. One unit is 1dvh. */
 const ROUTE = "M 2 2 A 28 40 0 0 1 30 42";
 
 /** S5 · De la pregunta al producto — a headline in two lines, with the rocket flying between them. */

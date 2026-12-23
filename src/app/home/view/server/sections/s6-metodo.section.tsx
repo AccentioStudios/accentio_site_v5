@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import { AccentHeadline } from "../components/accent-headline";
 import type { HomeCopy, MethodStep } from "@/feature/core/home/domain/entity/home.entity";
 
-/** One lap around the rocket: from the left, behind it to the right, and back across the front. One unit is 1vh. */
+/** One lap around the rocket: from the left, behind it to the right, and back across the front. One unit is 1dvh. */
 const ORBIT = "M -32 0 A 32 11 0 1 1 32 0 A 32 11 0 1 1 -32 0";
 
 /** Where the probe meets each step, and how much of the scroll it takes to get there. */

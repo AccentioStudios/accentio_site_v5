@@ -9,9 +9,8 @@ import {
   SUN_ID,
   BODIES,
   channelForTarget,
-  getPosTrack,
-  getRotTrack,
-  getCamTrack,
+  wideFlight,
+  phoneFlight,
   getPosKf,
   getRotKf,
   samplePos,
@@ -21,6 +20,7 @@ import {
   type PosKf,
   type RotKf,
   type CamKf,
+  type Flight,
 } from "./three/flight-keyframes";
 
 const DEG = 180 / Math.PI;
@@ -77,21 +77,26 @@ const posKfLine = (k: PosKf) => `      { t: ${ft(k.t)}, pos: ${arr2(k.pos)}, sca
 const rotKfLine = (k: RotKf) => `      { t: ${ft(k.t)}, rot: ${arr3(k.rot)}${interpTxt(k)} },`;
 const camKfLine = (k: CamKf) => `  { t: ${ft(k.t)}, pos: ${arr2(k.pos)}, look: ${arr2(k.look)}${interpTxt(k)} },`;
 
-/** EVERY channel's property tracks as paste-ready literals. */
-function timelineText(): string {
+/** EVERY channel's property tracks of one flight, as paste-ready literals. */
+function flightText(keys: Flight, tracksName: string, camName: string): string {
   const chans = [ROCKET_CH, SUN_ID, ...BODIES.map((b) => b.id)];
   const body = chans
     .map((ch) => {
-      const pos = getPosTrack(ch).map(posKfLine).join("\n");
-      const rot = getRotTrack(ch).map(rotKfLine).join("\n");
+      const pos = keys.pos[ch].map(posKfLine).join("\n");
+      const rot = keys.rot[ch].map(rotKfLine).join("\n");
       return `  ${ch}: {\n    pos: [\n${pos}\n    ],\n    rot: [\n${rot}\n    ],\n  },`;
     })
     .join("\n");
-  const cam = getCamTrack().map(camKfLine).join("\n");
-  return (
-    `export const TRACKS: Record<string, { pos: PosKfSeed[]; rot: RotKfSeed[] }> = {\n${body}\n};\n\n` +
-    `export const CAM_TRACK: CamKfSeed[] = [\n${cam}\n];`
-  );
+  const cam = keys.cam.map(camKfLine).join("\n");
+  return `export const ${tracksName}: Tracks = {\n${body}\n};\n\nexport const ${camName}: CamKfSeed[] = [\n${cam}\n];`;
+}
+
+/** BOTH flights, each under its own names, so that a copy made in a narrow window never
+ * lands on the wide one. */
+function timelineText(): string {
+  const wide = flightText(wideFlight, "TRACKS", "CAM_TRACK");
+  const phone = flightText(phoneFlight, "PHONE_TRACKS", "PHONE_CAM_TRACK");
+  return `${wide}\n\n${phone}`;
 }
 
 function camLine(cam: { pos: Vec3; look: Vec3 }): string {
@@ -119,7 +124,7 @@ function atmText(tgt: number): string {
  * from that keyframe. With `scroller encima` OFF the canvas comes forward —
  * orbit the camera + drag the gizmo to author the selected keyframe (sliders
  * also work). Without a selected keyframe, body/rocket edits don't persist
- * (the readout says so). `copy` emits the whole timeline.
+ * (the readout says so). `copy` emits the whole timeline of both flights.
  */
 export function FlightTuner() {
   const setRef = useRef<((v: Partial<SliderVals>) => void) | null>(null);
