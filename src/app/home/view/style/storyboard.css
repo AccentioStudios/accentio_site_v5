@@ -573,7 +573,8 @@
   /* these sections stay reachable from the footer; contact and language stay up */
   .sb-nav-item--wide, .sb-dots { display: none; }
   .sb-form { grid-template-columns: 1fr; }
-  .sb-form-actions { flex-direction: column; align-items: flex-start; gap: var(--space-3); }
+  .sb-form-actions { flex-direction: column; align-items: flex-start; gap: 0; }
+  .sb-form-actions p:not(:empty) { margin-top: var(--space-3); }
   .sb-project { grid-template-columns: 1fr; gap: var(--space-1); }
   .sb-project-result { text-align: left; }
   .sb-split { gap: var(--space-12); padding-bottom: var(--space-12); }

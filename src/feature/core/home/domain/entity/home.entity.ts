@@ -169,9 +169,7 @@ export interface HomeCopy {
     optional: string;
     messageLabel: string;
     send: string;
-    /** Says what the send button does, before it is pressed. */
-    sendHint: string;
-    /** Replaces `sendHint` once the mail app was asked to open. */
+    /** Shown once the mail app was asked to open. */
     openedHint: string;
     /** Subject of the email; the visitor's name follows it. */
     mailSubject: string;

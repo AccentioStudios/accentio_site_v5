@@ -9,7 +9,7 @@ const MESSAGE_MAX = 900;
 
 /**
  * Contact form. The site has no message endpoint, so submitting opens the
- * visitor's mail app with the message written. The hint under the button says so.
+ * visitor's mail app with the message written, and then a hint says what to do next.
  */
 export function ContactForm({ email, topics, copy }: { email: string; topics: string[]; copy: HomeCopy["contact"] }) {
   const [opened, setOpened] = useState(false);
@@ -55,7 +55,8 @@ export function ContactForm({ email, topics, copy }: { email: string; topics: st
         <Button type="submit" variant="brand" size="lg" pill>
           {copy.send}
         </Button>
-        <p role="status" className="sb-small">{opened ? copy.openedHint : copy.sendHint}</p>
+        {/* always in the page, so that screen readers announce the hint when it comes */}
+        <p role="status" className="sb-small">{opened && copy.openedHint}</p>
       </div>
     </form>
   );

@@ -60,7 +60,6 @@ export const homeEs: HomeContent = {
       optional: "(opcional)",
       messageLabel: "¿Qué nos quieres contar?",
       send: "Escribir el correo",
-      sendHint: "Se abre tu app de correo con el mensaje listo para enviar.",
       openedHint: "Revisa tu app de correo y pulsa enviar. Si no se abrió, escríbenos a la dirección de abajo.",
       mailSubject: "Mensaje desde el sitio",
       navLabel: "Navegar",
