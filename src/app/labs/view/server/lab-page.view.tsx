@@ -2,21 +2,14 @@ import type { ReactNode } from "react";
 import { buttonVariants } from "@accentiostudios/excelsior/react/button";
 import { cn } from "@accentiostudios/excelsior/react/cn";
 import { LabsOpening } from "@/app/_components/labs-opening";
-import { LanguageSwitcher } from "@/app/_components/language-switcher.client";
 import type { Lang } from "@/bootstrap/i18n/locale";
-import type { Headline } from "@/feature/core/home/domain/entity/home.entity";
 import type { LabProject, LabsCopy } from "@/feature/core/labs/domain/entity/lab-project.entity";
 import { LabEntrances } from "../client/lab-entrances.client";
 import { LabSectionNav } from "../client/lab-section-nav.client";
+import { LabFooter, LabHeader, Light, Accent, SectionTitle, SectionWords, type LabFooterCopy } from "./lab-parts.view";
 import { LabRoute } from "./lab-route.view";
 
-/** The words of the footer, shared with the home page. */
-export interface LabFooterCopy {
-  blog: { label: string; href: string };
-  contact: string;
-  privacy: string;
-  copyright: string;
-}
+export type { LabFooterCopy };
 
 /**
  * The page of an Accentio Labs product: what it is, the shapes it comes in, a demo to use, the panel
@@ -66,13 +59,7 @@ export function LabPageView({
       <LabsOpening />
       <LabEntrances />
       <Light color="purple" className="-top-[34vw] -right-[30vw]" />
-      <header className="px-(--site-gutter) flex h-16 items-center justify-between gap-6 rail:h-20">
-        <a href={`${home}#labs`} aria-label={copy.backToLabs} className="rounded-sm outline-hidden focus-visible:ring-3 focus-visible:ring-ring">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/labs/accentio-labs.svg" alt="" width={663} height={76} className="h-4 w-auto rail:h-5" />
-        </a>
-        <LanguageSwitcher current={lang} />
-      </header>
+      <LabHeader lang={lang} backToLabs={copy.backToLabs} />
 
       <main>
         <section
@@ -168,61 +155,7 @@ export function LabPageView({
         </section>
       </main>
 
-      <footer className="relative px-(--site-gutter) flex flex-wrap items-center justify-between gap-x-10 gap-y-5 border-t border-border py-8 text-site-label text-muted-foreground">
-        <Light color="blue" className="-bottom-[54vw] left-[14vw]" />
-        <a href={home} className="rounded-sm outline-hidden focus-visible:ring-3 focus-visible:ring-ring">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/accentio_studios_blue.svg" alt="Accentio Studios" className="h-[22px] w-auto" />
-        </a>
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-          <FooterLink href={footer.blog.href}>{footer.blog.label}</FooterLink>
-          <FooterLink href={contact}>{footer.contact}</FooterLink>
-          <FooterLink href={`${home}/company/privacy`}>{footer.privacy}</FooterLink>
-          <span>{footer.copyright}</span>
-        </div>
-      </footer>
+      <LabFooter footer={footer} lang={lang} contact={contact} />
     </div>
-  );
-}
-
-/** A soft light behind the page. Its section places it. */
-function Light({ color, className }: { color: "wine" | "purple" | "blue"; className: string }) {
-  return <span aria-hidden="true" data-color={color} className={cn("lab-light", className)} />;
-}
-
-/** A headline with its one italic word, "el acento" (see docs/brand/narrative.md). */
-function Accent({ headline, className }: { headline: Headline; className?: string }) {
-  return (
-    <>
-      {headline.pre}
-      <em className={cn("font-normal italic", className)}>{headline.accent}</em>
-      {headline.post}
-    </>
-  );
-}
-
-function SectionTitle({ headline }: { headline: Headline }) {
-  return (
-    <h2 className="lab-fade max-w-[18ch] font-headline text-site-headline font-bold text-balance">
-      <Accent headline={headline} className="lab-accent inline-block origin-bottom text-primary" />
-    </h2>
-  );
-}
-
-/** What a section shows, and what to do with it. */
-function SectionWords({ headline, lead }: { headline: Headline; lead: string }) {
-  return (
-    <div>
-      <SectionTitle headline={headline} />
-      <p className="lab-fade mt-6 max-w-[62ch] text-site-lead text-pretty text-muted-foreground">{lead}</p>
-    </div>
-  );
-}
-
-function FooterLink({ href, children }: { href: string; children: ReactNode }) {
-  return (
-    <a href={href} className="inline-flex min-h-11 items-center rounded-sm transition-colors outline-hidden hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring rail:min-h-6">
-      {children}
-    </a>
   );
 }

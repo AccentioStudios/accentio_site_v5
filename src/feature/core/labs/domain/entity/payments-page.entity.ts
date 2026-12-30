@@ -1,0 +1,88 @@
+/** Domain entities of the Accentio Payments page, at `/{language}/labs/payments`. */
+import type { Headline } from "../../../home/domain/entity/home.entity";
+import type { LabStep } from "./lab-project.entity";
+
+/** A part of the product: its name in the index of the page, what it does and what it lets you do. */
+export interface PaymentsFeature {
+  nav: string;
+  headline: Headline;
+  lead: string;
+  points: string[];
+}
+
+/** A rule that keeps the money safe. */
+export interface PaymentsSafeguard {
+  title: string;
+  text: string;
+}
+
+/** The words inside the drawings of the product. Names, numbers and dates stay in the sample of the view. */
+export interface PaymentsScenes {
+  customer: string;
+  pay: {
+    title: string;
+    methods: { card: string; pix: string; paypal: string; transfer: string };
+    action: string;
+    paid: string;
+  };
+  invoices: { title: string; due: string; paid: string; paidOn: string };
+  contracts: {
+    title: string;
+    agreement: string;
+    sow: string;
+    amendment: string;
+    until: string;
+    signed: string;
+    toSign: string;
+  };
+  projects: {
+    summary: string;
+    paid: string;
+    deliverables: { discovery: string; catalog: string; cart: string; stores: string };
+    states: { done: string; doing: string; todo: string };
+    payment: { paid: string; invoiced: string };
+  };
+  licenses: { title: string; renews: string; courtesy: string; cancels: string };
+  agents: { question: string; answer: string; draft: string };
+}
+
+/** The waitlist form, before and after it is sent. */
+export interface PaymentsWaitlist {
+  nav: string;
+  headline: Headline;
+  lead: string;
+  email: { label: string; placeholder: string; required: string; invalid: string };
+  company: { label: string; placeholder: string; hint: string };
+  /** The consent the LGPD asks for. The link to the privacy policy goes between `pre` and `post`. */
+  consent: { pre: string; link: string; post: string; required: string };
+  submit: string;
+  sent: { title: string; text: string; again: string };
+  /** The other way in: an email to Accentio. */
+  talk: { text: string; action: string };
+}
+
+/** Everything the page of Accentio Payments tells. */
+export interface PaymentsPage {
+  name: string;
+  /** What it is, in one line. It opens the page, and the description for search results and shared links. */
+  what: string;
+  /** What it does. It ends that description. */
+  description: string;
+  statement: Headline;
+  /** The link to the waitlist, at the top of the page. */
+  join: string;
+  /** The link to the portal of the customers, in the header. */
+  commandCenter: string;
+  overview: { headline: Headline; paragraphs: string[] };
+  charge: PaymentsFeature;
+  invoices: PaymentsFeature;
+  contracts: PaymentsFeature;
+  projects: PaymentsFeature;
+  licenses: PaymentsFeature;
+  portal: PaymentsFeature & { action: string };
+  agents: PaymentsFeature;
+  security: { nav: string; headline: Headline; lead: string; items: PaymentsSafeguard[] };
+  instance: { nav: string; headline: Headline; lead: string; steps: [LabStep, LabStep, LabStep] };
+  waitlist: PaymentsWaitlist;
+  scenes: PaymentsScenes;
+}

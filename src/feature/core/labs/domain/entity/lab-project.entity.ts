@@ -25,7 +25,7 @@ export interface LabQuestion {
 
 /** A step to get the product, in order. */
 export interface LabStep {
-  icon: "send" | "tool" | "segment-store";
+  icon: "send" | "tool" | "segment-store" | "key-shield" | "settings" | "refresh";
   title: string;
   text: string;
 }

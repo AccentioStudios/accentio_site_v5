@@ -124,7 +124,7 @@ export const homeEn: HomeContent = {
     { ...LABS.maneki, description: "NFC and QR plates for local businesses. Your customer taps with their phone and lands on your Google reviews.", action: "See the project" },
     { ...LABS.kanpachi, description: "A private LAN for playing with friends over the internet. Open a room, share the code and play. No accounts.", action: "Download for free" },
     { ...LABS.dash, description: "A command center for your company. Metrics, projects, contracts and customers in one place.", action: "In development, ask us" },
-    { ...LABS.payments, description: "A billing and licensing engine. It brings Stripe, Mercado Pago and PayPal into one ledger.", action: "Only for Accentio apps" },
+    { ...LABS.payments, description: "Payments, invoices, contracts and app licenses in one ledger, with Stripe, Mercado Pago and PayPal.", action: "See the project" },
     { ...LABS.bohemian, description: "The app that replaces your training notebook, even offline. Next comes Bohemian Gym, with your gym’s brand on it.", action: "Get it on Google Play" },
   ],
 

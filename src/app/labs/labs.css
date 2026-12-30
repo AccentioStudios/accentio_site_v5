@@ -7,6 +7,7 @@
 @import "./view/style/index-bar.css";
 @import "./view/style/route.css";
 @import "./view/style/maneki.css";
+@import "./view/style/payments.css";
 @import "./view/style/entrances.css";
 
 /* The type scale of the site (DESIGN.md), the same as on the home page. */
