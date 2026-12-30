@@ -1,10 +1,137 @@
-/* ---- Accentio Payments: the color of its card, the tour of the first screen and the drawings ---- */
+/* ---- Accentio Payments: the frame of the page, its cells, the bands of the product and the drawings ---- */
 
-/* The blue of the card on the home page, with the light of the studio coming in from a corner, and
-   three lights of Accentio that drift across it. Only their place moves, never their opacity. */
+/* ---- The frame ----
+   Two thin lines at the sides of the content and one across the screen between sections. A section
+   splits into cells with the same line between them, so each part of the product gets its own. The
+   content of a cell starts on the edge of the content of the header. On a phone the side lines go,
+   and the cells keep the lines between them. */
+.payments-page {
+  --line: color-mix(in srgb, var(--foreground) 10%, transparent);
+  --grid: color-mix(in srgb, var(--white) 5%, transparent);
+  --pay-pad: 8px;
+}
+@media (min-width: 760px) {
+  .payments-page { --pay-pad: 40px; }
+}
+.pay-row { border-top: 1px solid var(--line); }
+.pay-row-open { border-top: 0; }
+.pay-wrap { margin-inline: 16px; }
+@media (min-width: 760px) {
+  .pay-wrap {
+    margin-inline: max(16px, calc(var(--site-gutter) - var(--pay-pad)));
+    border-inline: 1px solid var(--line);
+  }
+}
+/* The parts of a section, one under the other, with a line between them. */
+.pay-wrap:not(.pay-cells) > * + * { border-top: 1px solid var(--line); }
+/* The cells of a grid: the line between them is the grid that shows through its gap. */
+.pay-cells {
+  display: grid;
+  gap: 1px;
+  background: var(--line);
+}
+.pay-cell {
+  position: relative;
+  padding: clamp(40px, 5vw, 64px) var(--pay-pad);
+  background: var(--background);
+}
+
+/* ---- Light that moves ----
+   Behind the name on the first screen, two lights of Accentio drift and turn, slow enough to read
+   over. On a cell of the product, a soft light follows a mouse or a pen (use-spotlight.vm.ts), in
+   the color of its part. Neither moves with reduced motion: the aurora stays still, the light of
+   the cells is not drawn. */
+.pay-aurora {
+  position: absolute;
+  inset: -20% -10% 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(40% 50% at 30% 45%, color-mix(in srgb, var(--accentio-blue) 30%, transparent), transparent 70%),
+    radial-gradient(36% 46% at 72% 40%, color-mix(in srgb, var(--chart-3) 26%, transparent), transparent 70%),
+    radial-gradient(30% 40% at 52% 80%, color-mix(in srgb, var(--chart-2) 14%, transparent), transparent 70%);
+  filter: blur(24px);
+}
+.pay-lit::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(420px circle at var(--spot-x, 50%) var(--spot-y, 50%), color-mix(in srgb, var(--tone, var(--accentio-blue)) 16%, transparent), transparent 70%);
+  transition: opacity 300ms ease-out;
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .pay-lit:hover::after { opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pay-aurora { animation: pay-aurora 26s ease-in-out infinite alternate; }
+}
+@keyframes pay-aurora {
+  50% { transform: translate(4%, -3%) rotate(6deg) scale(1.06); }
+  100% { transform: translate(-5%, 2%) rotate(-4deg) scale(0.96); }
+}
+
+/* ---- The color of each part ----
+   One color of the charts per part of the product: the tile of its drawing, its checks, its italic
+   word, the line on top of its cell and the wash under its drawing. With no tone, the blue of
+   Accentio. */
+.payments-page [data-tone="blue"] { --tone: var(--chart-1); }
+.payments-page [data-tone="teal"] { --tone: var(--chart-2); }
+.payments-page [data-tone="purple"] { --tone: var(--chart-3); }
+.payments-page [data-tone="coral"] { --tone: var(--chart-4); }
+.payments-page [data-tone="gold"] { --tone: var(--chart-5); }
+.pay-tone { color: var(--tone, var(--accentio-blue-variant)); }
+.pay-tile {
+  background: color-mix(in srgb, var(--tone, var(--primary)) 16%, transparent);
+  color: var(--tone, var(--primary));
+}
+
+/* A cell of the product wears its color on its top line, the way the line of colors of the bands
+   carries all of them. */
+.pay-feature::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: var(--tone);
+  transform-origin: left;
+}
+
+/* The drawing of a part, on a fine grid that takes the color of its part from below. The glass of
+   the drawing blurs that color, so the wash sits behind the topaz and is never topaz itself. */
+.pay-stage {
+  display: grid;
+  place-items: center;
+  min-height: 380px;
+  padding: clamp(20px, 3vw, 40px);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+  background:
+    radial-gradient(90% 70% at 50% 110%, color-mix(in srgb, var(--tone, var(--primary)) 26%, transparent), transparent 70%),
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 24px 24px,
+    color-mix(in srgb, var(--foreground) 2%, transparent);
+}
+@media (max-width: 759px) {
+  .pay-stage { min-height: 0; }
+}
+
+/* ---- The bands of the product ----
+   The blue of the card on the home page over a fine grid, with the light of the studio from a corner
+   and two lights of Accentio that drift across it. Only their place moves, never their opacity. On
+   top, the line with the colors of the parts of the product draws itself once. */
+.pay-band {
+  overflow: hidden;
+  padding: clamp(32px, 5vw, 72px) var(--pay-pad);
+}
 .payments-window {
   isolation: isolate;
+  overflow: hidden;
   background:
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 32px 32px,
     radial-gradient(120% 90% at 100% 0%, rgb(59 170 226 / 0.28), transparent 60%),
     var(--blue-900);
 }
@@ -19,9 +146,25 @@
 }
 .payments-window::before { left: -18%; bottom: -46%; background: var(--glow-purple); }
 .payments-window::after { right: -12%; top: -38%; background: var(--glow-pink); opacity: 0.55; }
+.pay-spectrum {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--chart-1) 0 20%,
+    var(--chart-2) 20% 40%,
+    var(--chart-5) 40% 60%,
+    var(--chart-3) 60% 80%,
+    var(--chart-4) 80% 100%
+  );
+  transform-origin: left;
+}
 @media (prefers-reduced-motion: no-preference) {
   .payments-window::before { animation: pay-drift-a 18s ease-in-out infinite alternate; }
   .payments-window::after { animation: pay-drift-b 22s ease-in-out infinite alternate; }
+  .pay-spectrum { animation: pay-draw 1.4s cubic-bezier(0.65, 0, 0.2, 1) 0.3s both; }
 }
 @keyframes pay-drift-a {
   to { translate: 22% -18%; }
@@ -29,45 +172,18 @@
 @keyframes pay-drift-b {
   to { translate: -26% 20%; }
 }
+@keyframes pay-draw {
+  from { transform: scaleX(0); }
+}
 
-/* The tour of the Command center, beside the words of the first screen. */
+/* The tour of the Command center, in the band of the first screen. */
 .payments-hero {
   position: relative;
   z-index: 1;
   display: flex;
   justify-content: center;
-  align-self: center;
   width: 100%;
-  padding: 32px 16px 48px;
   view-transition-name: lab-art;
-}
-@media (min-width: 1200px) {
-  .payments-hero { padding: 56px 40px 56px 24px; }
-}
-
-/* ---- The color of each section ----
-   One color of the charts per part of the product: the tile of its drawing, its checks, its italic
-   word and the glow behind its drawing. With no tone, the blue of Accentio. */
-.payments-page [data-tone="blue"] { --tone: var(--chart-1); }
-.payments-page [data-tone="teal"] { --tone: var(--chart-2); }
-.payments-page [data-tone="purple"] { --tone: var(--chart-3); }
-.payments-page [data-tone="coral"] { --tone: var(--chart-4); }
-.payments-page [data-tone="gold"] { --tone: var(--chart-5); }
-.payments-page [data-tone] h2 em { color: var(--tone); }
-.pay-tone { color: var(--tone, var(--primary)); }
-.pay-tile {
-  background: color-mix(in srgb, var(--tone, var(--primary)) 16%, transparent);
-  color: var(--tone, var(--primary));
-}
-/* The glow sits behind the topaz, so the glass of the drawing takes the color of its section. */
-.pay-stage { position: relative; }
-.pay-stage::before {
-  content: "";
-  position: absolute;
-  inset: -14% -10%;
-  z-index: -1;
-  pointer-events: none;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--tone, var(--primary)) 30%, transparent), transparent);
 }
 
 /* ---- The pieces that move in a drawing ----
@@ -155,7 +271,7 @@
 }
 
 /* ---- Depth while the page scrolls ----
-   The drawings drift slower than the page, the lights slower still, and the first screen leaves
+   The drawings drift a little slower than the page, the lights slower still, and the first screen leaves
    with its words ahead of its tour. Only where the browser ties an animation to the scroll, and
    never with reduced motion. Nothing here touches the opacity of a topaz. */
 @supports (animation-timeline: view()) {
@@ -175,6 +291,12 @@
       animation-timeline: scroll(root);
       animation-range: 0 80vh;
     }
+    /* the line on top of a cell of the product draws itself as the cell comes in */
+    .pay-feature::before {
+      animation: pay-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 70%;
+    }
     .payments-hero {
       animation: pay-tour-leave linear both;
       animation-timeline: scroll(root);
@@ -183,8 +305,8 @@
   }
 }
 @keyframes pay-depth {
-  from { translate: 0 56px; }
-  to { translate: 0 -56px; }
+  from { translate: 0 24px; }
+  to { translate: 0 -24px; }
 }
 @keyframes pay-light {
   from { translate: 0 -12vh; }

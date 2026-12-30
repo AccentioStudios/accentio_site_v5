@@ -207,7 +207,8 @@ export function PortalScene({ copy, areas }: Props & { areas: string[] }) {
           </span>
           <span className="relative flex items-center gap-3">
             <Swap className="justify-items-end" from={<Badge variant="soft" tone="warning">{copy.invoices.due}</Badge>} to={<Badge variant="soft" tone="success">{copy.invoices.paid}</Badge>} />
-            <FakeButton ripple>{copy.pay.action}</FakeButton>
+            {/* once paid, the button leaves and only the state stays */}
+            <Swap from={<FakeButton ripple>{copy.pay.action}</FakeButton>} to={<span />} />
             <Cursor className="top-3 right-6" />
           </span>
         </div>
