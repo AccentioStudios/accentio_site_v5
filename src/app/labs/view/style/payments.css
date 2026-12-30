@@ -186,6 +186,10 @@
   overflow: hidden;
   padding: clamp(32px, 5vw, 72px) var(--pay-pad);
 }
+/* On a phone the band leaves the page margins and meets both screen edges. */
+@media (max-width: 759.98px) {
+  .pay-band { margin-inline: calc(max(16px, var(--site-gutter)) * -1); }
+}
 .payments-window {
   isolation: isolate;
   overflow: hidden;
