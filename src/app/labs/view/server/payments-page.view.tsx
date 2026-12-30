@@ -11,16 +11,8 @@ import { LabSectionNav } from "../client/lab-section-nav.client";
 import { PaymentsWaitlist } from "../client/payments-waitlist.client";
 import { Accent, LabFooter, LabHeader, Light, SectionTitle, SectionWords, type LabFooterCopy } from "./lab-parts.view";
 import { LabRoute } from "./lab-route.view";
-import {
-  AgentsScene,
-  ChargeScene,
-  ContractsScene,
-  InvoicesScene,
-  LicensesScene,
-  PaymentsHeroScene,
-  PortalScene,
-  ProjectsScene,
-} from "./payments-scenes.view";
+import { AgentsScene, ChargeScene, ContractsScene, InvoicesScene, LicensesScene, PortalScene, ProjectsScene } from "./payments-scenes.view";
+import { PaymentsHeroTour } from "./payments-tour.view";
 
 /** The portal of the customers of Accentio Payments. */
 const COMMAND_CENTER = "https://pay.accentiostudios.com/holder";
@@ -46,11 +38,10 @@ export function PaymentsPageView({ page, copy, footer, lang }: { page: PaymentsP
     { id: "agents", label: page.agents.nav },
     { id: "security", label: page.security.nav },
     { id: "instance", label: page.instance.nav },
-    { id: "waitlist", label: page.waitlist.nav },
   ];
 
   return (
-    <div className="relative isolate overflow-clip">
+    <div className="payments-page relative isolate overflow-clip">
       <LabsOpening />
       <LabEntrances />
       <Light color="purple" className="-top-[34vw] -right-[30vw]" />
@@ -68,7 +59,7 @@ export function PaymentsPageView({ page, copy, footer, lang }: { page: PaymentsP
         <section className="relative mx-3 grid overflow-hidden rounded-[24px] text-white rail:mx-6 rail:rounded-[32px] wide:min-h-[min(620px,72svh)] wide:grid-cols-2">
           {/* the color of the card on the home page grows into this layer (labs-opening.css) */}
           <span aria-hidden="true" className="payments-window absolute inset-0 overflow-hidden rounded-[inherit] [view-transition-name:lab-window]" />
-          <div className="relative z-10 flex [view-transition-name:lab-words] flex-col items-start justify-center px-[calc(var(--site-gutter)-12px)] pt-12 rail:px-[calc(var(--site-gutter)-24px)] rail:pt-16 wide:pr-0 wide:pb-16">
+          <div className="payments-hero-words relative z-10 flex [view-transition-name:lab-words] flex-col items-start justify-center px-[calc(var(--site-gutter)-12px)] pt-12 rail:px-[calc(var(--site-gutter)-24px)] rail:pt-16 wide:pr-0 wide:pb-16">
             <h1 className="font-headline text-site-display font-bold">{page.name}</h1>
             <p className="mt-5 max-w-[20ch] font-headline text-site-title font-medium text-balance">
               <Accent headline={page.statement} />
@@ -89,10 +80,10 @@ export function PaymentsPageView({ page, copy, footer, lang }: { page: PaymentsP
               </a>
             </div>
           </div>
-          <PaymentsHeroScene {...scene} />
+          <PaymentsHeroTour tour={page.tour} scenes={page.scenes} lang={lang} />
         </section>
 
-        <LabSectionNav items={sections} label={copy.sectionsLabel} logo={{ href: `${home}#labs`, label: copy.backToLabs }} />
+        <LabSectionNav items={sections} label={copy.sectionsLabel} logo={{ href: `${home}#labs`, label: copy.backToLabs }} action={{ href: "#waitlist", label: page.waitlist.nav }} />
 
         <section className="relative px-(--site-gutter) py-[clamp(56px,8vw,112px)]">
           <Light color="wine" className="-top-[37vw] -left-[27vw]" />
@@ -106,11 +97,11 @@ export function PaymentsPageView({ page, copy, footer, lang }: { page: PaymentsP
           </div>
         </section>
 
-        <Feature id="charge" feature={page.charge} scene={<ChargeScene {...scene} />} />
-        <Feature id="invoices" feature={page.invoices} scene={<InvoicesScene {...scene} />} flip light="blue" />
-        <Feature id="contracts" feature={page.contracts} scene={<ContractsScene {...scene} />} />
-        <Feature id="projects" feature={page.projects} scene={<ProjectsScene {...scene} />} flip light="purple" />
-        <Feature id="licenses" feature={page.licenses} scene={<LicensesScene {...scene} />} />
+        <Feature id="charge" tone="blue" feature={page.charge} scene={<ChargeScene {...scene} />} />
+        <Feature id="invoices" tone="teal" feature={page.invoices} scene={<InvoicesScene {...scene} />} flip light="blue" />
+        <Feature id="contracts" tone="gold" feature={page.contracts} scene={<ContractsScene {...scene} />} />
+        <Feature id="projects" tone="purple" feature={page.projects} scene={<ProjectsScene {...scene} />} flip light="purple" />
+        <Feature id="licenses" tone="coral" feature={page.licenses} scene={<LicensesScene {...scene} />} />
 
         <section id="command-center" className="relative scroll-mt-10 px-3 pb-[clamp(56px,8vw,112px)] rail:px-6">
           <div className="payments-window relative grid gap-x-16 gap-y-10 overflow-hidden rounded-[24px] px-[calc(var(--site-gutter)-12px)] py-[clamp(48px,6vw,88px)] text-white rail:rounded-[32px] rail:px-[calc(var(--site-gutter)-24px)] wide:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] wide:items-center">
@@ -129,13 +120,13 @@ export function PaymentsPageView({ page, copy, footer, lang }: { page: PaymentsP
                 {page.portal.action}
               </a>
             </div>
-            <div className="lab-fade">
+            <div className="pay-parallax lab-cue">
               <PortalScene {...scene} areas={[page.scenes.invoices.title, page.scenes.contracts.title, page.projects.nav, page.scenes.licenses.title]} />
             </div>
           </div>
         </section>
 
-        <Feature id="agents" feature={page.agents} scene={<AgentsScene {...scene} />} flip light="wine" />
+        <Feature id="agents" tone="purple" feature={page.agents} scene={<AgentsScene {...scene} />} flip light="wine" />
 
         <section id="security" className="relative scroll-mt-10 px-(--site-gutter) pb-[clamp(56px,8vw,112px)]">
           <SectionWords headline={page.security.headline} lead={page.security.lead} />
@@ -171,11 +162,15 @@ export function PaymentsPageView({ page, copy, footer, lang }: { page: PaymentsP
   );
 }
 
+/** The color of a section: its tiles, its checks, its italic word and the glow behind its drawing. */
+type Tone = "blue" | "teal" | "gold" | "purple" | "coral";
+
 /** A part of the product: its words and what it lets you do on one side, its drawing on the other. */
-function Feature({ id, feature, scene, flip, light }: { id: string; feature: PaymentsFeature; scene: ReactNode; flip?: boolean; light?: "wine" | "purple" | "blue" }) {
+function Feature({ id, tone, feature, scene, flip, light }: { id: string; tone: Tone; feature: PaymentsFeature; scene: ReactNode; flip?: boolean; light?: "wine" | "purple" | "blue" }) {
   return (
     <section
       id={id}
+      data-tone={tone}
       className="relative grid scroll-mt-10 items-center gap-x-16 gap-y-10 px-(--site-gutter) pb-[clamp(56px,8vw,112px)] wide:grid-cols-2"
     >
       {light && <Light color={light} className={flip ? "-top-[20vw] -left-[40vw]" : "-top-[20vw] -right-[40vw]"} />}
@@ -185,14 +180,17 @@ function Feature({ id, feature, scene, flip, light }: { id: string; feature: Pay
           <ul className="mt-8 flex flex-col gap-3 text-site-body">
             {feature.points.map((point) => (
               <li key={point} className="lab-fade flex gap-3">
-                <Icon name="check" size={18} className="mt-[3px] flex-none text-primary" />
+                <Icon name="check" size={18} className="pay-tone mt-[3px] flex-none" />
                 <span className="text-pretty">{point}</span>
               </li>
             ))}
           </ul>
         )}
       </div>
-      <div className={cn("lab-fade wide:max-w-[520px]", flip ? "wide:order-1" : "wide:justify-self-end", "w-full")}>{scene}</div>
+      {/* the drawing drifts slower than the page, over the glow of its section (payments.css) */}
+      <div className={cn("pay-stage w-full wide:max-w-[520px]", flip ? "wide:order-1" : "wide:justify-self-end")}>
+        <div className="pay-parallax lab-cue">{scene}</div>
+      </div>
     </section>
   );
 }

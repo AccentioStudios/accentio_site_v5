@@ -1,73 +1,22 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { Badge } from "@accentiostudios/excelsior/react/badge";
 import { cn } from "@accentiostudios/excelsior/react/cn";
 import { Icon, type IconName } from "@accentiostudios/excelsior/react/icon";
-import { Material } from "@accentiostudios/excelsior/react/material";
 import { WorkStatusIcon } from "@accentiostudios/excelsior/react/work-status-icon";
 import { formatDay } from "@/bootstrap/format/dates";
-import { formatMoney } from "@/bootstrap/format/money";
 import type { Lang } from "@/bootstrap/i18n/locale";
 import type { PaymentsScenes } from "@/feature/core/labs/domain/entity/payments-page.entity";
+import { Amount, Cursor, delay, FakeButton, Frame, Heading, Row, Rows, SAMPLE, SuccessIcon, Swap, usd } from "./payments-parts.view";
 
 /*
- * The drawings of the product on the page of Accentio Payments. The sample is made up, the same as
- * in the tour of the Command center (decision 1985 of Payments): never the data of a real customer.
- * Amounts go in cents, and the dates are instants that formatDay writes as the day of São Paulo.
+ * The drawings of the sections of the page of Accentio Payments. Each one plays once, when the
+ * visitor gets to it (`lab-cue` of entrances.css): its rows come in, the cursor taps, a state
+ * changes. With no motion each one stays in its first state.
  */
-const SAMPLE = {
-  card: "Visa •••• 4821",
-  project: "SOW-RN/2026-02",
-  due: { number: "ACC-2026-0142", amount: 400_00 },
-  paid: [
-    { number: "ACC-2026-0138", amount: 1_100_00, on: "2026-10-07T15:00:00Z" },
-    { number: "ACC-2026-0131", amount: 500_00, on: "2026-09-18T15:00:00Z" },
-  ],
-  draft: { number: "ACC-2026-0143", amount: 1_000_00 },
-  value: 4_000_00,
-  contractUntil: "2027-09-30T15:00:00Z",
-  licenses: {
-    brisa: { name: "Brisa Pro", amount: 49_00, renews: "2026-11-05T15:00:00Z" },
-    gym: { name: "Gym", courtesyOf: "Grupo Atlas", until: "2026-12-12T15:00:00Z" },
-    lumen: { name: "Lumen Pro", amount: 9_00, cancels: "2026-10-20T15:00:00Z" },
-  },
-} as const;
-
-const usd = (amount: number) => formatMoney(amount, "USD");
 
 type Props = { copy: PaymentsScenes; lang: Lang };
 
-/** The first screen: the invoice your customer pays, and the notice that the payment came in. */
-export function PaymentsHeroScene({ copy, lang }: Props) {
-  const [last] = SAMPLE.paid;
-  return (
-    <div aria-hidden="true" className="payments-hero">
-      <Frame className="payments-hero-card">
-        <Heading icon="file" title={copy.pay.title} detail={copy.customer} />
-        <p className="font-mono text-[13px] text-muted-foreground">{SAMPLE.due.number}</p>
-        <p className="mt-1 font-headline text-[34px] leading-tight font-bold tabular-nums">{usd(SAMPLE.due.amount)}</p>
-        <div className="mt-5 flex items-center justify-between gap-3 rounded-xl border border-foreground/10 px-3 py-2.5">
-          <span className="flex items-center gap-2.5">
-            <Icon name="credit-card" size={16} className="text-muted-foreground" />
-            {SAMPLE.card}
-          </span>
-          <Icon name="check" size={16} className="text-primary" />
-        </div>
-        <FakeButton className="mt-4 w-full">{copy.pay.action}</FakeButton>
-      </Frame>
-      <Frame elevation={8} className="payments-hero-notice">
-        <Icon name="check-circle" size={18} className="text-success" />
-        <span className="flex flex-col gap-0.5">
-          <b className="font-medium">{copy.pay.paid}</b>
-          <small className="text-xs text-muted-foreground">
-            {last.number} · {formatDay(last.on, lang)}
-          </small>
-        </span>
-      </Frame>
-    </div>
-  );
-}
-
-/** The ways to pay, with the card the customer saved. */
+/** The ways to pay, with the card the customer saved, and the cursor that pays. */
 export function ChargeScene({ copy }: Props) {
   const methods: { icon: IconName; name: ReactNode; detail?: string; chosen?: boolean }[] = [
     { icon: "credit-card", name: copy.pay.methods.card, detail: SAMPLE.card, chosen: true },
@@ -79,11 +28,12 @@ export function ChargeScene({ copy }: Props) {
     <Frame>
       <Heading icon="file" title={`${copy.pay.title} ${SAMPLE.due.number}`} detail={copy.customer} aside={<b className="tabular-nums">{usd(SAMPLE.due.amount)}</b>} />
       <ul className="flex flex-col gap-2">
-        {methods.map((method) => (
+        {methods.map((method, i) => (
           <li
             key={method.icon}
+            style={delay(0.15 + i * 0.12)}
             className={cn(
-              "grid grid-cols-[18px_minmax(0,1fr)_auto] items-center gap-3 rounded-xl border px-3 py-2.5",
+              "pay-in grid grid-cols-[18px_minmax(0,1fr)_auto] items-center gap-3 rounded-xl border px-3 py-2.5",
               method.chosen ? "border-primary/60 bg-primary/8" : "border-foreground/8",
             )}
           >
@@ -96,60 +46,88 @@ export function ChargeScene({ copy }: Props) {
           </li>
         ))}
       </ul>
-      <FakeButton className="mt-4 w-full">{copy.pay.action}</FakeButton>
+      <div className="relative mt-4">
+        <FakeButton ripple className="w-full">
+          <Swap
+            className="justify-items-center"
+            from={copy.pay.action}
+            to={
+              <span className="flex items-center gap-2">
+                <Icon name="check" size={16} />
+                {copy.pay.paid}
+              </span>
+            }
+          />
+        </FakeButton>
+        <Cursor className="top-3 right-[38%]" />
+      </div>
     </Frame>
   );
 }
 
+/** The invoices of the customer: the one to pay lights up, the paid ones come in after it. */
 export function InvoicesScene({ copy, lang }: Props) {
   return (
     <Frame>
       <Heading icon="file" title={copy.invoices.title} detail={copy.customer} />
       <Rows>
-      <Row
-        icon={<Icon name="clock" size={16} className="text-warning" />}
-        name={SAMPLE.due.number}
-        detail={SAMPLE.project}
-        end={<Amount value={SAMPLE.due.amount} badge={<Badge variant="soft" tone="warning">{copy.invoices.due}</Badge>} />}
-      />
-      {SAMPLE.paid.map((invoice) => (
         <Row
-          key={invoice.number}
-          icon={<Icon name="check-circle" size={16} className="text-success" />}
-          name={invoice.number}
-          detail={`${copy.invoices.paidOn} ${formatDay(invoice.on, lang)}`}
-          end={<Amount value={invoice.amount} />}
+          at={0.15}
+          flash
+          icon={<Icon name="clock" size={16} className="text-warning" />}
+          name={SAMPLE.due.number}
+          detail={SAMPLE.project}
+          end={<Amount value={SAMPLE.due.amount} badge={<Badge variant="soft" tone="warning">{copy.invoices.due}</Badge>} />}
         />
-      ))}
+        {SAMPLE.paid.map((invoice, i) => (
+          <Row
+            key={invoice.number}
+            at={0.3 + i * 0.12}
+            icon={<SuccessIcon />}
+            name={invoice.number}
+            detail={`${copy.invoices.paidOn} ${formatDay(invoice.on, lang)}`}
+            end={<Amount value={invoice.amount} />}
+          />
+        ))}
       </Rows>
     </Frame>
   );
 }
 
+/** The contract, its SOW and an amendment that gets signed. */
 export function ContractsScene({ copy, lang }: Props) {
   const until = `${copy.contracts.until} ${formatDay(SAMPLE.contractUntil, lang)}`;
+  const signed = <Badge variant="soft" tone="success">{copy.contracts.signed}</Badge>;
   return (
     <Frame>
       <Heading icon="certificate" title={copy.contracts.title} detail={copy.customer} />
       <Rows>
-      <Row icon={<Icon name="file" size={16} className="text-muted-foreground" />} name={copy.contracts.agreement} detail={until} end={<Badge variant="soft" tone="success">{copy.contracts.signed}</Badge>} />
-      <Row icon={<Icon name="file" size={16} className="text-muted-foreground" />} name={SAMPLE.project} detail={copy.contracts.sow} end={<Badge variant="soft" tone="success">{copy.contracts.signed}</Badge>} />
-      <Row icon={<Icon name="file-plus" size={16} className="text-primary" />} name={copy.contracts.amendment} detail={SAMPLE.project} end={<Badge variant="soft" tone="info">{copy.contracts.toSign}</Badge>} />
+        <Row at={0.15} icon={<Icon name="file" size={16} className="text-muted-foreground" />} name={copy.contracts.agreement} detail={until} end={signed} />
+        <Row at={0.27} icon={<Icon name="file" size={16} className="text-muted-foreground" />} name={SAMPLE.project} detail={copy.contracts.sow} end={signed} />
+        <Row
+          at={0.39}
+          flash
+          icon={<Swap className="*:flex" from={<Icon name="file-plus" size={16} className="text-primary" />} to={<SuccessIcon />} />}
+          name={copy.contracts.amendment}
+          detail={SAMPLE.project}
+          end={<Swap className="justify-items-end" from={<Badge variant="soft" tone="info">{copy.contracts.toSign}</Badge>} to={signed} />}
+        />
       </Rows>
     </Frame>
   );
 }
 
-/** The deliverables of the project, with their state and their payment. */
+/** A part of a bar that grows to `pct` after `at` seconds. */
+function grow(pct: number, at: number): CSSProperties {
+  return { "--pay-to": `${pct}%`, ...delay(at) } as CSSProperties;
+}
+
+/** The deliverables of the project: the bar of what is paid grows, and the cart gets delivered. */
 export function ProjectsScene({ copy }: Props) {
   const { deliverables: names, states, payment } = copy.projects;
-  const deliverables = [
-    { name: names.discovery, status: "done", amount: 1_600_00, paid: payment.paid },
-    { name: names.catalog, status: "done", amount: 400_00, paid: payment.invoiced },
-    { name: names.cart, status: "doing", amount: 1_000_00 },
-    { name: names.stores, status: "todo", amount: 1_000_00 },
-  ] as const;
   const paid = SAMPLE.paid.reduce((sum, invoice) => sum + invoice.amount, 0);
+  const tone = { done: "text-success", doing: "text-warning", todo: "text-muted-foreground" } as const;
+  const amount = (value: number) => <span className="text-muted-foreground tabular-nums">{usd(value)}</span>;
   return (
     <Frame>
       <Heading icon="project" title={SAMPLE.project} detail={`${copy.customer} · ${copy.projects.summary}`} />
@@ -162,83 +140,102 @@ export function ProjectsScene({ copy }: Props) {
         </div>
         {/* paid, then due, out of the value of the project */}
         <div className="mt-2 flex h-1.5 overflow-hidden rounded-full bg-foreground/10">
-          <span className="bg-success" style={{ width: `${(paid / SAMPLE.value) * 100}%` }} />
-          <span className="bg-warning" style={{ width: `${(SAMPLE.due.amount / SAMPLE.value) * 100}%` }} />
+          <span className="pay-bar bg-success" style={grow((paid / SAMPLE.value) * 100, 0.6)} />
+          <span className="pay-bar bg-warning" style={grow((SAMPLE.due.amount / SAMPLE.value) * 100, 1.6)} />
         </div>
       </div>
       <Rows>
-      {deliverables.map((item) => (
+        <Row at={0.15} icon={<WorkStatusIcon status="done" size={16} className={tone.done} />} name={names.discovery} detail={`${states.done} · ${payment.paid}`} end={amount(1_600_00)} />
+        <Row at={0.27} icon={<WorkStatusIcon status="done" size={16} className={tone.done} />} name={names.catalog} detail={`${states.done} · ${payment.invoiced}`} end={amount(400_00)} />
         <Row
-          key={item.name}
-          icon={<WorkStatusIcon status={item.status} size={16} className={item.status === "done" ? "text-success" : item.status === "doing" ? "text-warning" : "text-muted-foreground"} />}
-          name={item.name}
-          detail={"paid" in item ? `${states[item.status]} · ${item.paid}` : states[item.status]}
-          end={<span className="tabular-nums text-muted-foreground">{usd(item.amount)}</span>}
+          at={0.39}
+          flash
+          icon={<Swap className="*:flex" from={<WorkStatusIcon status="doing" size={16} className={tone.doing} />} to={<WorkStatusIcon status="done" size={16} className={tone.done} />} />}
+          name={names.cart}
+          detail={<Swap from={states.doing} to={states.done} />}
+          end={amount(1_000_00)}
         />
-      ))}
+        <Row at={0.51} icon={<WorkStatusIcon status="todo" size={16} className={tone.todo} />} name={names.stores} detail={states.todo} end={amount(1_000_00)} />
       </Rows>
     </Frame>
   );
 }
 
+/** The licenses of the apps of the customer, one of them a courtesy. */
 export function LicensesScene({ copy, lang }: Props) {
   const { brisa, gym, lumen } = SAMPLE.licenses;
   return (
     <Frame>
       <Heading icon="key" title={copy.licenses.title} detail={copy.customer} />
       <Rows>
-      <Row icon={<Icon name="check-circle" size={16} className="text-success" />} name={brisa.name} detail={`${copy.licenses.renews} ${formatDay(brisa.renews, lang)}`} end={<Amount value={brisa.amount} />} />
-      <Row icon={<Icon name="star" size={16} className="text-primary" />} name={gym.name} detail={`${copy.licenses.courtesy} ${gym.courtesyOf} · ${formatDay(gym.until, lang)}`} end={<Badge variant="soft" tone="brand">{gym.courtesyOf}</Badge>} />
-      <Row icon={<Icon name="clock" size={16} className="text-muted-foreground" />} name={lumen.name} detail={`${copy.licenses.cancels} ${formatDay(lumen.cancels, lang)}`} end={<Amount value={lumen.amount} />} />
+        <Row at={0.15} icon={<SuccessIcon />} name={brisa.name} detail={`${copy.licenses.renews} ${formatDay(brisa.renews, lang)}`} end={<Amount value={brisa.amount} />} />
+        <Row
+          at={0.27}
+          flash
+          icon={<Icon name="star" size={16} className="text-primary" />}
+          name={gym.name}
+          detail={`${copy.licenses.courtesy} ${gym.courtesyOf} · ${formatDay(gym.until, lang)}`}
+          end={
+            <span style={delay(1.2)} className="pay-pop">
+              <Badge variant="soft" tone="brand">{gym.courtesyOf}</Badge>
+            </span>
+          }
+        />
+        <Row at={0.39} icon={<Icon name="clock" size={16} className="text-muted-foreground" />} name={lumen.name} detail={`${copy.licenses.cancels} ${formatDay(lumen.cancels, lang)}`} end={<Amount value={lumen.amount} />} />
       </Rows>
     </Frame>
   );
 }
 
-/** The Command center of the customer: what it holds, and the invoice to pay. */
+/** The Command center of the customer: what it holds, and the invoice the cursor pays. */
 export function PortalScene({ copy, areas }: Props & { areas: string[] }) {
   return (
     <Frame elevation={4} className="grid gap-5 p-0 wide:grid-cols-[180px_minmax(0,1fr)]">
       <ul className="flex flex-wrap gap-1 border-b border-foreground/8 p-3 wide:flex-col wide:border-r wide:border-b-0 wide:p-4">
         {areas.map((area, i) => (
-          <li key={area} className={cn("rounded-lg px-3 py-2", i === 0 ? "bg-foreground/8 font-medium" : "text-muted-foreground")}>
+          <li key={area} style={delay(0.1 + i * 0.08)} className={cn("pay-in rounded-lg px-3 py-2", i === 0 ? "bg-foreground/8 font-medium" : "text-muted-foreground")}>
             {area}
           </li>
         ))}
       </ul>
       <div className="px-5 pb-5 wide:py-5 wide:pr-6 wide:pl-0">
         <Heading icon="user" title={copy.customer} detail={SAMPLE.card} />
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-foreground/10 p-4">
+        <div style={delay(0.3)} className="pay-flash flex flex-wrap items-center justify-between gap-4 rounded-xl border border-foreground/10 p-4">
           <span className="flex flex-col gap-1">
             <span className="font-mono text-[13px] text-muted-foreground">{SAMPLE.due.number}</span>
             <b className="font-headline text-[24px] leading-tight font-bold tabular-nums">{usd(SAMPLE.due.amount)}</b>
           </span>
-          <span className="flex items-center gap-3">
-            <Badge variant="soft" tone="warning">{copy.invoices.due}</Badge>
-            <FakeButton>{copy.pay.action}</FakeButton>
+          <span className="relative flex items-center gap-3">
+            <Swap className="justify-items-end" from={<Badge variant="soft" tone="warning">{copy.invoices.due}</Badge>} to={<Badge variant="soft" tone="success">{copy.invoices.paid}</Badge>} />
+            <FakeButton ripple>{copy.pay.action}</FakeButton>
+            <Cursor className="top-3 right-6" />
           </span>
         </div>
         <Rows className="mt-2">
-        <Row icon={<Icon name="file" size={16} className="text-muted-foreground" />} name={copy.contracts.amendment} detail={SAMPLE.project} end={<Badge variant="soft" tone="info">{copy.contracts.toSign}</Badge>} />
-        <Row icon={<Icon name="key" size={16} className="text-muted-foreground" />} name={SAMPLE.licenses.brisa.name} detail={copy.licenses.title} end={<Amount value={SAMPLE.licenses.brisa.amount} />} />
+          <Row at={0.45} icon={<Icon name="file" size={16} className="text-muted-foreground" />} name={copy.contracts.amendment} detail={SAMPLE.project} end={<Badge variant="soft" tone="info">{copy.contracts.toSign}</Badge>} />
+          <Row at={0.57} icon={<Icon name="key" size={16} className="text-muted-foreground" />} name={SAMPLE.licenses.brisa.name} detail={copy.licenses.title} end={<Amount value={SAMPLE.licenses.brisa.amount} />} />
         </Rows>
       </div>
     </Frame>
   );
 }
 
-/** A question to Claude, its answer and the invoice it left as a draft. */
+/** A question to Claude, its answer and the invoice it left as a draft, one after the other. */
 export function AgentsScene({ copy }: Props) {
   return (
     <Frame className="flex flex-col gap-4">
-      <p className="max-w-[85%] self-end rounded-2xl rounded-br-md bg-foreground/8 px-4 py-3">{copy.agents.question}</p>
+      <p style={delay(0.15)} className="pay-in max-w-[85%] self-end rounded-2xl rounded-br-md bg-foreground/8 px-4 py-3">
+        {copy.agents.question}
+      </p>
       <div className="flex gap-3">
-        <span className="grid size-7 flex-none place-items-center rounded-lg bg-primary/16 text-primary">
+        <span style={delay(0.9)} className="pay-pop pay-tile grid size-7 flex-none place-items-center rounded-lg">
           <Icon name="ai-agent" size={15} />
         </span>
         <div className="flex min-w-0 flex-1 flex-col gap-3">
-          <p className="text-pretty">{copy.agents.answer}</p>
-          <div className="grid grid-cols-[18px_minmax(0,1fr)_auto] items-center gap-3 rounded-xl border border-foreground/10 px-3 py-2.5">
+          <p style={delay(1.1)} className="pay-in text-pretty">
+            {copy.agents.answer}
+          </p>
+          <div style={delay(1.9)} className="pay-pop grid grid-cols-[18px_minmax(0,1fr)_auto] items-center gap-3 rounded-xl border border-foreground/10 px-3 py-2.5">
             <Icon name="file" size={16} className="text-muted-foreground" />
             <span className="flex min-w-0 flex-col gap-0.5">
               <b className="font-mono text-[13px] font-medium">{SAMPLE.draft.number}</b>
@@ -252,65 +249,5 @@ export function AgentsScene({ copy }: Props) {
         </div>
       </div>
     </Frame>
-  );
-}
-
-/* ---- The parts the drawings share ---- */
-
-function Frame({ children, className, elevation = 2 }: { children: ReactNode; className?: string; elevation?: 2 | 4 | 8 }) {
-  return (
-    <Material kind="topaz" elevation={elevation} aria-hidden="true" className={cn("rounded-[20px] p-5 text-[14px] leading-[1.35] text-foreground", className)}>
-      {children}
-    </Material>
-  );
-}
-
-function Heading({ icon, title, detail, aside }: { icon: IconName; title: ReactNode; detail: ReactNode; aside?: ReactNode }) {
-  return (
-    <div className="mb-4 flex items-center gap-3">
-      <span className="grid size-8 flex-none place-items-center rounded-lg bg-primary/16 text-primary">
-        <Icon name={icon} size={16} />
-      </span>
-      <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-        <b className="truncate font-headline text-[15px] font-bold">{title}</b>
-        <small className="truncate text-xs text-muted-foreground">{detail}</small>
-      </span>
-      {aside}
-    </div>
-  );
-}
-
-function Rows({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cn("divide-y divide-foreground/8", className)}>{children}</div>;
-}
-
-function Row({ icon, name, detail, end }: { icon: ReactNode; name: ReactNode; detail: ReactNode; end?: ReactNode }) {
-  return (
-    <div className="grid grid-cols-[18px_minmax(0,1fr)_auto] items-center gap-3 py-3 last:pb-0">
-      {icon}
-      <span className="flex min-w-0 flex-col gap-0.5">
-        <b className="truncate font-medium">{name}</b>
-        <small className="truncate text-xs text-muted-foreground">{detail}</small>
-      </span>
-      {end ?? <span />}
-    </div>
-  );
-}
-
-function Amount({ value, badge }: { value: number; badge?: ReactNode }) {
-  return (
-    <span className="flex items-center gap-2">
-      {badge}
-      <span className="tabular-nums">{usd(value)}</span>
-    </span>
-  );
-}
-
-/** A button of the drawing: it does nothing, and nobody can press it. */
-function FakeButton({ children, className }: { children: ReactNode; className?: string }) {
-  return (
-    <span className={cn("inline-flex h-10 items-center justify-center rounded-xl bg-primary px-4 font-semibold whitespace-nowrap text-primary-foreground", className)}>
-      {children}
-    </span>
   );
 }

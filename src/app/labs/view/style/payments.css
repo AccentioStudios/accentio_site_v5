@@ -1,37 +1,198 @@
-/* ---- Accentio Payments: the color of its card, and the invoice of the first screen ---- */
+/* ---- Accentio Payments: the color of its card, the tour of the first screen and the drawings ---- */
 
-/* The blue of the card on the home page, with the light of the studio coming in from a corner. */
+/* The blue of the card on the home page, with the light of the studio coming in from a corner, and
+   three lights of Accentio that drift across it. Only their place moves, never their opacity. */
 .payments-window {
+  isolation: isolate;
   background:
     radial-gradient(120% 90% at 100% 0%, rgb(59 170 226 / 0.28), transparent 60%),
     var(--blue-900);
 }
+.payments-window::before,
+.payments-window::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 70%;
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+.payments-window::before { left: -18%; bottom: -46%; background: var(--glow-purple); }
+.payments-window::after { right: -12%; top: -38%; background: var(--glow-pink); opacity: 0.55; }
+@media (prefers-reduced-motion: no-preference) {
+  .payments-window::before { animation: pay-drift-a 18s ease-in-out infinite alternate; }
+  .payments-window::after { animation: pay-drift-b 22s ease-in-out infinite alternate; }
+}
+@keyframes pay-drift-a {
+  to { translate: 22% -18%; }
+}
+@keyframes pay-drift-b {
+  to { translate: -26% 20%; }
+}
 
-/* The invoice your customer pays, and the notice over its corner. */
+/* The tour of the Command center, beside the words of the first screen. */
 .payments-hero {
   position: relative;
   z-index: 1;
-  justify-self: center;
+  display: flex;
+  justify-content: center;
   align-self: center;
-  width: min(100% - 48px, 380px);
-  margin: 40px 0 64px;
+  width: 100%;
+  padding: 32px 16px 48px;
   view-transition-name: lab-art;
 }
-.payments-hero-notice {
-  position: absolute;
-  right: -20px;
-  bottom: -28px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 16px;
-  border-radius: 16px;
-  font-size: 14px;
-}
 @media (min-width: 1200px) {
-  .payments-hero { width: clamp(340px, 28vw, 400px); margin: 64px 0; }
-  .payments-hero-notice { right: -48px; }
+  .payments-hero { padding: 56px 40px 56px 24px; }
 }
-@media (max-width: 759px) {
-  .payments-hero-notice { right: -8px; }
+
+/* ---- The color of each section ----
+   One color of the charts per part of the product: the tile of its drawing, its checks, its italic
+   word and the glow behind its drawing. With no tone, the blue of Accentio. */
+.payments-page [data-tone="blue"] { --tone: var(--chart-1); }
+.payments-page [data-tone="teal"] { --tone: var(--chart-2); }
+.payments-page [data-tone="purple"] { --tone: var(--chart-3); }
+.payments-page [data-tone="coral"] { --tone: var(--chart-4); }
+.payments-page [data-tone="gold"] { --tone: var(--chart-5); }
+.payments-page [data-tone] h2 em { color: var(--tone); }
+.pay-tone { color: var(--tone, var(--primary)); }
+.pay-tile {
+  background: color-mix(in srgb, var(--tone, var(--primary)) 16%, transparent);
+  color: var(--tone, var(--primary));
+}
+/* The glow sits behind the topaz, so the glass of the drawing takes the color of its section. */
+.pay-stage { position: relative; }
+.pay-stage::before {
+  content: "";
+  position: absolute;
+  inset: -14% -10%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--tone, var(--primary)) 30%, transparent), transparent);
+}
+
+/* ---- The pieces that move in a drawing ----
+   The same moves as the tour of the entrance of the Command center (`ent-*` of Payments): rows that
+   come in, a state that changes, the cursor that taps a button and its ripple, the green flash and
+   the bar that grows. Each piece waits its `--pay-delay`, and in a section also the `--delay` of its
+   entrance. With no motion each drawing stays in its first state, and the bars at their value. */
+.pay-swap-in,
+.pay-pending-paid,
+.pay-cursor { opacity: 0; }
+.pay-bar { width: var(--pay-to); }
+.pay-ripple::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin: -4px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--white) 80%, transparent);
+  opacity: 0;
+}
+.pay-cursor { filter: drop-shadow(0 2px 4px color-mix(in srgb, var(--brand-space-blue) 60%, transparent)); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .pay-in,
+  .pay-flash,
+  .pay-pop,
+  .pay-pending,
+  .pay-pending-due,
+  .pay-pending-paid,
+  .pay-swap-out,
+  .pay-swap-in,
+  .pay-cursor,
+  .pay-ripple::after,
+  .pay-bar { --at: calc(var(--pay-delay, 0s) + var(--delay, 0ms)); }
+
+  .pay-in { animation: pay-in 0.45s var(--ease-out) var(--at) both; }
+  .pay-flash { animation: pay-in 0.45s var(--ease-out) var(--at) both, pay-flash 1.4s ease calc(var(--delay, 0ms) + 2.55s); }
+  .pay-pop { animation: pay-pop 0.5s var(--ease-out) var(--at) both; }
+  .pay-pending { animation: pay-in 0.5s var(--ease-out) calc(var(--delay, 0ms) + 0.15s) both; }
+  .pay-pending-due { animation: pay-out 0.25s ease calc(var(--delay, 0ms) + 2.75s) forwards; }
+  .pay-pending-paid { animation: pay-pop 0.45s var(--ease-out) calc(var(--delay, 0ms) + 2.85s) forwards; }
+  .pay-swap-out { animation: pay-out 0.25s ease calc(var(--delay, 0ms) + 2.6s) forwards; }
+  .pay-swap-in { animation: pay-pop 0.4s var(--ease-out) calc(var(--delay, 0ms) + 2.7s) forwards; }
+  .pay-cursor { animation: pay-cursor 1.5s cubic-bezier(0.3, 0.7, 0.3, 1) calc(var(--delay, 0ms) + 1.4s) both; }
+  .pay-ripple::after { animation: pay-ripple 0.6s ease-out calc(var(--delay, 0ms) + 2.5s); }
+  .pay-bar { width: 0; animation: pay-grow 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) var(--at) forwards; }
+
+  /* A drawing under the window waits, in its first frame, until the visitor gets to it. */
+  .lab-cue[data-enter="wait"] *,
+  .lab-cue[data-enter="wait"] *::after { animation-play-state: paused; }
+}
+
+@keyframes pay-in {
+  from { opacity: 0; transform: translateY(8px); }
+}
+@keyframes pay-out {
+  to { opacity: 0; transform: scale(0.98); }
+}
+@keyframes pay-pop {
+  0% { opacity: 0; transform: scale(0.92); }
+  60% { opacity: 1; transform: scale(1.03); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes pay-ripple {
+  from { opacity: 0.8; transform: scale(1); }
+  to { opacity: 0; transform: scale(10); }
+}
+@keyframes pay-cursor {
+  0% { opacity: 0; transform: translate(70px, 60px); }
+  15% { opacity: 1; }
+  68% { transform: translate(0, 0); }
+  76% { transform: scale(0.8); }
+  86% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: none; }
+}
+@keyframes pay-flash {
+  0%, 100% { background: transparent; }
+  30% { background: color-mix(in srgb, var(--success) 14%, transparent); }
+}
+@keyframes pay-grow {
+  to { width: var(--pay-to); }
+}
+
+/* ---- Depth while the page scrolls ----
+   The drawings drift slower than the page, the lights slower still, and the first screen leaves
+   with its words ahead of its tour. Only where the browser ties an animation to the scroll, and
+   never with reduced motion. Nothing here touches the opacity of a topaz. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .payments-page .pay-parallax {
+      animation: pay-depth linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+    .payments-page .lab-light {
+      animation: pay-light linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+    .payments-hero-words {
+      animation: pay-words-leave linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 80vh;
+    }
+    .payments-hero {
+      animation: pay-tour-leave linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 80vh;
+    }
+  }
+}
+@keyframes pay-depth {
+  from { translate: 0 56px; }
+  to { translate: 0 -56px; }
+}
+@keyframes pay-light {
+  from { translate: 0 -12vh; }
+  to { translate: 0 12vh; }
+}
+@keyframes pay-words-leave {
+  to { translate: 0 -72px; opacity: 0.2; }
+}
+@keyframes pay-tour-leave {
+  to { translate: 0 40px; }
 }

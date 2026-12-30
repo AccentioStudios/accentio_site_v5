@@ -87,3 +87,44 @@
   .lab-index-logo { transition: none; }
   .lab-index ul { scroll-behavior: auto; }
 }
+
+/* ---- The main link of the page and how much of it is read ----
+   Once the bar sticks, the main link of the page comes in on its right, as the logo does on its left,
+   and a line along its bottom edge grows with the scroll of the page. On a phone the link stays out:
+   the list needs the whole row. */
+.lab-index-action {
+  position: absolute;
+  right: var(--site-gutter);
+  top: 50%;
+  margin-top: -16px;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateX(16px);
+  transition: visibility 350ms, opacity var(--move), transform var(--move);
+}
+.lab-index[data-stuck] .lab-index-action { visibility: visible; opacity: 1; transform: none; }
+.lab-index-progress {
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  pointer-events: none;
+  transform-origin: 0 50%;
+  background: var(--accentio-blue-variant);
+  opacity: 0;
+  transition: opacity var(--move);
+}
+.lab-index[data-stuck] .lab-index-progress { opacity: 1; }
+@supports not (animation-timeline: scroll()) {
+  .lab-index-progress { display: none; }
+}
+@supports (animation-timeline: scroll()) {
+  .lab-index-progress { animation: lab-index-read linear both; animation-timeline: scroll(root); }
+}
+@keyframes lab-index-read {
+  from { scale: 0 1; }
+  to { scale: 1 1; }
+}
+@media (max-width: 759px) {
+  .lab-index-action { display: none; }
+  .lab-index-progress { bottom: calc(-1 * var(--row)); }
+}
