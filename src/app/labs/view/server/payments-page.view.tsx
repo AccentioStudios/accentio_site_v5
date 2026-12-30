@@ -8,6 +8,7 @@ import type { Headline } from "@/feature/core/home/domain/entity/home.entity";
 import type { LabsCopy } from "@/feature/core/labs/domain/entity/lab-project.entity";
 import type { PaymentsFeature, PaymentsPage } from "@/feature/core/labs/domain/entity/payments-page.entity";
 import { GrainLight } from "../client/grain-light.client";
+import { LabCueLoop } from "../client/lab-cue-loop.client";
 import { LabEntrances } from "../client/lab-entrances.client";
 import { LabSectionNav } from "../client/lab-section-nav.client";
 import { LabSpotlight } from "../client/lab-spotlight.client";
@@ -62,6 +63,7 @@ export function PaymentsPageView({ page, copy, footer, lang }: { page: PaymentsP
     <div className="payments-page relative isolate overflow-clip">
       <LabsOpening />
       <LabEntrances />
+      <LabCueLoop scope=".payments-page" />
       <LabSpotlight />
       <LabHeader lang={lang} backToLabs={copy.backToLabs}>
         <a href={COMMAND_CENTER} className={cn(buttonVariants({ variant: "outline", shape: "pill" }), "max-rail:hidden")}>
@@ -73,7 +75,7 @@ export function PaymentsPageView({ page, copy, footer, lang }: { page: PaymentsP
       <main>
         <section className="pay-wrap">
           <div className="payments-hero-words relative isolate flex [view-transition-name:lab-words] flex-col items-center pt-[clamp(56px,8vw,112px)] pb-[clamp(40px,5vw,72px)] text-center">
-            {/* the lights of Accentio, printed as grain, drift behind the name (use-grain-light.vm.ts) */}
+            {/* the lights of Accentio, with film grain, drift behind the name (use-grain-light.vm.ts) */}
             <span aria-hidden="true" className="pay-hero-light">
               <GrainLight colors={HERO_LIGHTS} />
             </span>

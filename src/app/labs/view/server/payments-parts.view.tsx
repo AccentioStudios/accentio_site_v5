@@ -42,7 +42,7 @@ export function delay(seconds: number): CSSProperties {
 /** The card of a drawing, in topaz. Nothing in it moves its opacity: a fade would break the blur. */
 export function Frame({ children, className, elevation = 2 }: { children: ReactNode; className?: string; elevation?: 2 | 4 | 8 }) {
   return (
-    <Material kind="topaz" elevation={elevation} aria-hidden="true" className={cn("rounded-[20px] p-5 text-[14px] leading-[1.35] text-foreground", className)}>
+    <Material kind="topaz" elevation={elevation} aria-hidden="true" className={cn("@container rounded-[20px] p-5 text-[14px] leading-[1.35] text-foreground", className)}>
       {children}
     </Material>
   );
@@ -56,8 +56,8 @@ export function Heading({ icon, title, detail, aside }: { icon: IconName; title:
         <Icon name={icon} size={16} />
       </span>
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-        <b className="truncate font-headline text-[15px] font-bold">{title}</b>
-        <small className="truncate text-xs text-muted-foreground">{detail}</small>
+        <b className="line-clamp-2 font-headline text-[15px] font-bold">{title}</b>
+        <small className="line-clamp-2 text-xs text-muted-foreground">{detail}</small>
       </span>
       {aside}
     </div>
@@ -81,19 +81,20 @@ export function Row({ icon, name, detail, end, at = 0, flash, tile }: { icon: Re
     >
       {icon}
       <span className="flex min-w-0 flex-col gap-0.5">
-        <b className="truncate font-medium">{name}</b>
-        <small className="block truncate text-xs text-muted-foreground">{detail}</small>
+        <b className="line-clamp-2 font-medium">{name}</b>
+        <small className="line-clamp-2 text-xs text-muted-foreground">{detail}</small>
       </span>
       {end ?? <span />}
     </div>
   );
 }
 
+/** An amount, with its badge before it. In a narrow drawing the badge goes under the amount. */
 export function Amount({ value, badge }: { value: number; badge?: ReactNode }) {
   return (
-    <span className="flex items-center gap-2">
+    <span className="flex items-center gap-2 @max-[22rem]:flex-col-reverse @max-[22rem]:items-end @max-[22rem]:gap-1">
       {badge}
-      <span className="tabular-nums">{usd(value)}</span>
+      <span className="whitespace-nowrap tabular-nums">{usd(value)}</span>
     </span>
   );
 }

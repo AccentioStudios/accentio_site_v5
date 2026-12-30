@@ -22,7 +22,7 @@ export function PaymentsFilm({ id, label, pause, play, crop = 0, tall }: { id: s
         type="button"
         onClick={toggle}
         aria-label={playing ? pause : play}
-        className="pay-shot-toggle absolute top-4 right-4 grid size-9 place-items-center rounded-full outline-hidden focus-visible:ring-3 focus-visible:ring-ring"
+        className="pay-shot-toggle absolute top-4 right-4 grid size-9 place-items-center rounded-full outline-hidden before:absolute before:-inset-1 before:content-[''] focus-visible:ring-3 focus-visible:ring-ring"
       >
         {playing ? (
           <svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true">

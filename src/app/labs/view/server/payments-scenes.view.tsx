@@ -9,9 +9,9 @@ import type { PaymentsScenes } from "@/feature/core/labs/domain/entity/payments-
 import { Amount, Cursor, delay, FakeButton, Frame, Heading, Row, Rows, SAMPLE, SuccessIcon, Swap, usd } from "./payments-parts.view";
 
 /*
- * The drawings of the sections of the page of Accentio Payments. Each one plays once, when the
- * visitor gets to it (`lab-cue` of entrances.css): its rows come in, the cursor taps, a state
- * changes. With no motion each one stays in its first state.
+ * The drawings of the sections of the page of Accentio Payments. Each one starts when the visitor
+ * gets to it (`lab-cue` of entrances.css) and plays in a loop while it is on screen (use-cue-loop.vm.ts):
+ * its rows come in, the cursor taps, a state changes. With no motion each one stays in its first state.
  */
 
 type Props = { copy: PaymentsScenes; lang: Lang };
@@ -26,7 +26,7 @@ export function ChargeScene({ copy }: Props) {
   ];
   return (
     <Frame>
-      <Heading icon="file" title={`${copy.pay.title} ${SAMPLE.due.number}`} detail={copy.customer} aside={<b className="tabular-nums">{usd(SAMPLE.due.amount)}</b>} />
+      <Heading icon="file" title={`${copy.pay.title} ${SAMPLE.due.number}`} detail={copy.customer} aside={<b className="whitespace-nowrap tabular-nums">{usd(SAMPLE.due.amount)}</b>} />
       <ul className="flex flex-col gap-2">
         {methods.map((method, i) => (
           <li
@@ -127,16 +127,16 @@ export function ProjectsScene({ copy }: Props) {
   const { deliverables: names, states, payment } = copy.projects;
   const paid = SAMPLE.paid.reduce((sum, invoice) => sum + invoice.amount, 0);
   const tone = { done: "text-success", doing: "text-warning", todo: "text-muted-foreground" } as const;
-  const amount = (value: number) => <span className="text-muted-foreground tabular-nums">{usd(value)}</span>;
+  const amount = (value: number) => <span className="whitespace-nowrap text-muted-foreground tabular-nums">{usd(value)}</span>;
   return (
     <Frame>
       <Heading icon="project" title={SAMPLE.project} detail={`${copy.customer} · ${copy.projects.summary}`} />
       <div className="mb-2">
         <div className="flex items-baseline justify-between gap-3 text-xs text-muted-foreground">
           <span>
-            {copy.projects.paid} <b className="font-medium text-foreground tabular-nums">{usd(paid)}</b>
+            {copy.projects.paid} <b className="font-medium whitespace-nowrap text-foreground tabular-nums">{usd(paid)}</b>
           </span>
-          <span className="tabular-nums">{usd(SAMPLE.value)}</span>
+          <span className="whitespace-nowrap tabular-nums">{usd(SAMPLE.value)}</span>
         </div>
         {/* paid, then due, out of the value of the project */}
         <div className="mt-2 flex h-1.5 overflow-hidden rounded-full bg-foreground/10">
@@ -236,15 +236,16 @@ export function AgentsScene({ copy }: Props) {
           <p style={delay(1.1)} className="pay-in text-pretty">
             {copy.agents.answer}
           </p>
-          <div style={delay(1.9)} className="pay-pop grid grid-cols-[18px_minmax(0,1fr)_auto] items-center gap-3 rounded-xl border border-foreground/10 px-3 py-2.5">
-            <Icon name="file" size={16} className="text-muted-foreground" />
-            <span className="flex min-w-0 flex-col gap-0.5">
-              <b className="font-mono text-[13px] font-medium">{SAMPLE.draft.number}</b>
-              <small className="text-xs text-muted-foreground">{copy.projects.deliverables.cart}</small>
-            </span>
-            <span className="flex items-center gap-2">
-              <span className="tabular-nums">{usd(SAMPLE.draft.amount)}</span>
+          {/* the draft in two lines: its number and its state, then what it charges and how much */}
+          <div style={delay(1.9)} className="pay-pop grid grid-cols-[18px_minmax(0,1fr)] gap-x-3 gap-y-1 rounded-xl border border-foreground/10 px-3 py-2.5">
+            <Icon name="file" size={16} className="row-span-2 mt-0.5 text-muted-foreground" />
+            <span className="flex items-center justify-between gap-2">
+              <b className="font-mono text-[13px] font-medium whitespace-nowrap">{SAMPLE.draft.number}</b>
               <Badge variant="outline" tone="neutral">{copy.agents.draft}</Badge>
+            </span>
+            <span className="flex items-baseline justify-between gap-2 text-xs text-muted-foreground">
+              <span className="min-w-0">{copy.projects.deliverables.cart}</span>
+              <span className="whitespace-nowrap text-foreground tabular-nums">{usd(SAMPLE.draft.amount)}</span>
             </span>
           </div>
         </div>

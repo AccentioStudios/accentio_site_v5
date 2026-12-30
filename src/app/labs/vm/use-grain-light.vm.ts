@@ -4,11 +4,11 @@ import { useEffect, useRef } from "react";
 import { useMotionAllowed } from "./use-motion-allowed.vm";
 
 /**
- * Lights of Accentio drawn as grain: a slow field of light, warped and drifting, printed as single
- * dots of color. The dots sit still on the pixels of the screen and only the light moves through
- * them, so it reads as film grain, never as static. One fragment shader on a canvas the size of its
- * box, at the density of the screen (up to 3× on a phone). It stops while off screen, and with
- * «reduce motion» it draws one frame and stays still.
+ * Lights of Accentio with film grain: wide, soft washes of color that drift and bend, with a fine
+ * grain over them. The grain sits still on the pixels of the screen and only the light moves under
+ * it, so it reads as film, never as static. One fragment shader on a canvas the size of its box, at
+ * the density of the screen (up to 3× on a phone). It stops while off screen, and with «reduce
+ * motion» it draws one frame and stays still.
  */
 
 const VERTEX = `
@@ -58,42 +58,45 @@ float fbm(vec2 p) {
 void main() {
   vec2 uv = gl_FragCoord.xy / uRes;
   float aspect = uRes.x / uRes.y;
+  float t = uTime * 0.04;
+
+  // A field warped by itself: it bends the edges of the lights so they never look like circles.
   vec2 p = (uv - 0.5) * vec2(aspect, 1.0);
-  float t = uTime * 0.05;
+  vec2 q = vec2(fbm(p * 0.9 + vec2(0.0, t)), fbm(p * 0.9 + vec2(5.2, 1.3) - t));
+  float f = fbm(p * 1.2 + 1.8 * q + vec2(t * 0.5, -t * 0.25));
+  vec2 w = uv + 0.16 * (q - 0.5);
 
-  // A field warped by itself: it bends the ribbons so they never repeat.
-  vec2 q = vec2(fbm(p * 1.3 + vec2(0.0, t)), fbm(p * 1.3 + vec2(5.2, 1.3) - t));
-  float f = fbm(p * 1.6 + 2.2 * q + vec2(t * 0.6, -t * 0.3));
+  // Three wide lights: blue low on the left, purple high on the right, the third one faint in the
+  // middle. Each drifts a little and breathes with the field. Their size is in pixels of the page,
+  // so on a phone they stay apart and leave the words on the dark.
+  vec2 css = uRes / uGrain;
+  float r = clamp(css.x * 0.26, 190.0, 400.0);
+  vec2 d1 = (w - vec2(0.20 + 0.04 * sin(t * 2.1), 0.42)) * css / r;
+  vec2 d2 = (w - vec2(0.78 + 0.04 * cos(t * 1.7), 0.70)) * css / (r * 1.13);
+  vec2 d3 = (w - vec2(0.52, 0.30 + 0.05 * sin(t * 1.3))) * css / (r * 0.76);
+  float g1 = exp(-dot(d1, d1)) * (0.55 + 0.9 * f);
+  float g2 = exp(-dot(d2, d2)) * (0.55 + 0.9 * f);
+  float g3 = exp(-dot(d3, d3)) * (0.35 + 0.6 * q.y);
+  vec3 light = uA * g1 * 0.50 + uB * g2 * 0.55 + uC * g3 * 0.22;
 
-  // Two ribbons of aurora across the box: a wide one and a thinner one under it.
-  float y1 = 0.22 + 0.08 * sin(p.x * 1.8 + t * 1.3) + 0.24 * (f - 0.5);
-  float w1 = 0.15 + 0.13 * f;
-  float band1 = exp(-pow((p.y - y1) / w1, 2.0));
-  float y2 = -0.33 + 0.05 * sin(p.x * 2.6 - t * 1.1 + 1.7) + 0.18 * (q.x - 0.5);
-  float w2 = 0.08 + 0.07 * q.y;
-  float band2 = 0.75 * exp(-pow((p.y - y2) / w2, 2.0));
+  // A little less light behind the words, so the muted lines keep their contrast.
+  vec2 m = (uv - vec2(0.5, 0.55)) * css / vec2(min(css.x * 0.42, 420.0), 220.0);
+  light *= 1.0 - 0.45 * exp(-dot(m, m));
 
-  // Curtains: the light thickens and thins along the ribbon, the way an aurora hangs.
-  float curtain = 0.45 + 0.9 * fbm(vec2(p.x * 4.0 + 3.0 * q.x, p.y * 0.9 + t * 0.8));
-  float level = (band1 + band2) * curtain;
+  // The light melts into the page on every side.
+  float fade = smoothstep(0.0, 0.45, uv.y) * smoothstep(1.0, 0.82, uv.y) * smoothstep(0.0, 0.25, uv.x) * smoothstep(1.0, 0.75, uv.x);
+  light *= fade;
 
-  // Blue on the left turning purple to the right; the thin ribbon in teal.
-  float k = smoothstep(0.15, 0.85, uv.x + 0.25 * (f - 0.5));
-  vec3 color = mix(mix(uA, uB, k), uC, band2 / (band1 + band2 + 1e-4));
-
-  // Less light behind the words in the middle, and none at the edges of the box.
-  vec2 m = (uv - vec2(0.5, 0.56)) / vec2(0.30, 0.26);
-  level *= 1.0 - 0.88 * exp(-dot(m, m) * 1.4);
-  float edge = smoothstep(0.0, 0.18, uv.x) * smoothstep(1.0, 0.82, uv.x) * smoothstep(0.0, 0.22, uv.y) * smoothstep(1.0, 0.78, uv.y);
-  level = smoothstep(0.05, 1.0, clamp(level * edge, 0.0, 1.0));
-
-  // The grain: one still dot per cell of the screen, lit when the light is stronger than its seed.
+  // The grain: one still seed per pixel of the page. It shades the light up and down, more where
+  // the light is bright, and leaves a faint speckle in the dark.
   float seed = hash(floor(gl_FragCoord.xy / uGrain) + 0.5);
-  float lit = step(seed, pow(level, 1.2) * 0.82);
+  float luma = dot(light, vec3(0.299, 0.587, 0.114));
+  light += (seed - 0.5) * (0.035 + 0.55 * luma) * normalize(light + 0.02);
+  light = clamp(light, 0.0, 1.0);
 
-  // A faint wash of the same color under the dots keeps the light whole without going grey.
-  float alpha = clamp(level * 0.16 + lit * (0.55 + 0.45 * level), 0.0, 1.0);
-  gl_FragColor = vec4(color * alpha, alpha);
+  // Light over the page: as opaque as its brightest channel, so the color never goes grey.
+  float alpha = max(light.r, max(light.g, light.b));
+  gl_FragColor = vec4(light, alpha);
 }
 `;
 
