@@ -183,11 +183,13 @@ export function PaymentsPageView({ page, copy, footer, lang }: { page: PaymentsP
           </div>
           <div className="pay-faq">
             {page.faq.items.map((item, i) => (
-              <details key={item.question} className="pay-faq-item group" open={i === 0}>
+              <details key={item.question} className="pay-faq-item" open={i === 0}>
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-6 rounded-sm py-5 text-[17px] leading-6 font-medium outline-hidden focus-visible:ring-3 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
                   {item.question}
-                  <Icon name="plus" size={18} className="flex-none text-(--gray-400) group-open:hidden" />
-                  <Icon name="minus" size={18} className="hidden flex-none text-(--gray-400) group-open:block" />
+                  <svg aria-hidden viewBox="0 0 18 18" className="pay-faq-sign size-[18px] flex-none text-(--gray-400)">
+                    <path d="M3 9h12" />
+                    <path className="pay-faq-bar" d="M9 3v12" />
+                  </svg>
                 </summary>
                 <p className="max-w-[60ch] pb-6 text-[16px] leading-[1.6] text-pretty text-(--gray-400)">{item.answer}</p>
               </details>

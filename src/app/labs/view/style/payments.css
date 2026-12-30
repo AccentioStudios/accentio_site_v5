@@ -153,8 +153,27 @@
 }
 
 /* The questions: a line between them, a plus that turns into a minus. */
-.pay-faq { border-top: 1px solid var(--line); }
+.pay-faq { border-top: 1px solid var(--line); interpolate-size: allow-keywords; }
 .pay-faq-item { border-bottom: 1px solid var(--line); }
+.pay-faq-sign { stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; fill: none; }
+.pay-faq-bar { transform-box: fill-box; transform-origin: center; }
+.pay-faq-item[open] .pay-faq-bar { transform: rotate(90deg); }
+.pay-faq-item summary:hover .pay-faq-sign { color: var(--foreground); }
+
+/* The answer opens and closes in height, and its text comes in a beat after: browsers without
+   ::details-content open it at once */
+@media (prefers-reduced-motion: no-preference) {
+  .pay-faq-item::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition: block-size 320ms var(--ease-out), content-visibility 320ms allow-discrete;
+  }
+  .pay-faq-item[open]::details-content { block-size: auto; }
+  .pay-faq-item > p { opacity: 0; translate: 0 -6px; transition: opacity 220ms ease-out, translate 320ms var(--ease-out); }
+  .pay-faq-item[open] > p { opacity: 1; translate: 0 0; transition-delay: 60ms; }
+  .pay-faq-bar { transition: transform 320ms var(--ease-out); }
+  .pay-faq-sign { transition: color 150ms ease-out; }
+}
 
 /* ---- The bands of the product ----
    The blue of the card on the home page over a fine grid, with the light of the studio from a corner
