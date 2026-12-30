@@ -1,39 +1,47 @@
 /* ---- Accentio Payments: the frame of the page, its cells, the bands of the product and the drawings ---- */
 
 /* ---- The frame ----
-   Two thin lines at the sides of the content and one across the screen between sections. A section
-   splits into cells with the same line between them, so each part of the product gets its own. The
-   content of a cell starts on the edge of the content of the header. On a phone the side lines go,
-   and the cells keep the lines between them. */
+   The content of the page starts on the edge of the content of the header. Each part of the product
+   gets a card in a bento: two columns from a tablet, and on a wide screen twelve, where the cards of
+   a row take 7 and 5 of them in turn. */
 .payments-page {
   --line: color-mix(in srgb, var(--foreground) 10%, transparent);
   --grid: color-mix(in srgb, var(--white) 5%, transparent);
-  --pay-pad: 8px;
+  --pay-pad: 24px;
+  --card: color-mix(in srgb, var(--foreground) 3%, var(--background));
 }
 @media (min-width: 760px) {
-  .payments-page { --pay-pad: 40px; }
+  .payments-page { --pay-pad: 32px; }
 }
-.pay-row { border-top: 1px solid var(--line); }
-.pay-row-open { border-top: 0; }
-.pay-wrap { margin-inline: 16px; }
-@media (min-width: 760px) {
-  .pay-wrap {
-    margin-inline: max(16px, calc(var(--site-gutter) - var(--pay-pad)));
-    border-inline: 1px solid var(--line);
-  }
-}
-/* The parts of a section, one under the other, with a line between them. */
-.pay-wrap:not(.pay-cells) > * + * { border-top: 1px solid var(--line); }
-/* The cells of a grid: the line between them is the grid that shows through its gap. */
-.pay-cells {
+.pay-wrap { margin-inline: max(16px, var(--site-gutter)); }
+.pay-section { padding-block: clamp(56px, 8vw, 112px) 0; }
+.pay-section:last-child { padding-bottom: clamp(56px, 8vw, 112px); }
+.pay-bento {
   display: grid;
-  gap: 1px;
-  background: var(--line);
+  gap: 16px;
 }
-.pay-cell {
+@media (min-width: 760px) {
+  .pay-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1200px) {
+  .pay-bento { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+}
+.pay-card {
   position: relative;
-  padding: clamp(40px, 5vw, 64px) var(--pay-pad);
-  background: var(--background);
+  overflow: hidden;
+  padding: var(--pay-pad);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--card);
+}
+
+/* The light of the first screen: the grain canvas, wider than the words, faded at its edges by the
+   shader itself. */
+.pay-hero-light {
+  position: absolute;
+  inset: -8% -12% -4%;
+  z-index: -1;
+  pointer-events: none;
 }
 
 /* ---- Light that moves ----
@@ -87,36 +95,66 @@
   color: var(--tone, var(--primary));
 }
 
-/* A cell of the product wears its color on its top line, the way the line of colors of the bands
-   carries all of them. */
-.pay-feature::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: 2px;
-  background: var(--tone);
-  transform-origin: left;
+/* The corner of a card: the drawing or the film of its part starts inside the card and runs past its
+   right and bottom edges. The drawing sits on a fine grid that takes the color of its part from below;
+   the glass of the drawing blurs that color, so the wash is never topaz itself. */
+.pay-corner,
+.pay-shot {
+  position: relative;
+  margin: auto calc(var(--pay-pad) * -1) calc(var(--pay-pad) * -1) 0;
 }
-
-/* The drawing of a part, on a fine grid that takes the color of its part from below. The glass of
-   the drawing blurs that color, so the wash sits behind the topaz and is never topaz itself. */
-.pay-stage {
-  display: grid;
-  place-items: center;
-  min-height: 380px;
-  padding: clamp(20px, 3vw, 40px);
-  border: 1px solid var(--line);
-  border-radius: 20px;
+/* What comes before the corner keeps 32 px from it; the corner sits on the bottom of the card. */
+.pay-card > :nth-last-child(2) { margin-bottom: 32px; }
+.pay-corner {
+  min-height: 340px;
+  padding: 32px 0 0 32px;
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+  border-top-left-radius: 18px;
   overflow: hidden;
   background:
-    radial-gradient(90% 70% at 50% 110%, color-mix(in srgb, var(--tone, var(--primary)) 26%, transparent), transparent 70%),
+    radial-gradient(90% 80% at 70% 110%, color-mix(in srgb, var(--tone, var(--primary)) 26%, transparent), transparent 70%),
     linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 24px 24px,
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 24px 24px,
-    color-mix(in srgb, var(--foreground) 2%, transparent);
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 24px 24px;
 }
-@media (max-width: 759px) {
-  .pay-stage { min-height: 0; }
+.pay-shot { height: 340px; }
+.pay-shot-tall { height: clamp(340px, 40vw, 480px); }
+@media (min-width: 1200px) {
+  .pay-shot-tall { height: auto; min-height: 460px; margin-top: 0; }
+  .pay-card > .pay-shot-tall { margin-bottom: calc(var(--pay-pad) * -1); }
+  .pay-shot-tall .pay-shot-window { top: 8px; }
 }
+.pay-shot-window {
+  position: absolute;
+  inset: 0 0 0 0;
+  overflow: hidden;
+  border-top: 1px solid color-mix(in srgb, var(--foreground) 14%, transparent);
+  border-left: 1px solid color-mix(in srgb, var(--foreground) 14%, transparent);
+  border-top-left-radius: 14px;
+  background: var(--background);
+  box-shadow: 0 30px 80px -30px color-mix(in srgb, var(--tone, var(--accentio-blue)) 45%, transparent);
+}
+/* The film at about 70 % of its size, so its words stay readable; `--crop` hides its menu. */
+.pay-shot-window video {
+  --film: 760px;
+  display: block;
+  width: var(--film);
+  max-width: none;
+  margin-left: calc(var(--film) * var(--crop, 0) * -1);
+}
+@media (min-width: 760px) {
+  .pay-shot-window video { --film: 1000px; }
+}
+.pay-shot-toggle {
+  z-index: 1;
+  border: 1px solid color-mix(in srgb, var(--foreground) 16%, transparent);
+  background: color-mix(in srgb, var(--background) 82%, transparent);
+  color: var(--foreground);
+}
+
+/* The questions: a line between them, a plus that turns into a minus. */
+.pay-faq { border-top: 1px solid var(--line); }
+.pay-faq-item { border-bottom: 1px solid var(--line); }
 
 /* ---- The bands of the product ----
    The blue of the card on the home page over a fine grid, with the light of the studio from a corner
@@ -290,12 +328,6 @@
       animation: pay-words-leave linear both;
       animation-timeline: scroll(root);
       animation-range: 0 80vh;
-    }
-    /* the line on top of a cell of the product draws itself as the cell comes in */
-    .pay-feature::before {
-      animation: pay-draw linear both;
-      animation-timeline: view();
-      animation-range: entry 10% entry 70%;
     }
     .payments-hero {
       animation: pay-tour-leave linear both;

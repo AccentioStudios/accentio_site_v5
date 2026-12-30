@@ -115,6 +115,39 @@ export interface PaymentsWaitlist {
   talk: { text: string; action: string };
 }
 
+/** A film of the real product: the name of its tab and what it shows. */
+export interface PaymentsFilmCopy {
+  name: string;
+  text: string;
+}
+
+/** The films of the product, recorded on sample data. */
+export interface PaymentsFilms {
+  nav: string;
+  headline: Headline;
+  lead: string;
+  pause: string;
+  play: string;
+  invoices: PaymentsFilmCopy;
+  projects: PaymentsFilmCopy;
+  inbox: PaymentsFilmCopy;
+  audit: PaymentsFilmCopy;
+}
+
+/** A question a company asks before it signs up, and its answer. */
+export interface PaymentsQuestion {
+  question: string;
+  answer: string;
+}
+
+/** The common questions, next to the way to talk to Accentio. */
+export interface PaymentsFaq {
+  nav: string;
+  title: string;
+  lead: string;
+  items: PaymentsQuestion[];
+}
+
 /** Everything the page of Accentio Payments tells. */
 export interface PaymentsPage {
   name: string;
@@ -128,6 +161,7 @@ export interface PaymentsPage {
   /** The link to the portal of the customers, in the header. */
   commandCenter: string;
   overview: { headline: Headline; paragraphs: string[] };
+  films: PaymentsFilms;
   charge: PaymentsFeature;
   invoices: PaymentsFeature;
   contracts: PaymentsFeature;
@@ -137,6 +171,7 @@ export interface PaymentsPage {
   agents: PaymentsFeature;
   security: { nav: string; headline: Headline; lead: string; items: PaymentsSafeguard[] };
   instance: { nav: string; headline: Headline; lead: string; steps: [LabStep, LabStep, LabStep] };
+  faq: PaymentsFaq;
   waitlist: PaymentsWaitlist;
   scenes: PaymentsScenes;
   tour: PaymentsTour;
