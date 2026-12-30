@@ -10,13 +10,18 @@ import { useFilm } from "../../vm/use-film.vm";
  * the height of a wide card.
  */
 export function PaymentsFilm({ id, label, pause, play, crop = 0, tall }: { id: string; label: string; pause: string; play: string; crop?: number; tall?: boolean }) {
-  const { video, playing, toggle } = useFilm();
+  const { video, playing, blocked, toggle } = useFilm();
   return (
     <div className={tall ? "pay-shot pay-shot-tall" : "pay-shot"} style={{ "--crop": crop } as React.CSSProperties}>
       <div className="pay-shot-window">
-        <video ref={video} muted loop playsInline preload="metadata" poster={`/labs/payments/${id}.jpg`} aria-label={label}>
-          <source src={`/labs/payments/${id}.mp4`} type="video/mp4" />
-        </video>
+        {blocked ? (
+          // eslint-disable-next-line @next/next/no-img-element -- an animated image, which next/image would freeze
+          <img src={`/labs/payments/${id}.${playing ? "webp" : "jpg"}`} alt={label} />
+        ) : (
+          <video ref={video} muted loop playsInline preload="metadata" poster={`/labs/payments/${id}.jpg`} aria-label={label}>
+            <source src={`/labs/payments/${id}.mp4`} type="video/mp4" />
+          </video>
+        )}
       </div>
       <button
         type="button"

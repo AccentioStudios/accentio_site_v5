@@ -282,7 +282,7 @@ function Band({ children, transition }: { children: ReactNode; transition?: bool
   );
 }
 
-/** A part of the product in its card: its words, what it lets you do, and its drawing in the corner. */
+/** A part of the product in its card: its words, what it lets you do, and its drawing below them. */
 function Feature({ id, tone, feature, span, scene }: { id: string; tone: Tone; feature: PaymentsFeature; span: 5 | 7; scene: ReactNode }) {
   return (
     <Card id={id} tone={tone} title={feature.headline} lead={feature.lead} className={span === 7 ? "wide:col-span-7" : "wide:col-span-5"}>
