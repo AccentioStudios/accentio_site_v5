@@ -81,12 +81,11 @@ export function PaymentsWaitlist({ copy, lang, privacy, contact }: { copy: Waitl
           onChange={(event) => setEmail(event.target.value)}
         />
       </Field>
-      <Field label={copy.company.label} hint={copy.company.hint}>
+      <Field label={copy.company}>
         <Input
           size="lg"
           autoComplete="organization"
           maxLength={MAX_COMPANY}
-          placeholder={copy.company.placeholder}
           value={company}
           onChange={(event) => setCompany(event.target.value)}
         />

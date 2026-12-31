@@ -90,7 +90,8 @@ export interface PaymentsWaitlist {
   headline: Headline;
   lead: string;
   email: { label: string; placeholder: string; required: string; invalid: string };
-  company: { label: string; placeholder: string; hint: string };
+  /** The label of the company, which says it is optional. */
+  company: string;
   /** The consent the LGPD asks for. The link to the privacy policy goes between `pre` and `post`. */
   consent: { pre: string; link: string; post: string; required: string };
   submit: string;
@@ -132,7 +133,6 @@ export interface PaymentsQuestion {
 export interface PaymentsFaq {
   nav: string;
   title: string;
-  lead: string;
   items: PaymentsQuestion[];
 }
 

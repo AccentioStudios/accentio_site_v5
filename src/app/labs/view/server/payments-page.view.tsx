@@ -212,10 +212,9 @@ export function PaymentsPageView({ page, copy, footer, lang }: { page: PaymentsP
           </div>
         </section>
 
-        <section id="faq" className="pay-wrap pay-section grid scroll-mt-10 gap-10 wide:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] wide:gap-16">
+        <section id="faq" className="pay-wrap pay-section grid scroll-mt-10 gap-10 wide:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] wide:items-baseline wide:gap-16">
           <div className="lab-fade flex flex-col items-start">
             <h2 className="font-headline text-[clamp(24px,2.2vw,30px)] max-rail:text-[20px] leading-[1.2] font-medium tracking-[-0.02em]">{page.faq.title}</h2>
-            <p className="mt-2 text-[16px] text-(--gray-400) max-rail:text-[14px]">{page.faq.lead}</p>
             <a href={TALK} className={cn(buttonVariants({ variant: "outline", shape: "pill" }), "lab-touch mt-6")}>
               {page.waitlist.talk.action}
             </a>
