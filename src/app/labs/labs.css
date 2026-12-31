@@ -27,14 +27,14 @@
   --text-site-label--line-height: 1.5;
 }
 
-/* The index of the page stays on top at every width, 57 px tall, and 83 px on a phone, where the
+/* The index of the page stays on top at every width, 57 px tall, and 93 px on a phone, where the
    logo has its own row. A link to a section and the focus stop right under it. Excelsior only keeps
    that room below 1200 px, where its menu ends. */
 html {
   scroll-padding-top: 57px;
 }
 @media (max-width: 759px) {
-  html { scroll-padding-top: 83px; }
+  html { scroll-padding-top: 93px; }
 }
 
 /* Space at both sides: the content never passes 1280 px, as on the home page. */

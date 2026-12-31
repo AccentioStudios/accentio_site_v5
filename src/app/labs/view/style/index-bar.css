@@ -52,12 +52,12 @@
 
 @media (max-width: 759px) {
   .lab-index {
-    --logo: 14px;
-    --row: 26px; /* what the bar grows, so that the logo has its own row and no link is lost */
+    --logo: 16px;
+    --row: 36px; /* what the bar grows, so that the logo has its own row and no link is lost */
   }
   .lab-index::before { bottom: calc(-1 * var(--row)); }
   /* it comes down from the edge of the bar, ahead of the links, and the cut hides what is still above that edge */
-  .lab-index-logo { top: 14px; transform: translateY(-28px); clip-path: inset(14px -8px -8px); }
+  .lab-index-logo { top: 14px; transform: translateY(-30px); clip-path: inset(16px -8px -8px); }
   .lab-index[data-stuck] .lab-index-logo { clip-path: inset(-14px -8px -8px); }
   /* the list runs from edge to edge of the screen and fades there, so it reads as a list that goes on */
   .lab-index ul {
