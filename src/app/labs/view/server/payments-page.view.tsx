@@ -1,4 +1,5 @@
 import { Children, type ReactNode } from "react";
+import { Badge } from "@accentiostudios/excelsior/react/badge";
 import { buttonVariants } from "@accentiostudios/excelsior/react/button";
 import { cn } from "@accentiostudios/excelsior/react/cn";
 import { Icon } from "@accentiostudios/excelsior/react/icon";
@@ -18,8 +19,10 @@ import { PaymentsWaitlist } from "../client/payments-waitlist.client";
 import { WHITE_PILL } from "../white-pill";
 import { Accent, LabFooter, LabHeader, type LabFooterCopy } from "./lab-parts.view";
 import { LabRoute } from "./lab-route.view";
+import { McpMark } from "./mcp-mark.view";
 import { AccessDetail, BudgetDetail, CodeDetail, DeadlineDetail, DeliverablesDetail, DriveDetail, LanguagesDetail, LogDetail, PixDetail, SavedCardDetail, TotalDetail, TransferDetail } from "./payments-details.view";
 import { AgentsScene, ChargeScene, ContractsScene, InvoicesScene, LicensesScene, ProjectsScene } from "./payments-scenes.view";
+import { PortalScene } from "./payments-portal-scene.view";
 import { PaymentsWorksWith } from "./payments-works-with.view";
 import { Sky, type SkyShape } from "./sky.view";
 
@@ -161,12 +164,12 @@ export function PaymentsPageView({ page, copy, footer, lang }: { page: PaymentsP
                 <ProjectsScene {...scene} />
               </div>
             </article>
-            <Feature id="licenses" tone="coral" sky="swell" feature={page.licenses} {...part} span={7} scene={<LicensesScene {...scene} />}>
+            <Feature id="licenses" tone="coral" sky="swell" feature={page.licenses} badge="SDK" {...part} span={7} scene={<LicensesScene {...scene} />}>
               <LicensesScene {...scene} />
               <CodeDetail />
               <SavedCardDetail {...scene} />
             </Feature>
-            <Feature id="agents" tone="purple" sky="dome" feature={page.agents} {...part} span={5} scene={<AgentsScene {...scene} />}>
+            <Feature id="agents" tone="purple" sky="dome" feature={page.agents} badge={<><McpMark /> MCP</>} {...part} span={5} scene={<AgentsScene {...scene} />}>
               <AgentsScene {...scene} />
               <AccessDetail {...scene} />
               <LogDetail {...scene} />
@@ -184,6 +187,7 @@ export function PaymentsPageView({ page, copy, footer, lang }: { page: PaymentsP
               </a>
             </div>
             <PaymentsFilm id="portal" label={page.portal.film} tall {...film} />
+            <PortalScene copy={page.scenes} />
           </article>
         </section>
 
@@ -325,17 +329,28 @@ function Band({ children, transition }: { children: ReactNode; transition?: bool
 const SPAN = { 4: "wide:col-span-4", 5: "wide:col-span-5", 7: "wide:col-span-7" };
 
 /** What every part shares: the names of its buttons and the ways to get in. */
-type PartProps = { feature: PaymentsFeature; tone: Tone; more: string; close: string; join: string; talk: { href: string; label: string }; children: ReactNode };
+type PartProps = { feature: PaymentsFeature; tone: Tone; badge?: ReactNode; more: string; close: string; join: string; talk: { href: string; label: string }; children: ReactNode };
 
 /** How the three drawings of a window sit on the sky, the wide one first. */
 const PANE_SKIES: SkyShape[] = ["swell", "planes", "dome"];
 
-/** The title of a part and the arrow that opens its window. `children` are the drawings of the window. */
-function PartHead({ feature, tone, more, close, join, talk, children }: PartProps) {
+/**
+ * The title of a part and the arrow that opens its window. `badge` names how a
+ * developer connects to the part: it follows the title, and goes under it where the line is full. `children` are the drawings of the window.
+ */
+function PartHead({ feature, tone, badge, more, close, join, talk, children }: PartProps) {
   const title = <Accent headline={feature.headline} className="pay-tone" />;
   return (
     <div className="pay-part-head">
-      <h3 className={cn("lab-fade", CARD_TITLE)}>{title}</h3>
+      <div className="pay-part-title lab-fade flex flex-wrap items-center gap-x-3 gap-y-2">
+        <h3 className={CARD_TITLE}>{title}</h3>
+        {badge && (
+          // filled with the color of its part, so it stands out next to the title; the mark of MCP blurs at the 12 px that a Badge gives its icons
+          <Badge variant="solid" className="h-6 bg-(--tone) px-2.5 text-[13px] font-semibold text-(--brand-space-blue) [&>svg]:size-4!">
+            {badge}
+          </Badge>
+        )}
+      </div>
       <PaymentsPartDialog label={`${more}: ${feature.nav}`} close={close} title={title} tone={tone} lead={feature.lead} points={feature.points} join={join} talk={talk}>
         {Children.map(children, (drawing, i) => (
           <div className="pay-pane">

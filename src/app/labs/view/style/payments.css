@@ -59,11 +59,14 @@
 
 /* ---- Light that moves ----
    On a cell of the product, a soft light follows a mouse or a pen (use-spotlight.vm.ts), in the color
-   of its part. With reduced motion it is not drawn. */
+   of its part. It shines on the waves, the films and the stills, behind the glass and the words: a
+   film or a still shares its layer and comes before it. With reduced motion it is not drawn. */
+.pay-lit > :is(.pay-shot, .pay-still-window) { z-index: -1; }
 .pay-lit::after {
   content: "";
   position: absolute;
   inset: 0;
+  z-index: -1;
   pointer-events: none;
   opacity: 0;
   background: radial-gradient(420px circle at var(--spot-x, 50%) var(--spot-y, 50%), color-mix(in srgb, var(--tone, var(--accentio-blue)) 16%, transparent), transparent 70%);
@@ -102,7 +105,7 @@
    The title of a part leaves room for the arrow in the corner, whose tip ends on the edge of the text,
    on the middle of the first line. Its button is as large as the card, for the pointer and for a
    screen reader on a phone, which finds a control by its box. */
-.pay-part h3 { padding-right: 32px; }
+.pay-part-title { padding-right: 32px; }
 .pay-open {
   position: absolute;
   inset: 0;
@@ -164,9 +167,9 @@
   .pay-part { --pay-pad: 24px; }
 }
 .pay-shot { height: 340px; }
-.pay-shot-tall { height: clamp(340px, 40vw, 480px); }
+.pay-shot-tall { height: 470px; }
 @media (min-width: 1200px) {
-  .pay-shot-tall { height: auto; min-height: 460px; margin-top: 0; }
+  .pay-shot-tall { min-height: 460px; margin-top: 0; }
   .pay-card > .pay-shot-tall { margin-bottom: calc(var(--pay-pad) * -1); }
   .pay-shot-tall .pay-shot-window { top: 8px; }
 }
@@ -258,13 +261,33 @@
   .pay-still-piece { justify-self: end; width: 340px; margin-right: -92px; }
   /* the window of the panel takes the corner of the card, so the arrow stays at the end of the title */
   .pay-still .pay-part-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
-  .pay-still h3 { padding-right: 0; }
+  .pay-still .pay-part-title { padding-right: 0; }
   /* Here the arrow follows the title, so the button is the arrow and its cover fills the card. */
   .pay-still .pay-open { position: static; }
   .pay-still .pay-open::after { content: ""; position: absolute; inset: 0; z-index: 4; border-radius: 23px; }
   .pay-still .pay-open:focus-visible { box-shadow: none; }
   .pay-still .pay-open:focus-visible::after { box-shadow: inset 0 0 0 3px var(--ring); }
   .pay-still .pay-open-arrow { position: static; margin-top: calc(var(--pay-title) * 0.625 - 10px); }
+}
+
+/* ---- The pieces of the Command center ----
+   Over the film of the portal, which keeps playing: on its left edge the invoice that the customer
+   pays, and on its right the receipt, which shows when the invoice is paid and leaves at the end.
+   They share one layer, so they tell one story and repeat together, and the pointer goes through it
+   to the film. A phone has room only for the invoice. Under the wide screen the film is tall enough
+   to keep its menu over the pieces. */
+.pay-portal { position: absolute; inset: 0; z-index: 1; padding: var(--pay-pad); pointer-events: none; }
+.pay-portal-invoice { position: absolute; inset: auto var(--pay-pad) var(--pay-pad); }
+.pay-portal-receipt { display: none; }
+@media (min-width: 760px) {
+  .pay-shot-tall { height: 540px; }
+  .pay-portal-invoice { right: auto; width: 320px; }
+  .pay-portal-receipt { position: absolute; right: var(--pay-pad); bottom: var(--pay-pad); display: block; width: 272px; }
+}
+@media (min-width: 1200px) {
+  .pay-shot-tall { height: auto; }
+  .pay-portal { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: 40px; }
+  .pay-portal-invoice { position: static; align-self: end; justify-self: end; width: 340px; margin-right: -92px; }
 }
 
 /* ---- The logos under the first words ----
@@ -404,6 +427,7 @@
    the bar that grows. Each piece waits its `--pay-delay`, and in a section also the `--delay` of its
    entrance; what the tap changes waits for `--pay-tap`. With no motion each drawing stays in its first state, and the bars at their value. */
 .pay-swap-in,
+.pay-receipt,
 .pay-cursor { opacity: 0; }
 .pay-bar { width: var(--pay-to); }
 /* a bar that fills after a tap is empty in the first state */
@@ -420,7 +444,10 @@
   background: color-mix(in srgb, var(--white) 80%, transparent);
   opacity: 0;
 }
-.pay-cursor { filter: drop-shadow(0 2px 4px color-mix(in srgb, var(--brand-space-blue) 60%, transparent)); }
+/* what fills a button while the cursor holds it down */
+.pay-hold { background: color-mix(in srgb, var(--white) 45%, transparent); scale: 0 1; transform-origin: left; }
+/* the press shrinks it toward its tip, which stays on the button */
+.pay-cursor { filter: drop-shadow(0 2px 4px color-mix(in srgb, var(--brand-space-blue) 60%, transparent)); transform-origin: 11% 10%; }
 
 @media (prefers-reduced-motion: no-preference) {
   .pay-in,
@@ -430,6 +457,8 @@
   .pay-swap-in,
   .pay-cursor,
   .pay-ripple::after,
+  .pay-hold,
+  .pay-receipt,
   .pay-bar { --at: calc(var(--pay-delay, 0s) + var(--delay, 0ms)); --tap: calc(var(--pay-tap, 2.6s) + var(--delay, 0ms)); }
 
   .pay-in { animation: pay-in 0.45s var(--ease-out) var(--at) both; }
@@ -438,6 +467,9 @@
   .pay-swap-out { animation: pay-out 0.25s ease var(--tap) forwards; }
   .pay-swap-in { animation: pay-pop 0.4s var(--ease-out) calc(var(--tap) + 0.1s) forwards; }
   .pay-cursor { animation: pay-cursor 1.5s cubic-bezier(0.3, 0.7, 0.3, 1) calc(var(--tap) - 1.2s) both; }
+  .pay-cursor-hold { animation: pay-cursor-hold 3s cubic-bezier(0.3, 0.7, 0.3, 1) calc(var(--tap) - 1s) both; }
+  .pay-hold { animation: pay-hold 1.6s linear var(--tap) both; }
+  .pay-receipt { animation: pay-receipt 5.5s linear var(--at) both; }
   .pay-ripple::after { animation: pay-ripple 0.6s ease-out calc(var(--tap) - 0.1s); }
   .pay-bar { width: 0; animation: pay-grow 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) var(--at) forwards; }
 
@@ -467,6 +499,24 @@
   68% { transform: translate(0, 0); }
   76% { transform: scale(0.8); }
   86% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: none; }
+}
+/* it comes in for a second, holds the button for 1.6 and leaves */
+@keyframes pay-cursor-hold {
+  0% { opacity: 0; transform: translate(70px, 60px); }
+  8% { opacity: 1; }
+  30% { transform: translate(0, 0); }
+  34%, 86% { transform: scale(0.8); }
+  92% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: none; }
+}
+@keyframes pay-hold {
+  from { scale: 0 1; }
+  to { scale: 1 1; }
+}
+@keyframes pay-receipt {
+  0% { opacity: 0; transform: translateY(12px); animation-timing-function: var(--ease-out); }
+  9%, 95% { opacity: 1; transform: none; }
   100% { opacity: 0; transform: none; }
 }
 @keyframes pay-flash {

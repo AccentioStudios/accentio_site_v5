@@ -87,8 +87,8 @@ const es: PaymentsPage = {
   },
   agents: {
     nav: "Agentes",
-    headline: { pre: "Pregúntale a ", accent: "Claude", post: " qué falta cobrar" },
-    lead: "Conecta Claude con tu cuenta de Payments por MCP, el estándar para conectar agentes. Hazle preguntas, o pídele que arme un proyecto desde un SOW y deje facturas en borrador para que las revises.",
+    headline: { pre: "Pregúntale a ", accent: "tu IA", post: " qué falta cobrar" },
+    lead: "Conecta la IA que ya usas con tu cuenta de Payments por MCP, el estándar para conectar agentes. Hazle preguntas, o pídele que arme un proyecto desde un SOW y deje facturas en borrador para que las revises.",
     points: [
       "Decide qué puede hacer cada agente.",
       "Corta su acceso cuando quieras.",
@@ -188,6 +188,7 @@ const es: PaymentsPage = {
       answer: "Falta pagar la factura del catálogo y facturar el carrito. Dejé la factura del carrito en borrador para que la revises.",
       draft: "Borrador",
     },
+    portal: { hold: "Mantén presionado para pagar", holding: "Sigue presionando…", paid: "Pago recibido", receipt: "Recibo", amount: "Monto", method: "Medio", sent: "Enviado a tu correo" },
     details: {
       pix: { title: "Paga con Pix", copy: "Copiar código Pix", copied: "Código copiado" },
       transfer: { amount: "Monto a transferir", reference: "Referencia o concepto" },
@@ -196,8 +197,8 @@ const es: PaymentsPage = {
       drive: { save: "Exportar a Google Drive", saved: "Exportado a Google Drive" },
       project: { deliverables: "Entregables", design: "Descubrimiento y diseño", catalog: "Catálogo de productos", stores: "Publicación en las tiendas", doing: "En curso", budget: "Presupuesto", paid: "Pagado", due: "Por pagar", left: "Por facturar" },
       savedCard: { savedIn: "Guardada en", pay: "Pagar" },
-      access: { title: "Lo que puede hacer", read: "Ver facturas y proyectos", draft: "Crear borradores", issue: "Emitir facturas" },
-      log: { title: "Lo que hizo Claude", read: "Consultó las facturas", draft: "Creó el borrador" },
+      access: { agent: "Tu IA", title: "Lo que puede hacer", read: "Ver facturas y proyectos", draft: "Crear borradores", issue: "Emitir facturas" },
+      log: { title: "Lo que hizo tu IA", read: "Consultó las facturas", draft: "Creó el borrador" },
     },
   },
 };
@@ -288,8 +289,8 @@ const en: PaymentsPage = {
   },
   agents: {
     nav: "Agents",
-    headline: { pre: "Ask ", accent: "Claude", post: " who still owes you money" },
-    lead: "Connect Claude to your Payments account over MCP, the standard for connecting agents. Ask it questions, have it set up a project from an SOW, or have it draft invoices for you to review.",
+    headline: { pre: "Ask ", accent: "your AI", post: " who still owes you money" },
+    lead: "Connect the AI you already use to your Payments account over MCP, the standard for connecting agents. Ask it questions, have it set up a project from an SOW, or have it draft invoices for you to review.",
     points: [
       "Decide what each agent can do.",
       "Cut its access at any time.",
@@ -389,6 +390,7 @@ const en: PaymentsPage = {
       answer: "The catalog invoice is unpaid and the cart is not invoiced yet. I left the cart invoice as a draft for you to review.",
       draft: "Draft",
     },
+    portal: { hold: "Press and hold to pay", holding: "Keep holding…", paid: "Payment received", receipt: "Receipt", amount: "Amount", method: "Method", sent: "Sent to your email" },
     details: {
       pix: { title: "Pay with Pix", copy: "Copy Pix code", copied: "Code copied" },
       transfer: { amount: "Amount to transfer", reference: "Reference or memo" },
@@ -397,8 +399,8 @@ const en: PaymentsPage = {
       drive: { save: "Export to Google Drive", saved: "Exported to Google Drive" },
       project: { deliverables: "Deliverables", design: "Discovery and design", catalog: "Product catalog", stores: "App store release", doing: "In progress", budget: "Budget", paid: "Paid", due: "Due", left: "Left to invoice" },
       savedCard: { savedIn: "Saved in", pay: "Pay" },
-      access: { title: "What it can do", read: "See invoices and projects", draft: "Create drafts", issue: "Issue invoices" },
-      log: { title: "What Claude did", read: "Looked up the invoices", draft: "Created the draft" },
+      access: { agent: "Your AI", title: "What it can do", read: "See invoices and projects", draft: "Create drafts", issue: "Issue invoices" },
+      log: { title: "What your AI did", read: "Looked up the invoices", draft: "Created the draft" },
     },
   },
 };
@@ -489,8 +491,8 @@ const pt: PaymentsPage = {
   },
   agents: {
     nav: "Agentes",
-    headline: { pre: "Pergunte ao ", accent: "Claude", post: " o que falta cobrar" },
-    lead: "Conecte o Claude à sua conta do Payments por MCP, o padrão para conectar agentes. Faça perguntas, peça para montar um projeto a partir de um SOW ou para deixar faturas em rascunho para você revisar.",
+    headline: { pre: "Pergunte à ", accent: "sua IA", post: " o que falta cobrar" },
+    lead: "Conecte a IA que você já usa à sua conta do Payments por MCP, o padrão para conectar agentes. Faça perguntas, peça para montar um projeto a partir de um SOW ou para deixar faturas em rascunho para você revisar.",
     points: [
       "Decida o que cada agente pode fazer.",
       "Corte o acesso quando quiser.",
@@ -590,6 +592,7 @@ const pt: PaymentsPage = {
       answer: "Falta pagar a fatura do catálogo e faturar o carrinho. Deixei a fatura do carrinho em rascunho para você revisar.",
       draft: "Rascunho",
     },
+    portal: { hold: "Mantenha pressionado para pagar", holding: "Continue pressionando…", paid: "Pagamento recebido", receipt: "Recibo", amount: "Valor", method: "Meio", sent: "Enviado para seu e-mail" },
     details: {
       pix: { title: "Pague com Pix", copy: "Copiar código Pix", copied: "Código copiado" },
       transfer: { amount: "Valor a transferir", reference: "Referência ou mensagem" },
@@ -598,8 +601,8 @@ const pt: PaymentsPage = {
       drive: { save: "Exportar para o Google Drive", saved: "Exportado para o Google Drive" },
       project: { deliverables: "Entregas", design: "Descoberta e design", catalog: "Catálogo de produtos", stores: "Publicação nas lojas", doing: "Em andamento", budget: "Orçamento", paid: "Pago", due: "A pagar", left: "A faturar" },
       savedCard: { savedIn: "Salvo em", pay: "Pagar" },
-      access: { title: "O que ele pode fazer", read: "Ver faturas e projetos", draft: "Criar rascunhos", issue: "Emitir faturas" },
-      log: { title: "O que o Claude fez", read: "Consultou as faturas", draft: "Criou o rascunho" },
+      access: { agent: "Sua IA", title: "O que ela pode fazer", read: "Ver faturas e projetos", draft: "Criar rascunhos", issue: "Emitir faturas" },
+      log: { title: "O que sua IA fez", read: "Consultou as faturas", draft: "Criou o rascunho" },
     },
   },
 };
