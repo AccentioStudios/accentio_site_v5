@@ -42,6 +42,8 @@ export interface PaymentsScenes {
   projects: { cart: string; done: string; of: string; issue: string };
   licenses: { title: string; renews: string; courtesy: string; cancels: string };
   agents: { question: string; answer: string; draft: string };
+  /** What the customer does in the Command center: the button to hold, in its three states, and the receipt it gets. */
+  portal: { hold: string; holding: string; paid: string; receipt: string; amount: string; method: string; sent: string };
   details: PaymentsDetails;
 }
 

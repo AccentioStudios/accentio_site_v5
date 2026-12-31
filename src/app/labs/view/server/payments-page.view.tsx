@@ -22,6 +22,7 @@ import { LabRoute } from "./lab-route.view";
 import { McpMark } from "./mcp-mark.view";
 import { AccessDetail, BudgetDetail, CodeDetail, DeadlineDetail, DeliverablesDetail, DriveDetail, LanguagesDetail, LogDetail, PixDetail, SavedCardDetail, TotalDetail, TransferDetail } from "./payments-details.view";
 import { AgentsScene, ChargeScene, ContractsScene, InvoicesScene, LicensesScene, ProjectsScene } from "./payments-scenes.view";
+import { PortalScene } from "./payments-portal-scene.view";
 import { PaymentsWorksWith } from "./payments-works-with.view";
 import { Sky, type SkyShape } from "./sky.view";
 
@@ -186,6 +187,7 @@ export function PaymentsPageView({ page, copy, footer, lang }: { page: PaymentsP
               </a>
             </div>
             <PaymentsFilm id="portal" label={page.portal.film} tall {...film} />
+            <PortalScene copy={page.scenes} />
           </article>
         </section>
 
@@ -343,7 +345,8 @@ function PartHead({ feature, tone, badge, more, close, join, talk, children }: P
       <div className="pay-part-title lab-fade flex flex-wrap items-center gap-x-3 gap-y-2">
         <h3 className={CARD_TITLE}>{title}</h3>
         {badge && (
-          <Badge variant="soft" tone="neutral">
+          // the mark of MCP blurs at the 12 px that a Badge gives its icons
+          <Badge variant="soft" tone="neutral" className="[&>svg]:size-4!">
             {badge}
           </Badge>
         )}

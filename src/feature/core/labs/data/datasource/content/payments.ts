@@ -188,6 +188,7 @@ const es: PaymentsPage = {
       answer: "Falta pagar la factura del catálogo y facturar el carrito. Dejé la factura del carrito en borrador para que la revises.",
       draft: "Borrador",
     },
+    portal: { hold: "Mantén presionado para pagar", holding: "Sigue presionando…", paid: "Pago recibido", receipt: "Recibo", amount: "Monto", method: "Medio", sent: "Enviado a tu correo" },
     details: {
       pix: { title: "Paga con Pix", copy: "Copiar código Pix", copied: "Código copiado" },
       transfer: { amount: "Monto a transferir", reference: "Referencia o concepto" },
@@ -389,6 +390,7 @@ const en: PaymentsPage = {
       answer: "The catalog invoice is unpaid and the cart is not invoiced yet. I left the cart invoice as a draft for you to review.",
       draft: "Draft",
     },
+    portal: { hold: "Press and hold to pay", holding: "Keep holding…", paid: "Payment received", receipt: "Receipt", amount: "Amount", method: "Method", sent: "Sent to your email" },
     details: {
       pix: { title: "Pay with Pix", copy: "Copy Pix code", copied: "Code copied" },
       transfer: { amount: "Amount to transfer", reference: "Reference or memo" },
@@ -590,6 +592,7 @@ const pt: PaymentsPage = {
       answer: "Falta pagar a fatura do catálogo e faturar o carrinho. Deixei a fatura do carrinho em rascunho para você revisar.",
       draft: "Rascunho",
     },
+    portal: { hold: "Mantenha pressionado para pagar", holding: "Continue pressionando…", paid: "Pagamento recebido", receipt: "Recibo", amount: "Valor", method: "Meio", sent: "Enviado para seu e-mail" },
     details: {
       pix: { title: "Pague com Pix", copy: "Copiar código Pix", copied: "Código copiado" },
       transfer: { amount: "Valor a transferir", reference: "Referência ou mensagem" },

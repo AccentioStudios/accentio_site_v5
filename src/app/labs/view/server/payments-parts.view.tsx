@@ -138,10 +138,10 @@ export function FakeButton({ children, className, ripple, secondary }: { childre
   );
 }
 
-/** The cursor that comes in and taps a button. `className` puts it over the button. */
-export function Cursor({ className }: { className: string }) {
+/** The cursor that comes in and taps a button, or holds it down with `hold`. `className` puts it over the button. */
+export function Cursor({ className, hold }: { className: string; hold?: boolean }) {
   return (
-    <svg viewBox="0 0 20 20" aria-hidden="true" className={cn("pay-cursor absolute z-3 size-5", className)}>
+    <svg viewBox="0 0 20 20" aria-hidden="true" className={cn("pay-cursor absolute z-3 size-5", hold && "pay-cursor-hold", className)}>
       <path d="M3 2l12.5 7.2-5.6 1.3-2.6 5.3z" fill="var(--white)" stroke="var(--brand-space-blue)" strokeWidth="1.2" strokeLinejoin="round" />
     </svg>
   );
