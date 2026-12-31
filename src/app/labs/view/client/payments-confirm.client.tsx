@@ -30,12 +30,12 @@ export function PaymentsConfirm({ copy, lang, pill }: { copy: ConfirmCopy; lang:
       </span>
       {/* one region for every answer, so a screen reader hears the change */}
       <div role="status">
-        <h1 className="mt-6 font-headline text-[clamp(28px,3vw,40px)] leading-[1.15] font-semibold tracking-[-0.025em] text-balance">{copy[phase].title}</h1>
-        <p className="mx-auto mt-4 max-w-[44ch] text-[17px] leading-[1.6] text-balance text-(--pay-muted)">{copy[phase].text}</p>
+        <h1 className="mt-6 font-headline text-[clamp(28px,3vw,40px)] max-rail:text-[24px] leading-[1.15] font-semibold tracking-[-0.025em] text-balance">{copy[phase].title}</h1>
+        <p className="mx-auto mt-4 max-w-[44ch] text-[17px] leading-[1.6] text-balance text-(--pay-muted) max-rail:text-[15px]">{copy[phase].text}</p>
       </div>
       {phase === "working" && (
         <noscript>
-          <p className="mt-4 text-[17px] leading-[1.6]">{copy.noScript}</p>
+          <p className="mt-4 text-[17px] leading-[1.6] max-rail:text-[15px]">{copy.noScript}</p>
         </noscript>
       )}
       <div className="mt-8 flex min-h-12 flex-wrap items-center justify-center gap-x-6 gap-y-3">

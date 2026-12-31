@@ -14,6 +14,11 @@
   .payments-page { --pay-pad: 32px; }
 }
 .pay-wrap { margin-inline: max(16px, var(--site-gutter)); }
+/* The words of the shared steps take the sizes this page has on a phone. */
+@media (max-width: 759.98px) {
+  .payments-page .lab-route h3 { font-size: 16px; line-height: 1.45; }
+  .payments-page .lab-route p, .pay-works { font-size: 14px; }
+}
 .pay-section { padding-block: clamp(56px, 8vw, 112px) 0; }
 .pay-section:last-child { padding-bottom: clamp(56px, 8vw, 112px); }
 .pay-bento {

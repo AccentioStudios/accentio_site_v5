@@ -80,15 +80,15 @@ export function PaymentsPageView({ page, copy, footer, lang }: { page: PaymentsP
             <span aria-hidden="true" className="pay-hero-light">
               <GrainLight colors={HERO_LIGHTS} />
             </span>
-            <h1 className="font-headline text-[clamp(44px,5.6vw,76px)] leading-[1.04] font-semibold tracking-[-0.035em]">{page.name}</h1>
-            <p className="mt-6 max-w-[48ch] text-[clamp(17px,1.5vw,20px)] leading-[1.5] font-medium text-balance">
+            <h1 className="font-headline text-[clamp(44px,5.6vw,76px)] max-rail:text-[36px] leading-[1.04] font-semibold tracking-[-0.035em]">{page.name}</h1>
+            <p className="mt-6 max-w-[48ch] text-[clamp(17px,1.5vw,20px)] max-rail:mt-4 max-rail:text-[15px] leading-[1.5] font-medium text-balance">
               <Accent headline={sentence(page.statement)} className="text-(--accentio-blue-variant)" />
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
-              <a href="#waitlist" className={cn(buttonVariants({ size: "cta-lg", shape: "pill" }), WHITE_PILL, "max-rail:h-12 max-rail:px-5")}>
+              <a href="#waitlist" className={cn(buttonVariants({ size: "cta-lg", shape: "pill" }), WHITE_PILL, "max-rail:h-11 max-rail:px-5 max-rail:text-[15px]")}>
                 {page.join}
               </a>
-              <a href={COMMAND_CENTER} className="inline-flex min-h-11 items-center gap-1.5 rounded-sm font-medium underline-offset-4 outline-hidden hover:underline focus-visible:ring-3 focus-visible:ring-ring">
+              <a href={COMMAND_CENTER} className="inline-flex min-h-11 items-center gap-1.5 rounded-sm font-medium max-rail:text-[15px] underline-offset-4 outline-hidden hover:underline focus-visible:ring-3 focus-visible:ring-ring">
                 {page.commandCenter}
                 <Icon name="arrow-right" size={16} />
               </a>
@@ -104,10 +104,10 @@ export function PaymentsPageView({ page, copy, footer, lang }: { page: PaymentsP
         <LabSectionNav items={sections} label={copy.sectionsLabel} logo={{ href: `${home}#labs`, label: copy.backToLabs }} action={{ href: "#waitlist", label: page.waitlist.nav }} />
 
         <section className="pay-wrap pay-section grid gap-8 wide:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] wide:gap-16">
-          <h2 className="lab-fade max-w-[16ch] font-headline text-[clamp(26px,2.6vw,36px)] leading-[1.15] font-medium tracking-[-0.02em] text-balance">
+          <h2 className="lab-fade max-w-[16ch] font-headline text-[clamp(26px,2.6vw,36px)] max-rail:text-[22px] leading-[1.15] font-medium tracking-[-0.02em] text-balance">
             <Accent headline={page.overview.headline} className="lab-accent inline-block origin-bottom text-(--accentio-blue-variant)" />
           </h2>
-          <div className="flex flex-col gap-5 text-[17px] leading-[1.6] text-pretty text-(--gray-400)">
+          <div className="flex flex-col gap-5 text-[17px] leading-[1.6] max-rail:gap-4 max-rail:text-[15px] text-pretty text-(--gray-400)">
             {page.overview.paragraphs.map((text, i) => (
               <p key={text} className={cn("lab-fade max-w-[58ch]", i === page.overview.paragraphs.length - 1 && "text-foreground")}>{text}</p>
             ))}
@@ -159,7 +159,7 @@ export function PaymentsPageView({ page, copy, footer, lang }: { page: PaymentsP
             <Sky shape="swell" />
             <div className="flex flex-col items-start gap-8 wide:py-4">
               <CardWords title={page.portal.headline} lead={page.portal.lead} />
-              <a href={COMMAND_CENTER} className={cn(buttonVariants({ size: "cta-lg", shape: "pill" }), WHITE_PILL, "lab-fade")}>
+              <a href={COMMAND_CENTER} className={cn(buttonVariants({ size: "cta-lg", shape: "pill" }), WHITE_PILL, "lab-fade max-rail:h-11 max-rail:px-5 max-rail:text-[15px]")}>
                 {page.portal.action}
               </a>
             </div>
@@ -172,8 +172,8 @@ export function PaymentsPageView({ page, copy, footer, lang }: { page: PaymentsP
           <dl className="pay-bento mt-10">
             {page.security.items.map((item) => (
               <div key={item.title} className="pay-card pay-lit lab-fade wide:col-span-6">
-                <dt className="font-headline text-[19px] leading-7 font-medium tracking-[-0.01em] text-balance">{item.title}</dt>
-                <dd className="mt-2 max-w-[52ch] text-[16px] leading-[1.55] text-pretty text-(--gray-400)">{item.text}</dd>
+                <dt className="font-headline text-[19px] leading-[1.45] font-medium tracking-[-0.01em] max-rail:text-[16px] text-balance">{item.title}</dt>
+                <dd className="mt-2 max-w-[52ch] text-[16px] leading-[1.55] text-pretty text-(--gray-400) max-rail:text-[14px]">{item.text}</dd>
               </div>
             ))}
           </dl>
@@ -188,8 +188,8 @@ export function PaymentsPageView({ page, copy, footer, lang }: { page: PaymentsP
 
         <section id="faq" className="pay-wrap pay-section grid scroll-mt-10 gap-10 wide:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] wide:gap-16">
           <div className="lab-fade flex flex-col items-start">
-            <h2 className="font-headline text-[clamp(24px,2.2vw,30px)] leading-[1.2] font-medium tracking-[-0.02em]">{page.faq.title}</h2>
-            <p className="mt-2 text-[16px] text-(--gray-400)">{page.faq.lead}</p>
+            <h2 className="font-headline text-[clamp(24px,2.2vw,30px)] max-rail:text-[20px] leading-[1.2] font-medium tracking-[-0.02em]">{page.faq.title}</h2>
+            <p className="mt-2 text-[16px] text-(--gray-400) max-rail:text-[14px]">{page.faq.lead}</p>
             <a href={TALK} className={cn(buttonVariants({ variant: "outline", shape: "pill" }), "lab-touch mt-6")}>
               {page.waitlist.talk.action}
             </a>
@@ -197,11 +197,11 @@ export function PaymentsPageView({ page, copy, footer, lang }: { page: PaymentsP
           <div className="pay-faq">
             {page.faq.items.map((item, i) => (
               <details key={item.question} className="pay-fold pay-faq-item" open={i === 0}>
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 rounded-sm py-5 text-[17px] leading-6 font-medium outline-hidden focus-visible:ring-3 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 rounded-sm py-5 text-[17px] leading-6 font-medium max-rail:py-4 max-rail:text-[15px] outline-hidden focus-visible:ring-3 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
                   {item.question}
                   <FoldSign />
                 </summary>
-                <p className="max-w-[60ch] pb-6 text-[16px] leading-[1.6] text-pretty text-(--gray-400)">{item.answer}</p>
+                <p className="max-w-[60ch] pb-6 text-[16px] leading-[1.6] max-rail:text-[14px] text-pretty text-(--gray-400)">{item.answer}</p>
               </details>
             ))}
           </div>
@@ -231,7 +231,7 @@ const sentence = (headline: Headline): Headline => ({ ...headline, post: `${head
  */
 function Words({ headline, lead }: { headline: Headline; lead: string }) {
   return (
-    <div className="lab-fade max-w-[34ch] font-headline text-[clamp(22px,2.1vw,28px)] leading-[1.3] font-medium tracking-[-0.015em] text-pretty">
+    <div className="lab-fade max-w-[34ch] font-headline text-[clamp(22px,2.1vw,28px)] max-rail:text-[18px] leading-[1.3] font-medium tracking-[-0.015em] text-pretty">
       <h2 className="inline text-foreground">
         <Accent headline={sentence(headline)} className="lab-accent inline-block origin-bottom pay-tone" />
       </h2>{" "}
@@ -246,7 +246,7 @@ function Lead({ text }: { text: string }) {
   const first = cut < 0 ? text : text.slice(0, cut + 1);
   const rest = cut < 0 ? "" : text.slice(cut + 1);
   return (
-    <p className="mt-3 max-w-[52ch] text-[16px] leading-[1.55] text-pretty text-(--pay-muted)">
+    <p className="mt-3 max-w-[52ch] text-[16px] leading-[1.55] text-pretty text-(--pay-muted) max-rail:mt-2 max-rail:text-[14px]">
       <span className="text-foreground">{first}</span>
       {rest}
     </p>
@@ -257,7 +257,7 @@ function Lead({ text }: { text: string }) {
 function CardWords({ title, lead, center }: { title: Headline | string; lead: string; center?: boolean }) {
   return (
     <div className={cn("lab-fade", center && "rail:text-center rail:[&>p]:mx-auto")}>
-      <h3 className="font-headline text-[clamp(20px,1.7vw,23px)] leading-[1.25] font-medium tracking-[-0.015em] text-balance">
+      <h3 className="font-headline text-[clamp(20px,1.7vw,23px)] max-rail:text-[17px] leading-[1.25] font-medium tracking-[-0.015em] text-balance">
         {typeof title === "string" ? title : <Accent headline={title} className="pay-tone" />}
       </h3>
       <Lead text={lead} />
@@ -315,7 +315,7 @@ function Feature({ id, tone, sky, feature, more, span, alone, scene }: { id: str
         <summary aria-label={`${more}: ${feature.nav}`} className="absolute top-[calc(var(--pay-pad)-8px)] right-[calc(var(--pay-pad)-16px)] grid size-11 cursor-pointer list-none place-items-center rounded-full outline-hidden focus-visible:ring-3 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
           <FoldSign />
         </summary>
-        <ul className="flex flex-col gap-2 pt-5 text-[15px] leading-[1.5] text-(--pay-muted)">
+        <ul className="flex flex-col gap-2 pt-5 text-[15px] leading-[1.5] text-(--pay-muted) max-rail:pt-4 max-rail:text-[14px]">
           {feature.points.map((point) => (
             <li key={point} className="flex gap-2.5">
               <Icon name="check" size={16} className="pay-tone mt-[3px] flex-none" />

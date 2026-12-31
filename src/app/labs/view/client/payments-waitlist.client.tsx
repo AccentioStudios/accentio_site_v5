@@ -48,7 +48,7 @@ export function PaymentsWaitlist({ copy, lang, privacy, contact }: { copy: Waitl
         <span className="grid size-11 place-items-center rounded-full bg-success/16 text-success">
           <Icon name="mail" size={20} />
         </span>
-        <h3 className="font-headline text-[26px] leading-8 font-bold">{copy.sent.title}</h3>
+        <h3 className="font-headline text-[26px] leading-[1.25] font-bold max-rail:text-[20px]">{copy.sent.title}</h3>
         <p className="font-medium break-all">{email.trim()}</p>
         <p className="max-w-[46ch] text-site-body text-pretty text-muted-foreground">{copy.sent.text}</p>
         <Button
