@@ -151,18 +151,21 @@ export interface PaymentsPage {
   join: string;
   /** The link to the portal of the customers, in the header. */
   commandCenter: string;
-  overview: { headline: Headline; paragraphs: string[] };
+  overview: { headline: Headline; text: string };
   films: PaymentsFilms;
   /** The arrow that opens the window of a part, and the button that closes it. */
   more: string;
   close: string;
+  /** The name in the index of the six parts of the product that follow. */
+  features: string;
   charge: PaymentsFeature;
   invoices: PaymentsFeature;
   contracts: PaymentsFeature;
   /** `still` says what the picture of the panel shows, for a screen reader. */
   projects: PaymentsFeature & { still: string };
   licenses: PaymentsFeature;
-  portal: PaymentsFeature & { action: string };
+  /** `film` says what its film shows, for a screen reader. */
+  portal: { nav: string; headline: Headline; action: string; film: string };
   agents: PaymentsFeature;
   security: { nav: string; headline: Headline; lead: string; items: PaymentsSafeguard[] };
   instance: { nav: string; headline: Headline; lead: string; steps: [LabStep, LabStep, LabStep] };
