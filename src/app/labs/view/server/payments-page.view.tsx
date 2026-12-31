@@ -50,12 +50,7 @@ export function PaymentsPageView({ page, copy, footer, lang }: { page: PaymentsP
   const part = { more: page.more, close: page.close, join: page.join, talk: { href: TALK, label: page.waitlist.talk.action } };
   const sections = [
     { id: "live", label: page.films.nav },
-    { id: "charge", label: page.charge.nav },
-    { id: "invoices", label: page.invoices.nav },
-    { id: "contracts", label: page.contracts.nav },
-    { id: "projects", label: page.projects.nav },
-    { id: "licenses", label: page.licenses.nav },
-    { id: "agents", label: page.agents.nav },
+    { id: "features", label: page.features },
     { id: "command-center", label: page.portal.nav },
     { id: "security", label: page.security.nav },
     { id: "instance", label: page.instance.nav },
@@ -105,15 +100,11 @@ export function PaymentsPageView({ page, copy, footer, lang }: { page: PaymentsP
 
         <LabSectionNav items={sections} label={copy.sectionsLabel} logo={{ href: `${home}#labs`, label: copy.backToLabs }} action={{ href: "#waitlist", label: page.waitlist.nav }} />
 
-        <section className="pay-wrap pay-section grid gap-8 wide:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] wide:gap-16">
-          <h2 className="lab-fade max-w-[16ch] font-headline text-[clamp(26px,2.6vw,36px)] max-rail:text-[22px] leading-[1.15] font-medium tracking-[-0.02em] text-balance">
+        <section className="pay-wrap pay-section grid gap-5 wide:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] wide:items-baseline wide:gap-16">
+          <h2 className="lab-fade max-w-[16ch] max-rail:max-w-[20ch] font-headline text-[clamp(26px,2.6vw,36px)] max-rail:text-[22px] leading-[1.15] font-medium tracking-[-0.02em] text-balance">
             <Accent headline={page.overview.headline} className="lab-accent inline-block origin-bottom text-(--accentio-blue-variant)" />
           </h2>
-          <div className="flex flex-col gap-5 text-[17px] leading-[1.6] max-rail:gap-4 max-rail:text-[15px] text-pretty text-(--gray-400)">
-            {page.overview.paragraphs.map((text, i) => (
-              <p key={text} className={cn("lab-fade max-w-[58ch]", i === page.overview.paragraphs.length - 1 && "text-foreground")}>{text}</p>
-            ))}
-          </div>
+          <p className="lab-fade max-w-[58ch] text-[17px] leading-[1.6] text-pretty max-rail:text-[15px] max-rail:text-balance">{page.overview.text}</p>
         </section>
 
         <section id="live" className="pay-wrap pay-section scroll-mt-10">
@@ -131,7 +122,7 @@ export function PaymentsPageView({ page, copy, footer, lang }: { page: PaymentsP
           </div>
         </section>
 
-        <section className="pay-wrap pay-section">
+        <section id="features" aria-label={page.features} className="pay-wrap pay-section scroll-mt-10">
           <div className="pay-bento">
             <Feature id="charge" tone="blue" sky="swell" feature={page.charge} {...part} span={4} scene={<ChargeScene {...scene} />}>
               <ChargeScene {...scene} />
@@ -184,12 +175,12 @@ export function PaymentsPageView({ page, copy, footer, lang }: { page: PaymentsP
           <article data-tone="coral" className="pay-card pay-lit flex flex-col wide:grid wide:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] wide:gap-10">
             <Sky shape="swell" />
             <div className="flex flex-col items-start gap-8 wide:py-4">
-              <CardWords title={page.portal.headline} lead={page.portal.lead} />
+              <CardWords title={page.portal.headline} />
               <a href={COMMAND_CENTER} className={cn(buttonVariants({ size: "cta-lg", shape: "pill" }), WHITE_PILL, "lab-fade max-rail:h-11 max-rail:px-5 max-rail:text-[15px]")}>
                 {page.portal.action}
               </a>
             </div>
-            <PaymentsFilm id="portal" label={page.portal.lead} tall {...film} />
+            <PaymentsFilm id="portal" label={page.portal.film} tall {...film} />
           </article>
         </section>
 
@@ -271,7 +262,7 @@ function Lead({ text }: { text: string }) {
   const first = cut < 0 ? text : text.slice(0, cut + 1);
   const rest = cut < 0 ? "" : text.slice(cut + 1);
   return (
-    <p className="mt-3 max-w-[52ch] text-[16px] leading-[1.55] text-pretty text-(--pay-muted) max-rail:mt-2 max-rail:text-[14px]">
+    <p className="mt-3 max-w-[52ch] text-[16px] leading-[1.55] text-pretty text-(--pay-muted) max-rail:mt-2 max-rail:text-[14px] max-rail:text-balance">
       <span className="text-foreground">{first}</span>
       {rest}
     </p>
@@ -280,14 +271,14 @@ function Lead({ text }: { text: string }) {
 
 const CARD_TITLE = "font-headline text-(length:--pay-title) leading-[1.25] font-medium tracking-[-0.015em] text-balance";
 
-/** The words of a card: its title on its own line and its lead in two tones under it. */
-function CardWords({ title, lead, center }: { title: Headline | string; lead: string; center?: boolean }) {
+/** The words of a card: its title on its own line and, if it has one, its lead in two tones under it. */
+function CardWords({ title, lead, center }: { title: Headline | string; lead?: string; center?: boolean }) {
   return (
     <div className={cn("lab-fade", center && "rail:text-center rail:[&>p]:mx-auto")}>
       <h3 className={CARD_TITLE}>
         {typeof title === "string" ? title : <Accent headline={title} className="pay-tone" />}
       </h3>
-      <Lead text={lead} />
+      {lead && <Lead text={lead} />}
     </div>
   );
 }
