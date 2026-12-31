@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { SITE_URL } from "@/bootstrap/config/site";
 import { LANGS, LANG_TAGS, OG_LOCALES, isLang, type Lang } from "@/bootstrap/i18n/locale";
 import { getHome } from "@/app/home/controllers/home.controller";
 import { getLabsCopy, getPaymentsPage } from "@/app/labs/controllers/labs.controller";
 import { PaymentsPageView } from "@/app/labs/view/server/payments-page.view";
-
-const SITE_URL = "https://accentiostudios.com";
 
 type Params = Promise<{ locale: string }>;
 

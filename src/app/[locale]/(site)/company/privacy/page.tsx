@@ -3,11 +3,11 @@ import type { CSSProperties } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Material } from "@/excelsior";
+import { SITE_URL } from "@/bootstrap/config/site";
 import { LANGS, LANG_TAGS, OG_LOCALES, isLang } from "@/bootstrap/i18n/locale";
 import { LanguageSwitcher } from "@/app/_components/language-switcher.client";
 import { PRIVACY, COMPANY } from "./content";
 
-const SITE_URL = "https://accentiostudios.com";
 const CNPJ = "45.024.263/0001-79";
 const PRIVACY_EMAIL = "hello@accentiostudios.com";
 /** Registered address in the CNPJ record (Decreto 7.962/2013, art. 2, II). */

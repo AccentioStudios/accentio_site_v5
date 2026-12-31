@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { SITE_URL } from "@/bootstrap/config/site";
 import { LANGS, LANG_TAGS, OG_LOCALES, isLang, type Lang } from "@/bootstrap/i18n/locale";
 import { getHome } from "@/app/home/controllers/home.controller";
 import { getLabProject, getLabsCopy } from "@/app/labs/controllers/labs.controller";
@@ -10,8 +11,6 @@ import { ManekiForms } from "@/app/labs/view/server/maneki-forms.view";
 import { ManekiPanel } from "@/app/labs/view/server/maneki-panel.view";
 import { ManekiPatterns } from "@/app/labs/view/server/maneki-patterns.view";
 import { LAB_SLUGS, isLabSlug, type LabSlug } from "@/feature/core/labs/domain/entity/lab-project.entity";
-
-const SITE_URL = "https://accentiostudios.com";
 
 type Params = Promise<{ locale: string; slug: string }>;
 

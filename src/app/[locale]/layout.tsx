@@ -1,9 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
+import { SITE_URL } from "@/bootstrap/config/site";
 import { LANGS, LANG_TAGS, OG_LOCALES, isLang, type Lang } from "@/bootstrap/i18n/locale";
-
-const SITE_URL = "https://accentiostudios.com";
 
 /** Per-language title/description + the social card shipped for each. */
 const META: Record<Lang, { title: string; description: string; ogImage: string; alt: string }> = {
