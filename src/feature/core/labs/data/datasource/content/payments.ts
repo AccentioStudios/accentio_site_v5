@@ -12,6 +12,7 @@ const es: PaymentsPage = {
   overview: {
     headline: { pre: "Un registro para ", accent: "todo", post: " lo que cobras" },
     text: "Cada pago queda con su cliente, su factura y su proyecto.",
+    more: "Da igual si entró por Stripe, Mercado Pago, PayPal o transferencia. Payments les avisa a tu cliente y a tu equipo de finanzas, y a fin de mes nadie suma a mano.",
   },
   films: {
     nav: "El panel",
@@ -212,6 +213,7 @@ const en: PaymentsPage = {
   overview: {
     headline: { pre: "One ledger for ", accent: "everything", post: " you bill" },
     text: "Each payment stays with its customer, its invoice and its project.",
+    more: "It doesn't matter if it came through Stripe, Mercado Pago, PayPal or a bank transfer. Payments notifies your customer and your finance team, and nobody adds it all up by hand at the end of the month.",
   },
   films: {
     nav: "The panel",
@@ -412,6 +414,7 @@ const pt: PaymentsPage = {
   overview: {
     headline: { pre: "Um registro para ", accent: "tudo", post: " o que você cobra" },
     text: "Cada pagamento fica com o seu cliente, a sua fatura e o seu projeto.",
+    more: "Tanto faz se entrou pelo Stripe, pelo Mercado Pago, pelo PayPal ou por transferência. O Payments avisa o seu cliente e a sua equipe financeira, e no fim do mês ninguém soma à mão.",
   },
   films: {
     nav: "O painel",
