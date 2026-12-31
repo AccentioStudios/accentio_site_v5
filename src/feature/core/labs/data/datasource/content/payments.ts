@@ -11,18 +11,19 @@ const es: PaymentsPage = {
   commandCenter: "Ir al Centro de comando",
   overview: {
     headline: { pre: "Un registro para ", accent: "todo", post: " lo que cobras" },
-    text: "Cada pago queda con su cliente, su factura y su proyecto.",
+    text: "Payments registra cada pago con su cliente, su factura y su proyecto.",
+    more: "Cobra con Stripe, Mercado Pago, PayPal o transferencia y lleva la cuenta sin hojas de cálculo. Tu cliente y tu equipo de finanzas reciben un aviso con cada pago.",
   },
   films: {
     nav: "El panel",
     headline: { pre: "Cada cobro deja ", accent: "rastro", post: "" },
-    lead: "Mira el panel con datos de ejemplo.",
+    lead: "Síguelo desde el panel.",
     pause: "Pausar el video",
     play: "Reproducir el video",
     tour: "Un recorrido por el panel de Accentio Payments: facturas, proyectos, inbox y auditoría.",
-    invoices: { name: "Facturas", text: "A quién, cuánto, cuándo vence y cómo se pagó." },
-    inbox: { name: "Inbox", text: "Los pagos que no cuadran y los mensajes de cada proveedor." },
-    audit: { name: "Auditoría", text: "Quién hizo cada cambio, con el antes y el después." },
+    invoices: { name: "Facturas", text: "Consulta cliente, monto, vencimiento y forma de pago." },
+    inbox: { name: "Inbox", text: "Resuelve los pagos que no cuadran y revisa los mensajes de cada proveedor." },
+    audit: { name: "Auditoría", text: "Comprueba quién hizo cada cambio, con el antes y el después." },
   },
   more: "Ver más",
   close: "Cerrar",
@@ -30,7 +31,7 @@ const es: PaymentsPage = {
   charge: {
     nav: "Cobros",
     headline: { pre: "Manda un link y te pagan como ", accent: "prefieran", post: "" },
-    lead: "Tu cliente abre una página con tu marca y elige tarjeta, Pix, NuPay, PayPal o transferencia de banco. Stripe, Mercado Pago y PayPal procesan el pago, y Payments les avisa a tu cliente y a tu equipo de finanzas.",
+    lead: "Envía un link a una página con tu marca y deja que tu cliente elija: tarjeta, Pix, NuPay, PayPal o transferencia de banco. Stripe, Mercado Pago y PayPal procesan el pago, y Payments les avisa a tu cliente y a tu equipo de finanzas.",
     points: [
       "Tu cliente guarda su tarjeta y la usa en el próximo pago.",
       "El Pix se paga con el QR o con el código para copiar y pegar.",
@@ -40,29 +41,29 @@ const es: PaymentsPage = {
   invoices: {
     nav: "Facturas",
     headline: { pre: "Elige cuánto recibir, las ", accent: "tarifas", post: " van aparte" },
-    lead: "Escribes 750.00 USD y Payments calcula el total con la tarifa del proveedor, el cambio y el impuesto. Emite la factura en PDF con tu marca y se la manda por correo a tu cliente, con su link de pago.",
+    lead: "Escribe 750.00 USD y Payments calcula el total con la tarifa del proveedor, el cambio y el impuesto. Emite la factura en PDF con tu marca y se la manda por correo a tu cliente, con su link de pago.",
     points: [
       "Cada factura lleva tu numeración, como ACC‑2026‑0142.",
       "Sale en español, portugués o inglés.",
-      "Si cambia una tarifa, recalculas una factura emitida sin anularla.",
+      "Si cambia una tarifa, recalcula una factura emitida sin anularla.",
     ],
   },
   contracts: {
     nav: "Contratos",
     headline: { pre: "Crea y firma contratos desde tus ", accent: "plantillas", post: "" },
-    lead: "Creas el contrato con una plantilla y generas el alcance del proyecto (SOW) desde sus entregables, en español, portugués o inglés. Si el proyecto cambia después de firmar, Payments te lo muestra y armas una enmienda numerada.",
+    lead: "Crea el contrato con una plantilla y genera el alcance del proyecto (SOW) desde sus entregables, en español, portugués o inglés. Si el proyecto cambia después de firmar, Payments te lo muestra para que prepares una enmienda numerada.",
     points: [
       "Payments te avisa antes de la fecha límite de cada contrato.",
-      "Exportas un contrato o un SOW a Google Drive con un botón.",
+      "Exporta un contrato o un SOW a Google Drive con un botón.",
       "Tu cliente firma desde su Centro de comando.",
     ],
   },
   projects: {
     nav: "Proyectos",
     headline: { pre: "Sigue cada entregable hasta su ", accent: "pago", post: "" },
-    lead: "Un proyecto junta su presupuesto, sus entregables y sus facturas. Ves qué está pagado, qué falta facturar y cuánto queda.",
+    lead: "Reúne en cada proyecto su presupuesto, sus entregables y sus facturas. Consulta qué está pagado, qué falta facturar y cuánto queda.",
     points: [
-      "Emites la factura del próximo entregable desde el mismo proyecto.",
+      "Emite la factura del próximo entregable desde el mismo proyecto.",
       "Cada entregable muestra su valor y su estado.",
       "Tu cliente sigue el proyecto desde su Centro de comando.",
     ],
@@ -71,7 +72,7 @@ const es: PaymentsPage = {
   licenses: {
     nav: "Licencias",
     headline: { pre: "Controla las licencias de todas tus ", accent: "apps", post: "" },
-    lead: "Tus apps venden suscripciones con Stripe, PayPal o Google Play. Payments sabe cuál está activa, cuál se renueva y cuál termina, y le dice a cada app quién tiene licencia.",
+    lead: "Vende suscripciones en tus apps con Stripe, PayPal o Google Play. Payments sabe cuál está activa, cuál se renueva y cuál termina, y le dice a cada app quién tiene licencia.",
     points: [
       "Una persona o una organización ve todas sus licencias juntas.",
       "Tu cliente paga con la tarjeta que ya guardó en otra app.",
@@ -87,11 +88,11 @@ const es: PaymentsPage = {
   agents: {
     nav: "Agentes",
     headline: { pre: "Pregúntale a ", accent: "Claude", post: " qué falta cobrar" },
-    lead: "Conectas Claude con tu cuenta de Payments por MCP, el estándar para conectar agentes. Le preguntas, le pides armar un proyecto desde un SOW o dejar facturas en borrador para que las revises.",
+    lead: "Conecta Claude con tu cuenta de Payments por MCP, el estándar para conectar agentes. Hazle preguntas, o pídele que arme un proyecto desde un SOW y deje facturas en borrador para que las revises.",
     points: [
-      "Tú decides qué puede hacer cada agente.",
-      "Cortas su acceso cuando quieras.",
-      "Ves todo lo que hizo, con fecha y hora.",
+      "Decide qué puede hacer cada agente.",
+      "Corta su acceso cuando quieras.",
+      "Revisa todo lo que hizo, con fecha y hora.",
     ],
   },
   security: {
@@ -108,11 +109,11 @@ const es: PaymentsPage = {
   instance: {
     nav: "Tu servidor",
     headline: { pre: "Payments en tu propio ", accent: "servidor", post: "" },
-    lead: "Tus datos se quedan contigo.",
+    lead: "Conserva el control de tus datos.",
     steps: [
-      { icon: "key-shield", title: "Conecta tus cuentas", text: "Tus proveedores de pago y tu correo." },
-      { icon: "settings", title: "Configura tu empresa", text: "Tus datos y la numeración de tus facturas." },
-      { icon: "refresh", title: "Mantente al día", text: "Payments te avisa de cada versión nueva." },
+      { icon: "key-shield", title: "Conecta tus cuentas", text: "Agrega tus proveedores de pago y tu correo." },
+      { icon: "settings", title: "Configura tu empresa", text: "Define tus datos y la numeración de tus facturas." },
+      { icon: "refresh", title: "Mantente al día", text: "Recibe un aviso con cada versión nueva." },
     ],
   },
   faq: {
@@ -211,18 +212,19 @@ const en: PaymentsPage = {
   commandCenter: "Go to the Command center",
   overview: {
     headline: { pre: "One ledger for ", accent: "everything", post: " you bill" },
-    text: "Each payment stays with its customer, its invoice and its project.",
+    text: "Payments records each payment with its customer, its invoice and its project.",
+    more: "Bill through Stripe, Mercado Pago, PayPal or bank transfer and keep track of it all without spreadsheets. Your customer and your finance team get a notice with every payment.",
   },
   films: {
     nav: "The panel",
     headline: { pre: "Every charge leaves a ", accent: "trail", post: "" },
-    lead: "See the panel with sample data.",
+    lead: "Follow it from the panel.",
     pause: "Pause the video",
     play: "Play the video",
     tour: "A tour of the Accentio Payments panel: invoices, projects, inbox and audit.",
-    invoices: { name: "Invoices", text: "Who owes what, when it's due and how it was paid." },
-    inbox: { name: "Inbox", text: "Payments that don't add up and messages from each provider." },
-    audit: { name: "Audit", text: "Who made each change, with the before and after." },
+    invoices: { name: "Invoices", text: "Check the customer, the amount, the due date and the payment method." },
+    inbox: { name: "Inbox", text: "Resolve payments that don't add up and review messages from each provider." },
+    audit: { name: "Audit", text: "See who made each change, with the before and after." },
   },
   more: "See more",
   close: "Close",
@@ -230,7 +232,7 @@ const en: PaymentsPage = {
   charge: {
     nav: "Getting paid",
     headline: { pre: "Send a link, get paid the way they ", accent: "prefer", post: "" },
-    lead: "Your customer opens a page with your brand and picks card, Pix, NuPay, PayPal or bank transfer. Stripe, Mercado Pago and PayPal process the payment, and Payments notifies your customer and your finance team.",
+    lead: "Send a link to a page with your brand and let your customer choose: card, Pix, NuPay, PayPal or bank transfer. Stripe, Mercado Pago and PayPal process the payment, and Payments notifies your customer and your finance team.",
     points: [
       "Your customer can save a card and use it next time.",
       "Pix works with the QR code or with a code to copy and paste.",
@@ -244,13 +246,13 @@ const en: PaymentsPage = {
     points: [
       "Each invoice follows your numbering, such as ACC‑2026‑0142.",
       "It comes in Spanish, Portuguese or English.",
-      "If a fee changes, you recalculate an issued invoice without voiding it.",
+      "If a fee changes, recalculate an issued invoice without voiding it.",
     ],
   },
   contracts: {
     nav: "Contracts",
     headline: { pre: "Turn your templates into ", accent: "signed", post: " contracts" },
-    lead: "Create the contract from a template and generate the statement of work (SOW) from the project's deliverables, in Spanish, Portuguese or English. If the project changes after signing, Payments points it out and you draft a numbered amendment.",
+    lead: "Create the contract from a template and generate the statement of work (SOW) from the project's deliverables, in Spanish, Portuguese or English. If the project changes after signing, Payments points it out so you can draft a numbered amendment.",
     points: [
       "Payments reminds you before the deadline of each contract.",
       "Export a contract or an SOW to Google Drive with one button.",
@@ -260,7 +262,7 @@ const en: PaymentsPage = {
   projects: {
     nav: "Projects",
     headline: { pre: "Track each deliverable until it's ", accent: "paid", post: "" },
-    lead: "A project holds its budget, its deliverables and its invoices. You see what is paid, what is left to invoice and what remains.",
+    lead: "Keep the budget, the deliverables and the invoices of each project together. Check what is paid, what is left to invoice and what remains.",
     points: [
       "Invoice the next deliverable from the project itself.",
       "Each deliverable shows its value and its status.",
@@ -271,7 +273,7 @@ const en: PaymentsPage = {
   licenses: {
     nav: "Licenses",
     headline: { pre: "Manage the licenses of all your ", accent: "apps", post: "" },
-    lead: "Your apps sell subscriptions with Stripe, PayPal or Google Play. Payments knows which ones are active, which renew and which end, and tells each app who holds a license.",
+    lead: "Sell subscriptions in your apps with Stripe, PayPal or Google Play. Payments knows which ones are active, which renew and which end, and tells each app who holds a license.",
     points: [
       "A person or an organization sees all their licenses together.",
       "Your customer pays with the card they saved in another app.",
@@ -289,9 +291,9 @@ const en: PaymentsPage = {
     headline: { pre: "Ask ", accent: "Claude", post: " who still owes you money" },
     lead: "Connect Claude to your Payments account over MCP, the standard for connecting agents. Ask it questions, have it set up a project from an SOW, or have it draft invoices for you to review.",
     points: [
-      "You decide what each agent can do.",
-      "You can cut its access at any time.",
-      "You see everything it did, with the date and time.",
+      "Decide what each agent can do.",
+      "Cut its access at any time.",
+      "Review everything it did, with the date and time.",
     ],
   },
   security: {
@@ -308,11 +310,11 @@ const en: PaymentsPage = {
   instance: {
     nav: "Your server",
     headline: { pre: "Payments on your own ", accent: "server", post: "" },
-    lead: "Your data stays with you.",
+    lead: "Keep control of your data.",
     steps: [
-      { icon: "key-shield", title: "Connect your accounts", text: "Your payment providers and your email." },
-      { icon: "settings", title: "Set up your company", text: "Your details and your invoice numbering." },
-      { icon: "refresh", title: "Stay up to date", text: "Payments tells you about each new version." },
+      { icon: "key-shield", title: "Connect your accounts", text: "Add your payment providers and your email." },
+      { icon: "settings", title: "Set up your company", text: "Enter your details and set your invoice numbering." },
+      { icon: "refresh", title: "Stay up to date", text: "Get a notice with each new version." },
     ],
   },
   faq: {
@@ -411,18 +413,19 @@ const pt: PaymentsPage = {
   commandCenter: "Ir para a Central de comando",
   overview: {
     headline: { pre: "Um registro para ", accent: "tudo", post: " o que você cobra" },
-    text: "Cada pagamento fica com o seu cliente, a sua fatura e o seu projeto.",
+    text: "O Payments registra cada pagamento com cliente, fatura e projeto.",
+    more: "Cobre com Stripe, Mercado Pago, PayPal ou transferência e acompanhe tudo sem planilhas. Seu cliente e sua equipe financeira recebem um aviso a cada pagamento.",
   },
   films: {
     nav: "O painel",
     headline: { pre: "Cada cobrança deixa ", accent: "rastro", post: "" },
-    lead: "Veja o painel com dados de exemplo.",
+    lead: "Acompanhe pelo painel.",
     pause: "Pausar o vídeo",
     play: "Reproduzir o vídeo",
     tour: "Um passeio pelo painel do Accentio Payments: faturas, projetos, inbox e auditoria.",
-    invoices: { name: "Faturas", text: "Cliente, valor, vencimento e como foi paga." },
-    inbox: { name: "Inbox", text: "Os pagamentos que não batem e as mensagens de cada provedor." },
-    audit: { name: "Auditoria", text: "Quem fez cada mudança, com o antes e o depois." },
+    invoices: { name: "Faturas", text: "Consulte cliente, valor, vencimento e forma de pagamento." },
+    inbox: { name: "Inbox", text: "Resolva os pagamentos que não batem e revise as mensagens de cada provedor." },
+    audit: { name: "Auditoria", text: "Veja quem fez cada mudança, com o antes e o depois." },
   },
   more: "Ver mais",
   close: "Fechar",
@@ -430,7 +433,7 @@ const pt: PaymentsPage = {
   charge: {
     nav: "Cobranças",
     headline: { pre: "Envie o link e receba como ", accent: "quiserem", post: "" },
-    lead: "Seu cliente abre uma página com a sua marca e escolhe cartão, Pix, NuPay, PayPal ou transferência bancária. Stripe, Mercado Pago e PayPal processam o pagamento, e o Payments avisa o seu cliente e a sua equipe financeira.",
+    lead: "Envie um link para uma página com a sua marca e deixe seu cliente escolher: cartão, Pix, NuPay, PayPal ou transferência bancária. Stripe, Mercado Pago e PayPal processam o pagamento, e o Payments avisa o seu cliente e a sua equipe financeira.",
     points: [
       "Seu cliente salva o cartão e usa no próximo pagamento.",
       "O Pix funciona com o QR code ou com o código copia e cola.",
@@ -440,29 +443,29 @@ const pt: PaymentsPage = {
   invoices: {
     nav: "Faturas",
     headline: { pre: "Diga quanto receber, as ", accent: "tarifas", post: " vão à parte" },
-    lead: "Você digita 750.00 USD e o Payments calcula o total com a tarifa do provedor, o câmbio e o imposto. Ele emite a fatura em PDF com a sua marca e envia por e-mail ao seu cliente, com o link de pagamento.",
+    lead: "Digite 750.00 USD e o Payments calcula o total com a tarifa do provedor, o câmbio e o imposto. Ele emite a fatura em PDF com a sua marca e envia por e-mail ao seu cliente, com o link de pagamento.",
     points: [
       "Cada fatura segue a sua numeração, como ACC‑2026‑0142.",
       "Ela sai em espanhol, português ou inglês.",
-      "Se uma tarifa muda, você recalcula uma fatura emitida sem cancelar.",
+      "Se uma tarifa mudar, recalcule uma fatura emitida sem cancelar.",
     ],
   },
   contracts: {
     nav: "Contratos",
     headline: { pre: "Crie e assine contratos com os seus ", accent: "modelos", post: "" },
-    lead: "Você cria o contrato com um modelo e gera o escopo do projeto (SOW) a partir das entregas, em espanhol, português ou inglês. Se o projeto muda depois da assinatura, o Payments mostra e você monta um aditivo numerado.",
+    lead: "Crie o contrato com um modelo e gere o escopo do projeto (SOW) a partir das entregas, em espanhol, português ou inglês. Se o projeto muda depois da assinatura, o Payments mostra para você montar um aditivo numerado.",
     points: [
       "O Payments avisa antes do prazo final de cada contrato.",
-      "Você exporta um contrato ou um SOW para o Google Drive com um botão.",
+      "Exporte um contrato ou um SOW para o Google Drive com um botão.",
       "Seu cliente assina pela Central de comando.",
     ],
   },
   projects: {
     nav: "Projetos",
     headline: { pre: "Acompanhe cada entrega até ser ", accent: "paga", post: "" },
-    lead: "Um projeto reúne o orçamento, as entregas e as faturas. Você vê o que está pago, o que falta faturar e quanto resta.",
+    lead: "Reúna o orçamento, as entregas e as faturas de cada projeto. Consulte o que está pago, o que falta faturar e quanto resta.",
     points: [
-      "Você emite a fatura da próxima entrega no mesmo projeto.",
+      "Emita a fatura da próxima entrega no mesmo projeto.",
       "Cada entrega mostra o seu valor e o seu estado.",
       "Seu cliente acompanha o projeto pela Central de comando.",
     ],
@@ -471,7 +474,7 @@ const pt: PaymentsPage = {
   licenses: {
     nav: "Licenças",
     headline: { pre: "Controle as licenças de todos os seus ", accent: "apps", post: "" },
-    lead: "Seus apps vendem assinaturas com Stripe, PayPal ou Google Play. O Payments sabe qual está ativa, qual renova e qual termina, e diz a cada app quem tem licença.",
+    lead: "Venda assinaturas nos seus apps com Stripe, PayPal ou Google Play. O Payments sabe qual está ativa, qual renova e qual termina, e diz a cada app quem tem licença.",
     points: [
       "Uma pessoa ou uma organização vê todas as licenças juntas.",
       "Seu cliente paga com o cartão que já salvou em outro app.",
@@ -487,11 +490,11 @@ const pt: PaymentsPage = {
   agents: {
     nav: "Agentes",
     headline: { pre: "Pergunte ao ", accent: "Claude", post: " o que falta cobrar" },
-    lead: "Você conecta o Claude à sua conta do Payments por MCP, o padrão para conectar agentes. Pergunta, pede para montar um projeto a partir de um SOW ou para deixar faturas em rascunho para você revisar.",
+    lead: "Conecte o Claude à sua conta do Payments por MCP, o padrão para conectar agentes. Faça perguntas, peça para montar um projeto a partir de um SOW ou para deixar faturas em rascunho para você revisar.",
     points: [
-      "Você decide o que cada agente pode fazer.",
-      "Você corta o acesso quando quiser.",
-      "Você vê tudo o que ele fez, com data e hora.",
+      "Decida o que cada agente pode fazer.",
+      "Corte o acesso quando quiser.",
+      "Confira tudo o que ele fez, com data e hora.",
     ],
   },
   security: {
@@ -508,11 +511,11 @@ const pt: PaymentsPage = {
   instance: {
     nav: "Seu servidor",
     headline: { pre: "O Payments no seu próprio ", accent: "servidor", post: "" },
-    lead: "Seus dados ficam com você.",
+    lead: "Mantenha o controle dos seus dados.",
     steps: [
-      { icon: "key-shield", title: "Conecte suas contas", text: "Provedores de pagamento e e-mail." },
-      { icon: "settings", title: "Configure sua empresa", text: "Seus dados e a numeração das faturas." },
-      { icon: "refresh", title: "Fique atualizado", text: "O Payments avisa de cada versão nova." },
+      { icon: "key-shield", title: "Conecte suas contas", text: "Adicione seus provedores de pagamento e seu e-mail." },
+      { icon: "settings", title: "Configure sua empresa", text: "Defina seus dados e a numeração das faturas." },
+      { icon: "refresh", title: "Fique atualizado", text: "Receba um aviso a cada versão nova." },
     ],
   },
   faq: {

@@ -151,7 +151,8 @@ export interface PaymentsPage {
   join: string;
   /** The link to the portal of the customers, in the header. */
   commandCenter: string;
-  overview: { headline: Headline; text: string };
+  /** `more` follows `text` where there is room for it: a phone shows only `text`. */
+  overview: { headline: Headline; text: string; more: string };
   films: PaymentsFilms;
   /** The arrow that opens the window of a part, and the button that closes it. */
   more: string;

@@ -101,10 +101,13 @@ export function PaymentsPageView({ page, copy, footer, lang }: { page: PaymentsP
         <LabSectionNav items={sections} label={copy.sectionsLabel} logo={{ href: `${home}#labs`, label: copy.backToLabs }} action={{ href: "#waitlist", label: page.waitlist.nav }} />
 
         <section className="pay-wrap pay-section grid gap-5 wide:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] wide:items-baseline wide:gap-16">
-          <h2 className="lab-fade max-w-[16ch] max-rail:max-w-[20ch] font-headline text-[clamp(26px,2.6vw,36px)] max-rail:text-[22px] leading-[1.15] font-medium tracking-[-0.02em] text-balance">
+          <h2 className="lab-fade max-w-[20ch] font-headline text-[clamp(26px,2.6vw,36px)] max-rail:text-[22px] leading-[1.15] font-medium tracking-[-0.02em] text-balance">
             <Accent headline={page.overview.headline} className="lab-accent inline-block origin-bottom text-(--accentio-blue-variant)" />
           </h2>
-          <p className="lab-fade max-w-[58ch] text-[17px] leading-[1.6] text-pretty max-rail:text-[15px] max-rail:text-balance">{page.overview.text}</p>
+          <p className="lab-fade max-w-[54ch] text-[clamp(18px,1.5vw,21px)] leading-[1.6] text-balance max-rail:text-[15px]">
+            {page.overview.text}
+            <span className="text-(--gray-400) max-rail:hidden"> {page.overview.more}</span>
+          </p>
         </section>
 
         <section id="live" className="pay-wrap pay-section scroll-mt-10">
