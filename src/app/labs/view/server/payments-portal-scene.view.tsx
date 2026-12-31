@@ -1,17 +1,16 @@
 import { Icon } from "@accentiostudios/excelsior/react/icon";
-import { Ticket, TicketHeader, TicketSection } from "@accentiostudios/excelsior/react/ticket";
 import type { PaymentsScenes } from "@/feature/core/labs/domain/entity/payments-page.entity";
 import { Cursor, delay, FakeButton, Frame, Heading, SAMPLE, Swap, tap, usd } from "./payments-parts.view";
 
-/** When the customer presses the button, when it is full and when the receipt comes out, in seconds. */
+/** When the customer presses the button, when it is full and when the receipt shows, in seconds. */
 const PRESSED = 1.8;
 const PAID = PRESSED + 1.6;
 const RECEIPT = PAID + 0.6;
 
 /**
  * What the customer does in the Command center, over the film of the portal: it holds the button until
- * the invoice is paid, the way the payment page of Payments asks for it, and its receipt comes out of
- * the bottom of the card. Its words are the ones of that page.
+ * the invoice is paid, the way the payment page of Payments asks for it, and its receipt shows on the
+ * other side of the card. Its words are the ones of that page.
  */
 export function PortalScene({ copy }: { copy: PaymentsScenes }) {
   return (
@@ -61,7 +60,7 @@ function Invoice({ copy }: { copy: PaymentsScenes }) {
   );
 }
 
-/** The receipt, drawn as the ticket of the payment page. */
+/** The receipt, in the same glass as the invoice. The glass itself comes in, so its blur never breaks. */
 function Receipt({ copy }: { copy: PaymentsScenes }) {
   const { receipt, amount, method, sent } = copy.portal;
   const lines = [
@@ -69,28 +68,22 @@ function Receipt({ copy }: { copy: PaymentsScenes }) {
     { label: method, value: SAMPLE.card },
   ];
   return (
-    <Ticket>
-      <TicketHeader
-        title={receipt}
-        subtitle={SAMPLE.due.number}
-        media={
-          <span style={delay(RECEIPT + 0.5)} className="pay-pop grid size-9 place-items-center rounded-full bg-success/16 text-success">
-            <Icon name="check" size={18} />
-          </span>
-        }
-      />
-      <TicketSection divider="none" className="flex flex-col gap-2 pt-4 pb-10 text-[14px] leading-[1.35]">
+    <Frame elevation={8} className="pay-receipt">
+      <Heading icon="check-circle" title={receipt} detail={SAMPLE.due.number} />
+      <div className="flex flex-col gap-2">
         {lines.map((line) => (
           <span key={line.label} className="flex items-baseline justify-between gap-3">
             <span className="text-muted-foreground">{line.label}</span>
             <b className="font-medium whitespace-nowrap tabular-nums">{line.value}</b>
           </span>
         ))}
-        <span style={delay(RECEIPT + 1)} className="pay-in mt-2 flex items-center gap-2 border-t border-foreground/8 pt-3.5">
-          <Icon name="mail" size={16} className="pay-tone flex-none" />
+        <span className="mt-1.5 flex items-center gap-2 border-t border-foreground/8 pt-3.5">
+          <span style={delay(RECEIPT + 0.7)} className="pay-pop grid flex-none text-success">
+            <Icon name="mail" size={16} />
+          </span>
           {sent}
         </span>
-      </TicketSection>
-    </Ticket>
+      </div>
+    </Frame>
   );
 }

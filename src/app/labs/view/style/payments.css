@@ -272,7 +272,7 @@
 
 /* ---- The pieces of the Command center ----
    Over the film of the portal, which keeps playing: on its left edge the invoice that the customer
-   pays, and on its right the receipt, which comes out of the bottom edge of the card and goes back.
+   pays, and on its right the receipt, which shows when the invoice is paid and leaves at the end.
    They share one layer, so they tell one story and repeat together, and the pointer goes through it
    to the film. A phone has room only for the invoice. Under the wide screen the film is tall enough
    to keep its menu over the pieces. */
@@ -282,7 +282,7 @@
 @media (min-width: 760px) {
   .pay-shot-tall { height: 540px; }
   .pay-portal-invoice { right: auto; width: 320px; }
-  .pay-portal-receipt { position: absolute; right: 40px; bottom: -24px; display: block; width: 264px; translate: 0 calc(100% + 8px); }
+  .pay-portal-receipt { position: absolute; right: var(--pay-pad); bottom: var(--pay-pad); display: block; width: 272px; }
 }
 @media (min-width: 1200px) {
   .pay-shot-tall { height: auto; }
@@ -427,6 +427,7 @@
    the bar that grows. Each piece waits its `--pay-delay`, and in a section also the `--delay` of its
    entrance; what the tap changes waits for `--pay-tap`. With no motion each drawing stays in its first state, and the bars at their value. */
 .pay-swap-in,
+.pay-receipt,
 .pay-cursor { opacity: 0; }
 .pay-bar { width: var(--pay-to); }
 /* a bar that fills after a tap is empty in the first state */
@@ -457,7 +458,7 @@
   .pay-cursor,
   .pay-ripple::after,
   .pay-hold,
-  .pay-portal-receipt,
+  .pay-receipt,
   .pay-bar { --at: calc(var(--pay-delay, 0s) + var(--delay, 0ms)); --tap: calc(var(--pay-tap, 2.6s) + var(--delay, 0ms)); }
 
   .pay-in { animation: pay-in 0.45s var(--ease-out) var(--at) both; }
@@ -468,7 +469,7 @@
   .pay-cursor { animation: pay-cursor 1.5s cubic-bezier(0.3, 0.7, 0.3, 1) calc(var(--tap) - 1.2s) both; }
   .pay-cursor-hold { animation: pay-cursor-hold 3s cubic-bezier(0.3, 0.7, 0.3, 1) calc(var(--tap) - 1s) both; }
   .pay-hold { animation: pay-hold 1.6s linear var(--tap) both; }
-  .pay-portal-receipt { animation: pay-receipt 5s linear var(--at) both; }
+  .pay-receipt { animation: pay-receipt 5.5s linear var(--at) both; }
   .pay-ripple::after { animation: pay-ripple 0.6s ease-out calc(var(--tap) - 0.1s); }
   .pay-bar { width: 0; animation: pay-grow 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) var(--at) forwards; }
 
@@ -514,9 +515,9 @@
   to { scale: 1 1; }
 }
 @keyframes pay-receipt {
-  0% { translate: 0 calc(100% + 8px); animation-timing-function: var(--ease-out); }
-  16%, 88% { translate: 0 0; animation-timing-function: ease-in; }
-  100% { translate: 0 calc(100% + 8px); }
+  0% { opacity: 0; transform: translateY(12px); animation-timing-function: var(--ease-out); }
+  9%, 95% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: none; }
 }
 @keyframes pay-flash {
   0%, 100% { background: transparent; }
