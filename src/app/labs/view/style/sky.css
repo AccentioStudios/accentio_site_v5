@@ -1,0 +1,51 @@
+/* ---- The sky of Accentio ----
+   The background of the posts of the studio, in three layers: waves with a crisp edge (sky.view.tsx),
+   stars over them, and a fine grid on top, faint, that fades out towards the words. The parent isolates it, so it stays behind the content and
+   over the color of the card. The size of the grid and the color of its lines live here for every
+   surface. */
+.lab-sky {
+  --cell: 12px;
+  --grid: color-mix(in srgb, var(--white) 2.2%, transparent);
+  --plum: color-mix(in oklch, var(--chart-3) 68%, var(--chart-4));
+  --halo: color-mix(in oklch, var(--chart-3) 62%, var(--accentio-blue));
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.lab-sky svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lab-sky-tone stop { stop-color: color-mix(in srgb, var(--tone) 34%, transparent); }
+.lab-sky-plum stop { stop-color: color-mix(in srgb, var(--plum) 42%, transparent); }
+
+/* The stars: small grey ones, and a few with a violet halo. They keep to the edges of the card and to
+   its lower half, where no words run: a dot next to a word reads as a full stop. */
+.lab-sky::before {
+  --dot: radial-gradient(circle, color-mix(in srgb, var(--white) 55%, transparent) 1.2px, transparent 2px);
+  --glow: radial-gradient(circle, var(--white) 1.2px, color-mix(in srgb, var(--halo) 70%, transparent) 3px, color-mix(in srgb, var(--halo) 28%, transparent) 8px, transparent 20px);
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  background-size: 4px 4px, 4px 4px, 4px 4px, 4px 4px, 4px 4px, 4px 4px, 4px 4px, 40px 40px, 40px 40px;
+  background-image: var(--dot), var(--dot), var(--dot), var(--dot), var(--dot), var(--dot), var(--dot), var(--glow), var(--glow);
+}
+.lab-sky-swell::before {
+  background-position: left 12px top 19%, right 14px top 31%, left 18px top 58%, right 9px top 66%, 38% 97%, 71% 95%, right 20px top 88%, left -5px top 41%, right -3px top 50%;
+}
+.lab-sky-planes::before {
+  background-position: right 17px top 22%, left 10px top 34%, left 16px top 71%, right 12px top 60%, 24% 96%, 58% 97.5%, right 8px top 81%, right -6px top 42%, left -2px top 86%;
+}
+.lab-sky-dome::before {
+  background-position: left 15px top 27%, right 11px top 38%, right 19px top 72%, left 9px top 64%, 44% 96%, 82% 97%, left 20px top 90%, left -4px top 50%, right -5px top 90%;
+}
+
+.lab-sky::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / var(--cell) var(--cell),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / var(--cell) var(--cell);
+  mask-image: linear-gradient(transparent, #000 60%);
+}

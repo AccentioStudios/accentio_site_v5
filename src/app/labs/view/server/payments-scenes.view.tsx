@@ -2,11 +2,10 @@ import type { CSSProperties, ReactNode } from "react";
 import { Badge } from "@accentiostudios/excelsior/react/badge";
 import { cn } from "@accentiostudios/excelsior/react/cn";
 import { Icon, type IconName } from "@accentiostudios/excelsior/react/icon";
-import { WorkStatusIcon } from "@accentiostudios/excelsior/react/work-status-icon";
 import { formatDay } from "@/bootstrap/format/dates";
 import type { Lang } from "@/bootstrap/i18n/locale";
 import type { PaymentsScenes } from "@/feature/core/labs/domain/entity/payments-page.entity";
-import { Amount, Cursor, delay, FakeButton, Frame, Heading, Row, Rows, SAMPLE, SuccessIcon, Swap, usd } from "./payments-parts.view";
+import { Amount, Code, Cursor, delay, FakeButton, Frame, Heading, Row, Rows, SAMPLE, SuccessIcon, Swap, tap, usd } from "./payments-parts.view";
 
 /*
  * The drawings of the sections of the page of Accentio Payments. Each one starts when the visitor
@@ -26,7 +25,7 @@ export function ChargeScene({ copy }: Props) {
   ];
   return (
     <Frame>
-      <Heading icon="file" title={`${copy.pay.title} ${SAMPLE.due.number}`} detail={copy.customer} aside={<b className="whitespace-nowrap tabular-nums">{usd(SAMPLE.due.amount)}</b>} />
+      <Heading icon="file" title={copy.pay.title} detail={SAMPLE.due.number} aside={<b className="whitespace-nowrap tabular-nums">{usd(SAMPLE.due.amount)}</b>} />
       <ul className="flex flex-col gap-2">
         {methods.map((method, i) => (
           <li
@@ -75,7 +74,7 @@ export function InvoicesScene({ copy, lang }: Props) {
           at={0.15}
           flash
           icon={<Icon name="clock" size={16} className="text-warning" />}
-          name={SAMPLE.due.number}
+          name={<Code>{SAMPLE.due.number}</Code>}
           detail={SAMPLE.project}
           end={<Amount value={SAMPLE.due.amount} badge={<Badge variant="soft" tone="warning">{copy.invoices.due}</Badge>} />}
         />
@@ -84,7 +83,7 @@ export function InvoicesScene({ copy, lang }: Props) {
             key={invoice.number}
             at={0.3 + i * 0.12}
             icon={<SuccessIcon />}
-            name={invoice.number}
+            name={<Code>{invoice.number}</Code>}
             detail={`${copy.invoices.paidOn} ${formatDay(invoice.on, lang)}`}
             end={<Amount value={invoice.amount} />}
           />
@@ -103,7 +102,7 @@ export function ContractsScene({ copy, lang }: Props) {
       <Heading icon="certificate" title={copy.contracts.title} detail={copy.customer} />
       <Rows>
         <Row at={0.15} icon={<Icon name="file" size={16} className="text-muted-foreground" />} name={copy.contracts.agreement} detail={until} end={signed} />
-        <Row at={0.27} icon={<Icon name="file" size={16} className="text-muted-foreground" />} name={SAMPLE.project} detail={copy.contracts.sow} end={signed} />
+        <Row at={0.27} icon={<Icon name="file" size={16} className="text-muted-foreground" />} name={<Code>{SAMPLE.project}</Code>} detail={copy.contracts.sow} end={signed} />
         <Row
           at={0.39}
           flash
@@ -117,48 +116,61 @@ export function ContractsScene({ copy, lang }: Props) {
   );
 }
 
+/** When the invoice of the deliverable goes out and when its payment comes in, in seconds. */
+const ISSUED = 1.7;
+const PAID = 3.7;
+
+/**
+ * The deliverable the wide card lifts from its project: the cursor issues its invoice, the bar fills
+ * with what is billed, and then the payment of the customer covers it.
+ */
+export function ProjectsScene({ copy }: Props) {
+  const { number, amount } = SAMPLE.draft;
+  const badge = (tone: "warning" | "success", text: string) => <Badge variant="soft" tone={tone}>{text}</Badge>;
+  return (
+    <Frame elevation={8}>
+      <Heading icon="check-circle" title={copy.projects.cart} detail={`${copy.projects.done} · ${SAMPLE.project}`} />
+      <div className="mb-4">
+        <span className="flex flex-wrap items-baseline justify-between gap-x-3 whitespace-nowrap text-muted-foreground @max-[18rem]:gap-x-2 tabular-nums">
+          <b className="font-headline text-[20px] font-bold text-foreground @max-[18rem]:text-[17px]">
+            <Swap at={PAID} from={usd(0)} to={usd(amount)} />
+          </b>
+          <span className="@max-[18rem]:text-xs">
+            {copy.projects.of} {usd(amount)}
+          </span>
+        </span>
+        {/* what is billed, then what is paid over it */}
+        <span className="relative mt-2.5 block h-1.5 overflow-hidden rounded-full bg-foreground/10">
+          <span className="pay-bar pay-bar-late absolute inset-y-0 left-0 bg-info" style={grow(100, ISSUED + 0.2)} />
+          <span className="pay-bar pay-bar-late absolute inset-y-0 left-0 bg-success" style={grow(100, PAID)} />
+        </span>
+      </div>
+      <div style={tap(ISSUED)} className="relative">
+        <Swap
+          className="*:flex *:items-center"
+          from={<FakeButton ripple className="w-full">{copy.projects.issue}</FakeButton>}
+          to={
+            <span style={tap(PAID)} className="pay-flash grid min-h-11 w-full grid-cols-[18px_minmax(0,1fr)_auto] items-center gap-3 rounded-lg">
+              <Icon name="file" size={16} className="text-muted-foreground" />
+              <span className="flex min-w-0 flex-col gap-0.5">
+                <b className="font-mono text-[13px] font-medium">{number}</b>
+                <small className="text-xs text-muted-foreground">
+                  <Swap from={SAMPLE.project} to={SAMPLE.card} />
+                </small>
+              </span>
+              <Swap className="justify-items-end" from={badge("warning", copy.invoices.due)} to={badge("success", copy.invoices.paid)} />
+            </span>
+          }
+        />
+        <Cursor className="top-4 right-[42%]" />
+      </div>
+    </Frame>
+  );
+}
+
 /** A part of a bar that grows to `pct` after `at` seconds. */
 function grow(pct: number, at: number): CSSProperties {
   return { "--pay-to": `${pct}%`, ...delay(at) } as CSSProperties;
-}
-
-/** The deliverables of the project: the bar of what is paid grows, and the cart gets delivered. */
-export function ProjectsScene({ copy }: Props) {
-  const { deliverables: names, states, payment } = copy.projects;
-  const paid = SAMPLE.paid.reduce((sum, invoice) => sum + invoice.amount, 0);
-  const tone = { done: "text-success", doing: "text-warning", todo: "text-muted-foreground" } as const;
-  const amount = (value: number) => <span className="whitespace-nowrap text-muted-foreground tabular-nums">{usd(value)}</span>;
-  return (
-    <Frame>
-      <Heading icon="project" title={SAMPLE.project} detail={`${copy.customer} · ${copy.projects.summary}`} />
-      <div className="mb-2">
-        <div className="flex items-baseline justify-between gap-3 text-xs text-muted-foreground">
-          <span>
-            {copy.projects.paid} <b className="font-medium whitespace-nowrap text-foreground tabular-nums">{usd(paid)}</b>
-          </span>
-          <span className="whitespace-nowrap tabular-nums">{usd(SAMPLE.value)}</span>
-        </div>
-        {/* paid, then due, out of the value of the project */}
-        <div className="mt-2 flex h-1.5 overflow-hidden rounded-full bg-foreground/10">
-          <span className="pay-bar bg-success" style={grow((paid / SAMPLE.value) * 100, 0.6)} />
-          <span className="pay-bar bg-warning" style={grow((SAMPLE.due.amount / SAMPLE.value) * 100, 1.6)} />
-        </div>
-      </div>
-      <Rows>
-        <Row at={0.15} icon={<WorkStatusIcon status="done" size={16} className={tone.done} />} name={names.discovery} detail={`${states.done} · ${payment.paid}`} end={amount(1_600_00)} />
-        <Row at={0.27} icon={<WorkStatusIcon status="done" size={16} className={tone.done} />} name={names.catalog} detail={`${states.done} · ${payment.invoiced}`} end={amount(400_00)} />
-        <Row
-          at={0.39}
-          flash
-          icon={<Swap className="*:flex" from={<WorkStatusIcon status="doing" size={16} className={tone.doing} />} to={<WorkStatusIcon status="done" size={16} className={tone.done} />} />}
-          name={names.cart}
-          detail={<Swap from={states.doing} to={states.done} />}
-          end={amount(1_000_00)}
-        />
-        <Row at={0.51} icon={<WorkStatusIcon status="todo" size={16} className={tone.todo} />} name={names.stores} detail={states.todo} end={amount(1_000_00)} />
-      </Rows>
-    </Frame>
-  );
 }
 
 /** The licenses of the apps of the customer, one of them a courtesy. */
@@ -187,40 +199,6 @@ export function LicensesScene({ copy, lang }: Props) {
   );
 }
 
-/** The Command center of the customer: what it holds, and the invoice the cursor pays. */
-export function PortalScene({ copy, areas }: Props & { areas: string[] }) {
-  return (
-    <Frame elevation={4} className="grid gap-5 p-0 wide:grid-cols-[180px_minmax(0,1fr)]">
-      <ul className="flex flex-wrap gap-1 border-b border-foreground/8 p-3 wide:flex-col wide:border-r wide:border-b-0 wide:p-4">
-        {areas.map((area, i) => (
-          <li key={area} style={delay(0.1 + i * 0.08)} className={cn("pay-in rounded-lg px-3 py-2", i === 0 ? "bg-foreground/8 font-medium" : "text-muted-foreground")}>
-            {area}
-          </li>
-        ))}
-      </ul>
-      <div className="px-5 pb-5 wide:py-5 wide:pr-6 wide:pl-0">
-        <Heading icon="user" title={copy.customer} detail={SAMPLE.card} />
-        <div style={delay(0.3)} className="pay-flash flex flex-wrap items-center justify-between gap-4 rounded-xl border border-foreground/10 p-4">
-          <span className="flex flex-col gap-1">
-            <span className="font-mono text-[13px] text-muted-foreground">{SAMPLE.due.number}</span>
-            <b className="font-headline text-[24px] leading-tight font-bold tabular-nums">{usd(SAMPLE.due.amount)}</b>
-          </span>
-          <span className="relative flex items-center gap-3">
-            <Swap className="justify-items-end" from={<Badge variant="soft" tone="warning">{copy.invoices.due}</Badge>} to={<Badge variant="soft" tone="success">{copy.invoices.paid}</Badge>} />
-            {/* once paid, the button leaves and only the state stays */}
-            <Swap from={<FakeButton ripple>{copy.pay.action}</FakeButton>} to={<span />} />
-            <Cursor className="top-3 right-6" />
-          </span>
-        </div>
-        <Rows className="mt-2">
-          <Row at={0.45} icon={<Icon name="file" size={16} className="text-muted-foreground" />} name={copy.contracts.amendment} detail={SAMPLE.project} end={<Badge variant="soft" tone="info">{copy.contracts.toSign}</Badge>} />
-          <Row at={0.57} icon={<Icon name="key" size={16} className="text-muted-foreground" />} name={SAMPLE.licenses.brisa.name} detail={copy.licenses.title} end={<Amount value={SAMPLE.licenses.brisa.amount} />} />
-        </Rows>
-      </div>
-    </Frame>
-  );
-}
-
 /** A question to Claude, its answer and the invoice it left as a draft, one after the other. */
 export function AgentsScene({ copy }: Props) {
   return (
@@ -244,7 +222,7 @@ export function AgentsScene({ copy }: Props) {
               <Badge variant="outline" tone="neutral">{copy.agents.draft}</Badge>
             </span>
             <span className="flex items-baseline justify-between gap-2 text-xs text-muted-foreground">
-              <span className="min-w-0">{copy.projects.deliverables.cart}</span>
+              <span className="min-w-0">{copy.projects.cart}</span>
               <span className="whitespace-nowrap text-foreground tabular-nums">{usd(SAMPLE.draft.amount)}</span>
             </span>
           </div>

@@ -4,6 +4,7 @@
 @import "@accentiostudios/excelsior/react/theme.css";
 @import "@accentiostudios/excelsior/react/styles.css";
 @import "./view/style/lights.css";
+@import "./view/style/sky.css";
 @import "./view/style/index-bar.css";
 @import "./view/style/route.css";
 @import "./view/style/maneki.css";

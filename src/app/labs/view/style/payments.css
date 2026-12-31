@@ -6,8 +6,8 @@
    a wide screen twelve, where the cards of a row take 7 and 5 of them in turn. */
 .payments-page {
   --line: color-mix(in srgb, var(--foreground) 10%, transparent);
-  --grid: color-mix(in srgb, var(--white) 5%, transparent);
   --pay-pad: 24px;
+  --pay-muted: var(--gray-400);
   --card: color-mix(in srgb, var(--foreground) 3%, var(--background));
 }
 @media (min-width: 760px) {
@@ -33,7 +33,10 @@
   border: 1px solid var(--line);
   border-radius: 24px;
   background: var(--card);
+  isolation: isolate;
 }
+/* Over the waves the muted words get lighter, so they keep 4.5:1 on the brightest crest. */
+.pay-card:has(> .lab-sky) { --pay-muted: color-mix(in srgb, var(--white) 80%, transparent); }
 
 /* The light of the first screen: the grain canvas, from one edge of the window to the other, faded
    into the page by the shader itself. */
@@ -45,21 +48,8 @@
 }
 
 /* ---- Light that moves ----
-   Behind the name on the first screen, two lights of Accentio drift and turn, slow enough to read
-   over. On a cell of the product, a soft light follows a mouse or a pen (use-spotlight.vm.ts), in
-   the color of its part. Neither moves with reduced motion: the aurora stays still, the light of
-   the cells is not drawn. */
-.pay-aurora {
-  position: absolute;
-  inset: -20% -10% 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(40% 50% at 30% 45%, color-mix(in srgb, var(--accentio-blue) 30%, transparent), transparent 70%),
-    radial-gradient(36% 46% at 72% 40%, color-mix(in srgb, var(--chart-3) 26%, transparent), transparent 70%),
-    radial-gradient(30% 40% at 52% 80%, color-mix(in srgb, var(--chart-2) 14%, transparent), transparent 70%);
-  filter: blur(24px);
-}
+   On a cell of the product, a soft light follows a mouse or a pen (use-spotlight.vm.ts), in the color
+   of its part. With reduced motion it is not drawn. */
 .pay-lit::after {
   content: "";
   position: absolute;
@@ -72,17 +62,10 @@
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
   .pay-lit:hover::after { opacity: 1; }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .pay-aurora { animation: pay-aurora 26s ease-in-out infinite alternate; }
-}
-@keyframes pay-aurora {
-  50% { transform: translate(4%, -3%) rotate(6deg) scale(1.06); }
-  100% { transform: translate(-5%, 2%) rotate(-4deg) scale(0.96); }
-}
 
 /* ---- The color of each part ----
    One color of the charts per part of the product: the tile of its drawing, its checks, its italic
-   word, the line on top of its cell and the wash under its drawing. With no tone, the blue of
+   word, the waves behind its card (sky.css). With no tone, the blue of
    Accentio. */
 .payments-page [data-tone="blue"] { --tone: var(--chart-1); }
 .payments-page [data-tone="teal"] { --tone: var(--chart-2); }
@@ -96,35 +79,20 @@
 }
 
 /* The film of a part starts inside its card and runs past the right and bottom edges, a screen seen
-   through the corner. The drawing of a part is live HTML: it sits whole inside the card, and from a
-   tablet up on a fine grid that takes the color of its part from below; the glass of the drawing
-   blurs that color, so the wash is never topaz itself. */
+   through the corner. The drawing of a part is live HTML: it sits whole inside the card, in the
+   middle of the room its words leave, and its glass blurs the color of the card behind it. */
 .pay-shot {
   position: relative;
   margin: auto calc(var(--pay-pad) * -1) calc(var(--pay-pad) * -1) 0;
 }
-/* What comes before the drawing or the film keeps 32 px from it; both sit on the bottom of the card. */
+/* What comes before the drawing or the film keeps 32 px from it. */
 .pay-card > :nth-last-child(2) { margin-bottom: 32px; }
-.pay-corner {
-  position: relative;
-  display: grid;
-  place-items: center;
-  margin-top: auto;
-}
-/* On a phone the drawing sits straight on its card: a frame there would be a third border around the
-   borders of the drawing. From a tablet up it gets its frame, with room around it. */
-@media (min-width: 760px) {
-  .pay-corner {
-    min-height: 340px;
-    padding: 32px;
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    overflow: hidden;
-    background:
-      radial-gradient(90% 80% at 70% 110%, color-mix(in srgb, var(--tone, var(--primary)) 26%, transparent), transparent 70%),
-      linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 24px 24px,
-      linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 24px 24px;
-  }
+.pay-corner { display: grid; flex: 1; place-items: center; }
+/* The title of a part leaves room for the plus in the corner, whose glyph ends on the edge of the text. */
+.pay-part h3 { padding-right: 32px; }
+/* Three to a row on a small desktop: less padding, so the drawings keep their numbers on one line. */
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  .pay-part { --pay-pad: 24px; }
 }
 .pay-shot { height: 340px; }
 .pay-shot-tall { height: clamp(340px, 40vw, 480px); }
@@ -155,16 +123,9 @@
   .pay-shot-window :is(video, img) { --film: 1000px; }
 }
 /* A stage: the whole screen, menu included, centered in a card that takes the row and runs past its
-   bottom edge, over the fine grid of the drawings. On a phone it stays a corner. */
+   bottom edge. On a phone it stays a corner. */
 @media (min-width: 760px) {
-  .pay-stage {
-    background:
-      radial-gradient(70% 60% at 50% 100%, color-mix(in srgb, var(--tone, var(--primary)) 22%, transparent), transparent 70%),
-      linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 24px 24px,
-      linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 24px 24px,
-      var(--card);
-  }
-  .pay-stage > :first-child { padding-top: 16px; }
+  .pay-stage > .lab-fade { padding-top: 16px; }
   .pay-shot-stage {
     width: min(100%, 1040px);
     height: auto;
@@ -185,6 +146,47 @@
   border: 1px solid color-mix(in srgb, var(--foreground) 16%, transparent);
   background: color-mix(in srgb, var(--background) 82%, transparent);
   color: var(--foreground);
+}
+
+/* ---- The still of the projects ----
+   The page of a project as the panel shows it, with every row dimmed but one, and in front of it that
+   deliverable, alive. The row is where print.cjs measured it, in % of the picture. On a phone the
+   picture is a corner of the screen and the piece covers its bottom; from a tablet up the window
+   leaves room on its left; on a wide screen the words take that room, over the piece. */
+.pay-still { display: grid; row-gap: 28px; }
+.pay-still > .pay-still-window {
+  grid-area: 2 / 1;
+  overflow: hidden;
+  height: 500px;
+  margin: 0 calc(var(--pay-pad) * -1) calc(var(--pay-pad) * -1) 0;
+  border-top: 1px solid color-mix(in srgb, var(--foreground) 14%, transparent);
+  border-left: 1px solid color-mix(in srgb, var(--foreground) 14%, transparent);
+  border-top-left-radius: 14px;
+  background: var(--background);
+  box-shadow: 0 30px 80px -30px color-mix(in srgb, var(--tone) 45%, transparent);
+}
+.pay-still-screen { --screen: 720px; position: relative; width: var(--screen); margin: calc(var(--screen) * -0.25) 0 0 calc(var(--screen) * -0.068); }
+.pay-still-screen img { display: block; width: 100%; height: auto; }
+.pay-still-mark {
+  position: absolute;
+  left: 9.8%;
+  top: 57.7%;
+  width: 87.3%;
+  height: 5.1%;
+  border-radius: 6px;
+  box-shadow: 0 0 0 1.5px var(--tone), 0 0 0 100vmax color-mix(in srgb, var(--background) 58%, transparent);
+}
+.pay-still-piece { grid-area: 2 / 1; align-self: end; z-index: 1; }
+@media (min-width: 760px) {
+  /* the room on the left, and the height, keep the piece off the name of the lit row */
+  .pay-still > .pay-still-window { height: clamp(500px, 58vw, 600px); margin-left: 34%; }
+  .pay-still-screen { width: 100%; margin: 0; }
+  .pay-still-piece { width: 300px; padding-bottom: 8px; }
+}
+@media (min-width: 1200px) {
+  .pay-still { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); grid-template-rows: auto 1fr; column-gap: 40px; }
+  .pay-still > .pay-still-window { grid-area: 1 / 2 / 3 / 3; margin-left: 0; }
+  .pay-still-piece { justify-self: end; width: 340px; margin-right: -92px; }
 }
 
 /* ---- The logos under the first words ----
@@ -219,31 +221,30 @@
 }
 @keyframes pay-works-run { to { transform: translateX(-50%); } }
 
-/* The questions: a line between them, a plus that turns into a minus. */
-.pay-faq { border-top: 1px solid var(--line); interpolate-size: allow-keywords; }
+/* What opens in place: the plus turns into a minus, the content opens in height and its text comes in
+   a beat after. Browsers without ::details-content open it at once. The questions add their lines. */
+.pay-fold { interpolate-size: allow-keywords; }
+.pay-fold-sign { stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; fill: none; }
+.pay-fold-bar { transform-box: fill-box; transform-origin: center; }
+.pay-fold[open] .pay-fold-bar { transform: rotate(90deg); }
+.pay-fold summary:hover .pay-fold-sign { color: var(--foreground); }
+.pay-faq { border-top: 1px solid var(--line); }
 .pay-faq-item { border-bottom: 1px solid var(--line); }
-.pay-faq-sign { stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; fill: none; }
-.pay-faq-bar { transform-box: fill-box; transform-origin: center; }
-.pay-faq-item[open] .pay-faq-bar { transform: rotate(90deg); }
-.pay-faq-item summary:hover .pay-faq-sign { color: var(--foreground); }
-
-/* The answer opens and closes in height, and its text comes in a beat after: browsers without
-   ::details-content open it at once */
 @media (prefers-reduced-motion: no-preference) {
-  .pay-faq-item::details-content {
+  .pay-fold::details-content {
     block-size: 0;
     overflow: clip;
     transition: block-size 320ms var(--ease-out), content-visibility 320ms allow-discrete;
   }
-  .pay-faq-item[open]::details-content { block-size: auto; }
-  .pay-faq-item > p { opacity: 0; translate: 0 -6px; transition: opacity 220ms ease-out, translate 320ms var(--ease-out); }
-  .pay-faq-item[open] > p { opacity: 1; translate: 0 0; transition-delay: 60ms; }
-  .pay-faq-bar { transition: transform 320ms var(--ease-out); }
-  .pay-faq-sign { transition: color 150ms ease-out; }
+  .pay-fold[open]::details-content { block-size: auto; }
+  .pay-fold > :not(summary) { opacity: 0; translate: 0 -6px; transition: opacity 220ms ease-out, translate 320ms var(--ease-out); }
+  .pay-fold[open] > :not(summary) { opacity: 1; translate: 0 0; transition-delay: 60ms; }
+  .pay-fold-bar { transition: transform 320ms var(--ease-out); }
+  .pay-fold-sign { transition: color 150ms ease-out; }
 }
 
 /* ---- The bands of the product ----
-   The blue of the card on the home page over a fine grid, with the light of the studio from a corner
+   The blue of the card on the home page under its sky, with the light of the studio from a corner
    and two lights of Accentio that drift across it. Only their place moves, never their opacity. On
    top, the line with the colors of the parts of the product draws itself once. */
 .pay-band {
@@ -257,19 +258,22 @@
 /* The film of the first screen sits on the bottom edge of the band. */
 .pay-band .pay-shot { margin-bottom: calc(clamp(32px, 5vw, 72px) * -1); }
 .payments-window {
+  --tone: var(--accentio-blue-variant);
   isolation: isolate;
   overflow: hidden;
   background:
-    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 32px 32px,
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 32px 32px,
     radial-gradient(120% 90% at 100% 0%, rgb(59 170 226 / 0.28), transparent 60%),
     var(--blue-900);
+}
+/* The film leaves free the top of the band and its sides, and the stars go there. */
+.payments-window .lab-sky::before {
+  background-position: 9% 5%, 31% 3%, 52% 7%, 88% 4%, 3% 27%, 97% 33%, 5% 74%, 72% 5%, 1.5% 52%;
 }
 .payments-window::before,
 .payments-window::after {
   content: "";
   position: absolute;
-  z-index: -1;
+  z-index: -2;
   width: 70%;
   aspect-ratio: 1;
   pointer-events: none;
@@ -320,11 +324,12 @@
    The same moves as the tour of the entrance of the Command center (`ent-*` of Payments): rows that
    come in, a state that changes, the cursor that taps a button and its ripple, the green flash and
    the bar that grows. Each piece waits its `--pay-delay`, and in a section also the `--delay` of its
-   entrance. With no motion each drawing stays in its first state, and the bars at their value. */
+   entrance; what the tap changes waits for `--pay-tap`. With no motion each drawing stays in its first state, and the bars at their value. */
 .pay-swap-in,
-.pay-pending-paid,
 .pay-cursor { opacity: 0; }
 .pay-bar { width: var(--pay-to); }
+/* a bar that fills after a tap is empty in the first state */
+.pay-bar-late { width: 0; }
 .pay-ripple::after {
   content: "";
   position: absolute;
@@ -343,25 +348,19 @@
   .pay-in,
   .pay-flash,
   .pay-pop,
-  .pay-pending,
-  .pay-pending-due,
-  .pay-pending-paid,
   .pay-swap-out,
   .pay-swap-in,
   .pay-cursor,
   .pay-ripple::after,
-  .pay-bar { --at: calc(var(--pay-delay, 0s) + var(--delay, 0ms)); }
+  .pay-bar { --at: calc(var(--pay-delay, 0s) + var(--delay, 0ms)); --tap: calc(var(--pay-tap, 2.6s) + var(--delay, 0ms)); }
 
   .pay-in { animation: pay-in 0.45s var(--ease-out) var(--at) both; }
-  .pay-flash { animation: pay-in 0.45s var(--ease-out) var(--at) both, pay-flash 1.4s ease calc(var(--delay, 0ms) + 2.55s); }
+  .pay-flash { animation: pay-in 0.45s var(--ease-out) var(--at) both, pay-flash 1.4s ease calc(var(--tap) - 0.05s); }
   .pay-pop { animation: pay-pop 0.5s var(--ease-out) var(--at) both; }
-  .pay-pending { animation: pay-in 0.5s var(--ease-out) calc(var(--delay, 0ms) + 0.15s) both; }
-  .pay-pending-due { animation: pay-out 0.25s ease calc(var(--delay, 0ms) + 2.75s) forwards; }
-  .pay-pending-paid { animation: pay-pop 0.45s var(--ease-out) calc(var(--delay, 0ms) + 2.85s) forwards; }
-  .pay-swap-out { animation: pay-out 0.25s ease calc(var(--delay, 0ms) + 2.6s) forwards; }
-  .pay-swap-in { animation: pay-pop 0.4s var(--ease-out) calc(var(--delay, 0ms) + 2.7s) forwards; }
-  .pay-cursor { animation: pay-cursor 1.5s cubic-bezier(0.3, 0.7, 0.3, 1) calc(var(--delay, 0ms) + 1.4s) both; }
-  .pay-ripple::after { animation: pay-ripple 0.6s ease-out calc(var(--delay, 0ms) + 2.5s); }
+  .pay-swap-out { animation: pay-out 0.25s ease var(--tap) forwards; }
+  .pay-swap-in { animation: pay-pop 0.4s var(--ease-out) calc(var(--tap) + 0.1s) forwards; }
+  .pay-cursor { animation: pay-cursor 1.5s cubic-bezier(0.3, 0.7, 0.3, 1) calc(var(--tap) - 1.2s) both; }
+  .pay-ripple::after { animation: pay-ripple 0.6s ease-out calc(var(--tap) - 0.1s); }
   .pay-bar { width: 0; animation: pay-grow 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) var(--at) forwards; }
 
   /* A drawing under the window waits, in its first frame, until the visitor gets to it. */

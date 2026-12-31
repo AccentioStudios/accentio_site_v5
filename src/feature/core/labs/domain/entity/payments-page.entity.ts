@@ -35,13 +35,8 @@ export interface PaymentsScenes {
     signed: string;
     toSign: string;
   };
-  projects: {
-    summary: string;
-    paid: string;
-    deliverables: { discovery: string; catalog: string; cart: string; stores: string };
-    states: { done: string; doing: string; todo: string };
-    payment: { paid: string; invoiced: string };
-  };
+  /** The deliverable the wide card lifts from its project: `of` goes between what is paid and its value. */
+  projects: { cart: string; done: string; of: string; issue: string };
   licenses: { title: string; renews: string; courtesy: string; cancels: string };
   agents: { question: string; answer: string; draft: string };
 }
@@ -77,7 +72,6 @@ export interface PaymentsFilms {
   /** What the film of the first screen shows, for a screen reader. */
   tour: string;
   invoices: PaymentsFilmCopy;
-  projects: PaymentsFilmCopy;
   inbox: PaymentsFilmCopy;
   audit: PaymentsFilmCopy;
 }
@@ -113,10 +107,13 @@ export interface PaymentsPage {
   commandCenter: string;
   overview: { headline: Headline; paragraphs: string[] };
   films: PaymentsFilms;
+  /** The button that opens what a part lets you do. */
+  more: string;
   charge: PaymentsFeature;
   invoices: PaymentsFeature;
   contracts: PaymentsFeature;
-  projects: PaymentsFeature;
+  /** `still` says what the picture of the panel shows, for a screen reader. */
+  projects: PaymentsFeature & { still: string };
   licenses: PaymentsFeature;
   portal: PaymentsFeature & { action: string };
   agents: PaymentsFeature;

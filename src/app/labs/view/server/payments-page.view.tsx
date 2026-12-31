@@ -18,13 +18,14 @@ import { Accent, LabFooter, LabHeader, type LabFooterCopy } from "./lab-parts.vi
 import { LabRoute } from "./lab-route.view";
 import { AgentsScene, ChargeScene, ContractsScene, InvoicesScene, LicensesScene, ProjectsScene } from "./payments-scenes.view";
 import { PaymentsWorksWith } from "./payments-works-with.view";
+import { Sky, type SkyShape } from "./sky.view";
 
 /** The portal of the customers of Accentio Payments. */
 const COMMAND_CENTER = "https://pay.accentiostudios.com/holder";
 /** The other way in: an email to Accentio. */
 const TALK = "mailto:hello@accentiostudios.com?subject=Accentio%20Payments";
 /** The share of a film of the panel hidden on the left: its menu, so the card opens on the content. */
-const PANEL_MENU = 0.17;
+const PANEL_MENU = 0.189;
 
 /** The white pill of the main action, on the blue of Payments. */
 const WHITE_PILL = "bg-white text-background hover:not-data-disabled:bg-white/88 focus-visible:ring-white dark:focus-visible:ring-white";
@@ -116,16 +117,13 @@ export function PaymentsPageView({ page, copy, footer, lang }: { page: PaymentsP
         <section id="live" className="pay-wrap pay-section scroll-mt-10">
           <Words headline={page.films.headline} lead={page.films.lead} />
           <div className="pay-bento mt-10">
-            <Card tone="purple" title={page.films.projects.name} lead={page.films.projects.text} stage className="col-span-full">
-              <PaymentsFilm id="projects" label={page.films.projects.text} crop={PANEL_MENU} stage {...film} />
-            </Card>
-            <Card tone="teal" title={page.films.invoices.name} lead={page.films.invoices.text} className="wide:col-span-7">
+            <Card tone="teal" sky="planes" title={page.films.invoices.name} lead={page.films.invoices.text} className="wide:col-span-7">
               <PaymentsFilm id="invoices" label={page.films.invoices.text} crop={PANEL_MENU} {...film} />
             </Card>
-            <Card tone="blue" title={page.films.inbox.name} lead={page.films.inbox.text} className="wide:col-span-5">
+            <Card tone="blue" sky="dome" title={page.films.inbox.name} lead={page.films.inbox.text} className="wide:col-span-5">
               <PaymentsFilm id="inbox" label={page.films.inbox.text} crop={PANEL_MENU} {...film} />
             </Card>
-            <Card tone="gold" title={page.films.audit.name} lead={page.films.audit.text} stage className="col-span-full">
+            <Card tone="gold" sky="swell" title={page.films.audit.name} lead={page.films.audit.text} stage className="col-span-full">
               <PaymentsFilm id="audit" label={page.films.audit.text} crop={PANEL_MENU} stage {...film} />
             </Card>
           </div>
@@ -133,17 +131,32 @@ export function PaymentsPageView({ page, copy, footer, lang }: { page: PaymentsP
 
         <section className="pay-wrap pay-section">
           <div className="pay-bento">
-            <Feature id="charge" tone="blue" feature={page.charge} span={7} scene={<ChargeScene {...scene} />} />
-            <Feature id="invoices" tone="teal" feature={page.invoices} span={5} scene={<InvoicesScene {...scene} />} />
-            <Feature id="contracts" tone="gold" feature={page.contracts} span={5} scene={<ContractsScene {...scene} />} />
-            <Feature id="projects" tone="purple" feature={page.projects} span={7} scene={<ProjectsScene {...scene} />} />
-            <Feature id="licenses" tone="coral" feature={page.licenses} span={7} scene={<LicensesScene {...scene} />} />
-            <Feature id="agents" tone="purple" feature={page.agents} span={5} scene={<AgentsScene {...scene} />} />
+            <Feature id="charge" tone="blue" sky="swell" feature={page.charge} more={page.more} span={4} scene={<ChargeScene {...scene} />} />
+            <Feature id="invoices" tone="teal" sky="dome" feature={page.invoices} more={page.more} span={4} scene={<InvoicesScene {...scene} />} />
+            <Feature id="contracts" tone="gold" sky="planes" feature={page.contracts} more={page.more} span={4} scene={<ContractsScene {...scene} />} />
+            {/* a still of the panel with one row lit, and that deliverable alive in front of it */}
+            <article id="projects" data-tone="purple" className="pay-card pay-lit pay-still col-span-full scroll-mt-28">
+              <Sky shape="planes" />
+              <CardWords title={page.projects.headline} lead={page.projects.lead} />
+              <div className="pay-still-window">
+                <div className="pay-still-screen">
+                  {/* eslint-disable-next-line @next/next/no-img-element -- one file per language, already at its size */}
+                  <img src={`/labs/payments/project.${lang}.webp`} alt={page.projects.still} width={1980} height={1800} loading="lazy" decoding="async" />
+                  <span aria-hidden="true" className="pay-still-mark" />
+                </div>
+              </div>
+              <div className="pay-still-piece lab-cue">
+                <ProjectsScene {...scene} />
+              </div>
+            </article>
+            <Feature id="licenses" tone="coral" sky="swell" feature={page.licenses} more={page.more} span={7} scene={<LicensesScene {...scene} />} />
+            <Feature id="agents" tone="purple" sky="dome" feature={page.agents} more={page.more} span={5} scene={<AgentsScene {...scene} />} />
           </div>
         </section>
 
         <section id="command-center" className="pay-wrap pay-section scroll-mt-10">
           <article data-tone="coral" className="pay-card pay-lit flex flex-col wide:grid wide:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] wide:gap-10">
+            <Sky shape="swell" />
             <div className="flex flex-col items-start gap-8 wide:py-4">
               <CardWords title={page.portal.headline} lead={page.portal.lead} />
               <a href={COMMAND_CENTER} className={cn(buttonVariants({ size: "cta-lg", shape: "pill" }), WHITE_PILL, "lab-fade")}>
@@ -183,13 +196,10 @@ export function PaymentsPageView({ page, copy, footer, lang }: { page: PaymentsP
           </div>
           <div className="pay-faq">
             {page.faq.items.map((item, i) => (
-              <details key={item.question} className="pay-faq-item" open={i === 0}>
+              <details key={item.question} className="pay-fold pay-faq-item" open={i === 0}>
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-6 rounded-sm py-5 text-[17px] leading-6 font-medium outline-hidden focus-visible:ring-3 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
                   {item.question}
-                  <svg aria-hidden viewBox="0 0 18 18" className="pay-faq-sign size-[18px] flex-none text-(--gray-400)">
-                    <path d="M3 9h12" />
-                    <path className="pay-faq-bar" d="M9 3v12" />
-                  </svg>
+                  <FoldSign />
                 </summary>
                 <p className="max-w-[60ch] pb-6 text-[16px] leading-[1.6] text-pretty text-(--gray-400)">{item.answer}</p>
               </details>
@@ -233,7 +243,7 @@ function Lead({ text }: { text: string }) {
   const first = cut < 0 ? text : text.slice(0, cut + 1);
   const rest = cut < 0 ? "" : text.slice(cut + 1);
   return (
-    <p className="mt-3 max-w-[52ch] text-[16px] leading-[1.55] text-pretty text-(--gray-400)">
+    <p className="mt-3 max-w-[52ch] text-[16px] leading-[1.55] text-pretty text-(--pay-muted)">
       <span className="text-foreground">{first}</span>
       {rest}
     </p>
@@ -252,17 +262,18 @@ function CardWords({ title, lead, center }: { title: Headline | string; lead: st
   );
 }
 
-/** The color of a part of the product: its checks, its italic word and the wash of its corner. */
+/** The color of a part of the product: its checks, its italic word and the waves of its card. */
 type Tone = "blue" | "teal" | "gold" | "purple" | "coral";
 
 /**
  * A card of the bento: its words on top, and what it shows below them, in the corner. A `stage` card
- * takes the whole row on a grid: its words centered, and the whole screen of the film centered below
+ * takes the whole row: its words centered, and the whole screen of the film centered below
  * them (on a phone it stays a corner, so the words of the film stay readable).
  */
-function Card({ id, tone, title, lead, stage, className, children }: { id?: string; tone: Tone; title: Headline | string; lead: string; stage?: boolean; className?: string; children: ReactNode }) {
+function Card({ id, tone, sky, title, lead, stage, className, children }: { id?: string; tone: Tone; sky: SkyShape; title: Headline | string; lead: string; stage?: boolean; className?: string; children: ReactNode }) {
   return (
-    <article id={id} data-tone={tone} className={cn("pay-card pay-lit flex scroll-mt-24 flex-col", stage && "pay-stage", className)}>
+    <article id={id} data-tone={tone} className={cn("pay-card pay-lit flex scroll-mt-28 flex-col", stage && "pay-stage", className)}>
+      <Sky shape={sky} />
       <CardWords title={title} lead={lead} center={stage} />
       {children}
     </article>
@@ -270,38 +281,59 @@ function Card({ id, tone, title, lead, stage, className, children }: { id?: stri
 }
 
 /**
- * The band that holds the tour of the first screen: the blue of Payments over a fine grid, under the
+ * The band that holds the tour of the first screen: the blue of Payments with its own sky, under the
  * line with the colors of the parts of the product. `transition` lets the card of the home page grow
  * into it.
  */
 function Band({ children, transition }: { children: ReactNode; transition?: boolean }) {
   return (
     <div className="pay-band relative">
-      <span aria-hidden="true" className={cn("payments-window pay-paper absolute inset-0", transition && "[view-transition-name:lab-window]")} />
+      <span aria-hidden="true" className={cn("payments-window absolute inset-0", transition && "[view-transition-name:lab-window]")}>
+        <Sky shape="swell" />
+      </span>
       <span aria-hidden="true" className="pay-spectrum" />
       <div className="relative">{children}</div>
     </div>
   );
 }
 
-/** A part of the product in its card: its words, what it lets you do, and its drawing below them. */
-function Feature({ id, tone, feature, span, scene }: { id: string; tone: Tone; feature: PaymentsFeature; span: 5 | 7; scene: ReactNode }) {
+/** The columns a card takes on a wide screen, out of twelve: three, or two, to a row. */
+const SPAN = { 4: "wide:col-span-4", 5: "wide:col-span-5", 7: "wide:col-span-7" };
+
+/**
+ * A part of the product in its card: its words and its drawing. What it lets you do opens with the
+ * plus in the corner, so the cards of a row read at a glance.
+ */
+function Feature({ id, tone, sky, feature, more, span, scene }: { id: string; tone: Tone; sky: SkyShape; feature: PaymentsFeature; more: string; span: keyof typeof SPAN; scene: ReactNode }) {
   return (
-    <Card id={id} tone={tone} title={feature.headline} lead={feature.lead} className={span === 7 ? "wide:col-span-7" : "wide:col-span-5"}>
-      {feature.points.length > 0 && (
-        <ul className="mt-5 flex flex-col gap-2 text-[15px] leading-[1.5] text-(--gray-400)">
+    <Card id={id} tone={tone} sky={sky} title={feature.headline} lead={feature.lead} className={cn("pay-part", SPAN[span])}>
+      <details className="pay-fold">
+        <summary aria-label={`${more}: ${feature.nav}`} className="absolute top-[calc(var(--pay-pad)-8px)] right-[calc(var(--pay-pad)-16px)] grid size-11 cursor-pointer list-none place-items-center rounded-full outline-hidden focus-visible:ring-3 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
+          <FoldSign />
+        </summary>
+        <ul className="flex flex-col gap-2 pt-5 text-[15px] leading-[1.5] text-(--pay-muted)">
           {feature.points.map((point) => (
-            <li key={point} className="lab-fade flex gap-2.5">
+            <li key={point} className="flex gap-2.5">
               <Icon name="check" size={16} className="pay-tone mt-[3px] flex-none" />
               <span className="text-pretty">{point}</span>
             </li>
           ))}
         </ul>
-      )}
-      {/* the drawing drifts slower than the page, over the wash of its color (payments.css) */}
+      </details>
+      {/* the drawing drifts slower than the page, over the waves of its card (payments.css) */}
       <div className="pay-corner">
         <div className="pay-parallax lab-cue w-[min(520px,100%)]">{scene}</div>
       </div>
     </Card>
+  );
+}
+
+/** The plus of what opens in place: it turns into a minus. */
+function FoldSign() {
+  return (
+    <svg aria-hidden viewBox="0 0 18 18" className="pay-fold-sign size-[18px] flex-none text-(--pay-muted)">
+      <path d="M3 9h12" />
+      <path className="pay-fold-bar" d="M9 3v12" />
+    </svg>
   );
 }

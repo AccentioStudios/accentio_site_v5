@@ -39,6 +39,11 @@ export function delay(seconds: number): CSSProperties {
   return { "--pay-delay": `${seconds}s` } as CSSProperties;
 }
 
+/** When the cursor taps and what depends on it changes, in seconds from the start of the drawing. */
+export function tap(seconds?: number): CSSProperties | undefined {
+  return seconds === undefined ? undefined : ({ "--pay-tap": `${seconds}s` } as CSSProperties);
+}
+
 /** The card of a drawing, in topaz. Nothing in it moves its opacity: a fade would break the blur. */
 export function Frame({ children, className, elevation = 2 }: { children: ReactNode; className?: string; elevation?: 2 | 4 | 8 }) {
   return (
@@ -52,7 +57,7 @@ export function Frame({ children, className, elevation = 2 }: { children: ReactN
 export function Heading({ icon, title, detail, aside }: { icon: IconName; title: ReactNode; detail: ReactNode; aside?: ReactNode }) {
   return (
     <div className="mb-4 flex items-center gap-3">
-      <span className="pay-tile grid size-8 flex-none place-items-center rounded-lg">
+      <span className="pay-tile grid size-8 flex-none place-items-center rounded-lg @max-[13rem]:hidden">
         <Icon name={icon} size={16} />
       </span>
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
@@ -74,7 +79,7 @@ export function Row({ icon, name, detail, end, at = 0, flash, tile }: { icon: Re
     <div
       style={delay(at)}
       className={cn(
-        "grid items-center gap-3 rounded-lg py-3 last:pb-0",
+        "grid items-center gap-3 rounded-lg py-3 last:pb-0 @max-[22rem]:gap-2",
         tile ? "grid-cols-[28px_minmax(0,1fr)_auto]" : "grid-cols-[18px_minmax(0,1fr)_auto]",
         flash ? "pay-flash" : "pay-in",
       )}
@@ -87,6 +92,11 @@ export function Row({ icon, name, detail, end, at = 0, flash, tile }: { icon: Re
       {end ?? <span />}
     </div>
   );
+}
+
+/** The number of a document, which breaks at its dashes only in the narrowest drawing. */
+export function Code({ children }: { children: ReactNode }) {
+  return <span className="@min-[13rem]:whitespace-nowrap">{children}</span>;
 }
 
 /** An amount, with its badge before it. In a narrow drawing the badge goes under the amount. */
@@ -107,7 +117,7 @@ export function FakeButton({ children, className, ripple, secondary }: { childre
         "relative inline-flex items-center justify-center overflow-hidden whitespace-nowrap",
         secondary
           ? "h-7 rounded-lg border border-foreground/16 bg-foreground/8 px-3 text-[13px] font-medium text-foreground"
-          : "h-10 rounded-xl bg-primary px-4 font-semibold text-primary-foreground",
+          : "h-10 rounded-xl bg-primary px-4 font-semibold text-primary-foreground @max-[13rem]:px-1.5 @max-[13rem]:text-[13px]",
         ripple && "pay-ripple",
         className,
       )}
@@ -126,10 +136,10 @@ export function Cursor({ className }: { className: string }) {
   );
 }
 
-/** Two things in the same place: the first leaves and the second takes its place. With no motion, the first stays. */
-export function Swap({ from, to, className }: { from: ReactNode; to: ReactNode; className?: string }) {
+/** Two things in the same place: the first leaves and the second takes its place, at the tap or `at` seconds. With no motion, the first stays. */
+export function Swap({ from, to, at, className }: { from: ReactNode; to: ReactNode; at?: number; className?: string }) {
   return (
-    <span className={cn("grid *:[grid-area:1/1]", className)}>
+    <span style={tap(at)} className={cn("grid *:[grid-area:1/1]", className)}>
       <span className="pay-swap-out">{from}</span>
       <span className="pay-swap-in">{to}</span>
     </span>
