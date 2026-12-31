@@ -16,6 +16,14 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const page = await getPaymentsPage(locale);
   const title = `${page.name} — Accentio Labs`;
   const description = `${page.what} ${page.description}`;
+  const { pre, accent, post } = page.statement;
+  const image = {
+    url: `/labs/payments-og-${locale}.jpg`,
+    width: 1200,
+    height: 630,
+    type: "image/jpeg",
+    alt: `${page.name}. ${pre}${accent}${post}`,
+  };
 
   return {
     title,
@@ -32,8 +40,9 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
       url: `${SITE_URL}${pathOf(locale)}`,
       locale: OG_LOCALES[locale],
       alternateLocale: LANGS.filter((l) => l !== locale).map((l) => OG_LOCALES[l]),
+      images: [image],
     },
-    twitter: { card: "summary_large_image", title, description },
+    twitter: { card: "summary_large_image", title, description, images: [image] },
   };
 }
 
