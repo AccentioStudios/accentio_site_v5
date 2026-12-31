@@ -120,7 +120,7 @@ export const homeEs: HomeContent = {
     { ...LABS.maneki, description: "Placas con NFC y QR para negocios locales. Tu cliente acerca el teléfono y llega a tus reseñas en Google.", action: "Ver el proyecto" },
     { ...LABS.kanpachi, description: "Una LAN privada para jugar con amigos por internet. Abre una sala, pasa el código y a jugar. Sin cuentas.", action: "Descargar gratis" },
     { ...LABS.dash, description: "Un centro de mando para tu empresa. Métricas, proyectos, contratos y clientes en un solo lugar.", action: "En desarrollo, pregúntanos" },
-    { ...LABS.payments, description: "Un motor de cobros y licencias. Junta Stripe, Mercado Pago y PayPal en un solo registro.", action: "Solo para las apps de Accentio" },
+    { ...LABS.payments, description: "Cobros, facturas, contratos y licencias de apps en un solo registro, con Stripe, Mercado Pago y PayPal.", action: "Ver el proyecto" },
     { ...LABS.bohemian, description: "La app que reemplaza tu cuaderno de entrenamiento, también sin internet. Después llega Bohemian Gym, con la marca de tu gimnasio.", action: "Descargar en Google Play" },
   ],
 

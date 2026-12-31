@@ -4,9 +4,11 @@
 @import "@accentiostudios/excelsior/react/theme.css";
 @import "@accentiostudios/excelsior/react/styles.css";
 @import "./view/style/lights.css";
+@import "./view/style/sky.css";
 @import "./view/style/index-bar.css";
 @import "./view/style/route.css";
 @import "./view/style/maneki.css";
+@import "./view/style/payments.css";
 @import "./view/style/entrances.css";
 
 /* The type scale of the site (DESIGN.md), the same as on the home page. */
@@ -26,14 +28,28 @@
   --text-site-label--line-height: 1.5;
 }
 
-/* The index of the page stays on top at every width, 57 px tall, and 83 px on a phone, where the
+/* The index of the page stays on top at every width, 57 px tall, and 93 px on a phone, where the
    logo has its own row. A link to a section and the focus stop right under it. Excelsior only keeps
    that room below 1200 px, where its menu ends. */
 html {
   scroll-padding-top: 57px;
 }
 @media (max-width: 759px) {
-  html { scroll-padding-top: 83px; }
+  html { scroll-padding-top: 93px; }
+}
+
+/* With a finger, a link or a button smaller than 44 px takes the touch in 44 px and looks the same, and
+   a field writes at 16 px, or iOS zooms the page when it takes the focus. */
+@media (pointer: coarse) {
+  .lab-touch:not(.lab-index-action) { position: relative; }
+  .lab-touch::before {
+    content: "";
+    position: absolute;
+    inset: 50% 0 auto;
+    height: 44px;
+    translate: 0 -50%;
+  }
+  input:not([type="checkbox"]) { font-size: 16px; }
 }
 
 /* Space at both sides: the content never passes 1280 px, as on the home page. */

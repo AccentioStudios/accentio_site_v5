@@ -52,12 +52,12 @@
 
 @media (max-width: 759px) {
   .lab-index {
-    --logo: 14px;
-    --row: 26px; /* what the bar grows, so that the logo has its own row and no link is lost */
+    --logo: 16px;
+    --row: 36px; /* what the bar grows, so that the logo has its own row and no link is lost */
   }
   .lab-index::before { bottom: calc(-1 * var(--row)); }
   /* it comes down from the edge of the bar, ahead of the links, and the cut hides what is still above that edge */
-  .lab-index-logo { top: 14px; transform: translateY(-28px); clip-path: inset(14px -8px -8px); }
+  .lab-index-logo { top: 14px; transform: translateY(-30px); clip-path: inset(16px -8px -8px); }
   .lab-index[data-stuck] .lab-index-logo { clip-path: inset(-14px -8px -8px); }
   /* the list runs from edge to edge of the screen and fades there, so it reads as a list that goes on */
   .lab-index ul {
@@ -82,8 +82,73 @@
   .lab-index nav a { padding-inline: 8px; }
 }
 
+/* With a finger each link is 44 px tall. Its fill keeps the 36 px, and the bar its height. */
+@media (pointer: coarse) {
+  .lab-index nav { padding-block: 6px; }
+  .lab-index nav a { min-height: 44px; border-block-width: 4px; border-radius: 12px; }
+  .lab-index nav a[aria-current="true"] { background-clip: padding-box; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .lab-index { --move: 0s; }
   .lab-index-logo { transition: none; }
   .lab-index ul { scroll-behavior: auto; }
+}
+
+/* ---- The main link of the page and how much of it is read ----
+   Once the bar sticks, the main link of the page comes in on its right, as the logo does on its left,
+   and a line along its bottom edge grows with the scroll of the page. On a phone the link stays out:
+   the list needs the whole row. */
+.lab-index-action {
+  position: absolute;
+  right: var(--site-gutter);
+  top: 50%;
+  margin-top: -16px;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateX(16px);
+  transition: visibility 350ms, opacity var(--move), transform var(--move);
+}
+.lab-index[data-stuck] .lab-index-action { visibility: visible; opacity: 1; transform: none; }
+/* The list gives up the room of the logo and of that link, and the names that do not fit scroll
+   sideways under a fade, as on a phone. */
+@media (min-width: 760px) {
+  .lab-index:has(.lab-index-action) ul {
+    --side: 4px;
+    width: auto;
+    margin-left: calc(-1 * var(--side));
+    padding-inline: var(--side) 36px;
+    scroll-padding-inline: var(--side) 36px;
+    mask: linear-gradient(90deg, transparent, #000 8px calc(100% - 36px), transparent);
+    transition: transform var(--move), margin-right var(--move);
+  }
+  .lab-index[data-stuck]:has(.lab-index-action) ul { margin-right: calc(var(--logo) * 663 / 76 + 24px + 148px); }
+}
+@media (min-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .lab-index:has(.lab-index-action) ul { scroll-behavior: smooth; }
+}
+.lab-index-progress {
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  pointer-events: none;
+  transform-origin: 0 50%;
+  background: var(--accentio-blue-variant);
+  opacity: 0;
+  transition: opacity var(--move);
+}
+.lab-index[data-stuck] .lab-index-progress { opacity: 1; }
+@supports not (animation-timeline: scroll()) {
+  .lab-index-progress { display: none; }
+}
+@supports (animation-timeline: scroll()) {
+  .lab-index-progress { animation: lab-index-read linear both; animation-timeline: scroll(root); }
+}
+@keyframes lab-index-read {
+  from { scale: 0 1; }
+  to { scale: 1 1; }
+}
+@media (max-width: 759px) {
+  .lab-index-action { display: none; }
+  .lab-index-progress { bottom: calc(-1 * var(--row)); }
 }

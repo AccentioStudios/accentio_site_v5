@@ -56,6 +56,7 @@ export const LABS = {
     background: "var(--blue-900)",
     logo: "/labs/payments.svg",
     logoWidth: "78%",
+    page: "/labs/payments",
   },
   maneki: {
     name: "Maneki",
