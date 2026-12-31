@@ -11,8 +11,9 @@ export function useStickyBar() {
     if (!edge.current) return;
     const observer = new IntersectionObserver(
       (entries) => setStuck(!entries[entries.length - 1].isIntersecting),
-      // everything under the top of the screen counts as seen: a jump past the bar tells it too
-      { rootMargin: "0px 0px 99999px" },
+      // everything under the top of the screen counts as seen: a jump past the bar tells it too. Inside
+      // a frame of another site the browser only honors the margin with the document as the root.
+      { root: document, rootMargin: "0px 0px 99999px" },
     );
     observer.observe(edge.current);
     return () => observer.disconnect();
