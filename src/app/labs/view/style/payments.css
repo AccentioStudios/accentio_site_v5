@@ -102,7 +102,7 @@
    The title of a part leaves room for the arrow in the corner, whose tip ends on the edge of the text,
    on the middle of the first line. Its button is as large as the card, for the pointer and for a
    screen reader on a phone, which finds a control by its box. */
-.pay-part h3 { padding-right: 32px; }
+.pay-part-title { padding-right: 32px; }
 .pay-open {
   position: absolute;
   inset: 0;
@@ -258,7 +258,7 @@
   .pay-still-piece { justify-self: end; width: 340px; margin-right: -92px; }
   /* the window of the panel takes the corner of the card, so the arrow stays at the end of the title */
   .pay-still .pay-part-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
-  .pay-still h3 { padding-right: 0; }
+  .pay-still .pay-part-title { padding-right: 0; }
   /* Here the arrow follows the title, so the button is the arrow and its cover fills the card. */
   .pay-still .pay-open { position: static; }
   .pay-still .pay-open::after { content: ""; position: absolute; inset: 0; z-index: 4; border-radius: 23px; }

@@ -261,7 +261,7 @@ export function AccessDetail({ copy }: Props) {
   ];
   return (
     <Frame>
-      <Heading icon="ai-agent" title="Claude" detail={words.title} />
+      <Heading icon="ai-agent" title={words.agent} detail={words.title} />
       <Rows>
         {rules.map((rule, i) => (
           <div key={rule.name} style={delay(0.15 + i * 0.12)} className="pay-in flex items-center justify-between gap-3 py-2.5 last:pb-0">

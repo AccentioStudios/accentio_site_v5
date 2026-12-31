@@ -59,7 +59,7 @@ export interface PaymentsDetails {
   /** The card a customer saved in one app pays in another. */
   savedCard: { savedIn: string; pay: string };
   /** What an agent may do, and what it did. */
-  access: { title: string; read: string; draft: string; issue: string };
+  access: { agent: string; title: string; read: string; draft: string; issue: string };
   log: { title: string; read: string; draft: string };
 }
 

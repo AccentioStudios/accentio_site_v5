@@ -194,7 +194,7 @@ export function LicensesScene({ copy, lang }: Props) {
   );
 }
 
-/** A question to Claude, its answer and the invoice it left as a draft, one after the other. */
+/** A question to the AI of the company, its answer and the invoice it left as a draft, one after the other. */
 export function AgentsScene({ copy }: Props) {
   return (
     <Frame className="flex flex-col gap-4">
