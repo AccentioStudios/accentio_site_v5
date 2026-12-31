@@ -96,9 +96,9 @@
 }
 
 /* The film of a part starts inside its card and runs past the right and bottom edges, a screen seen
-   through the corner. The drawing of a part is live HTML: it sits whole inside the card, on a fine
-   grid that takes the color of its part from below; the glass of the drawing blurs that color, so the
-   wash is never topaz itself. */
+   through the corner. The drawing of a part is live HTML: it sits whole inside the card, and from a
+   tablet up on a fine grid that takes the color of its part from below; the glass of the drawing
+   blurs that color, so the wash is never topaz itself. */
 .pay-shot {
   position: relative;
   margin: auto calc(var(--pay-pad) * -1) calc(var(--pay-pad) * -1) 0;
@@ -110,20 +110,21 @@
   display: grid;
   place-items: center;
   margin-top: auto;
-  min-height: 340px;
-  /* on a phone the frame takes half the card's padding, so the drawing keeps its width */
-  margin-inline: -12px;
-  padding: 12px;
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  overflow: hidden;
-  background:
-    radial-gradient(90% 80% at 70% 110%, color-mix(in srgb, var(--tone, var(--primary)) 26%, transparent), transparent 70%),
-    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 24px 24px,
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 24px 24px;
 }
+/* On a phone the drawing sits straight on its card: a frame there would be a third border around the
+   borders of the drawing. From a tablet up it gets its frame, with room around it. */
 @media (min-width: 760px) {
-  .pay-corner { margin-inline: 0; padding: 32px; }
+  .pay-corner {
+    min-height: 340px;
+    padding: 32px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    overflow: hidden;
+    background:
+      radial-gradient(90% 80% at 70% 110%, color-mix(in srgb, var(--tone, var(--primary)) 26%, transparent), transparent 70%),
+      linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 24px 24px,
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 24px 24px;
+  }
 }
 .pay-shot { height: 340px; }
 .pay-shot-tall { height: clamp(340px, 40vw, 480px); }
@@ -152,6 +153,32 @@
 }
 @media (min-width: 760px) {
   .pay-shot-window :is(video, img) { --film: 1000px; }
+}
+/* A stage: the whole screen, menu included, centered in a card that takes the row and runs past its
+   bottom edge, over the fine grid of the drawings. On a phone it stays a corner. */
+@media (min-width: 760px) {
+  .pay-stage {
+    background:
+      radial-gradient(70% 60% at 50% 100%, color-mix(in srgb, var(--tone, var(--primary)) 22%, transparent), transparent 70%),
+      linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 24px 24px,
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 24px 24px,
+      var(--card);
+  }
+  .pay-stage > :first-child { padding-top: 16px; }
+  .pay-shot-stage {
+    width: min(100%, 1040px);
+    height: auto;
+    margin: auto auto calc(var(--pay-pad) * -1);
+  }
+  .pay-shot-stage .pay-shot-window {
+    position: relative;
+    border: 1px solid color-mix(in srgb, var(--foreground) 14%, transparent);
+    border-bottom: 0;
+    border-radius: 14px 14px 0 0;
+  }
+  .pay-shot-stage .pay-shot-window :is(video, img) { width: 100%; height: auto; margin-left: 0; }
+  /* the top right of the screen holds the avatar of the panel, so the pause goes to the bottom */
+  .pay-shot-stage .pay-shot-toggle { top: auto; bottom: 16px; }
 }
 .pay-shot-toggle {
   z-index: 1;
@@ -195,6 +222,8 @@
 @media (max-width: 759.98px) {
   .pay-band { margin-inline: calc(max(16px, var(--site-gutter)) * -1); }
 }
+/* The film of the first screen sits on the bottom edge of the band. */
+.pay-band .pay-shot { margin-bottom: calc(clamp(32px, 5vw, 72px) * -1); }
 .payments-window {
   isolation: isolate;
   overflow: hidden;
@@ -360,11 +389,6 @@
       animation-timeline: scroll(root);
       animation-range: 0 80vh;
     }
-    .payments-hero {
-      animation: pay-tour-leave linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0 80vh;
-    }
   }
 }
 @keyframes pay-depth {
@@ -377,7 +401,4 @@
 }
 @keyframes pay-words-leave {
   to { translate: 0 -72px; opacity: 0.2; }
-}
-@keyframes pay-tour-leave {
-  to { translate: 0 40px; }
 }

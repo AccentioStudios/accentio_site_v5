@@ -46,60 +46,6 @@ export interface PaymentsScenes {
   agents: { question: string; answer: string; draft: string };
 }
 
-/** A scene of the tour: its short name, its title and the line under it. */
-export interface PaymentsTourScene {
-  word: string;
-  phrase: string;
-  text: string;
-}
-
-/**
- * The tour of the first screen, the same as on the entrance of the Command center. Texts with `{name}`
- * take a value of the sample: `fill` of `bootstrap/format/template` puts it in.
- */
-export interface PaymentsTour {
-  label: string;
-  /** What a screen reader calls the tour, such as «carrusel». */
-  roleDescription: string;
-  /** The name of the bar of a scene; `{phrase}` is its title. */
-  bar: string;
-  pause: string;
-  resume: string;
-  invoices: PaymentsTourScene & {
-    title: string;
-    pending: string;
-    paid: string;
-    received: string;
-    paidBadge: string;
-    row: string;
-    paidOn: string;
-    notice: string;
-  };
-  projects: PaymentsTourScene & { summary: string; payChip: string; justDelivered: string };
-  payments: PaymentsTourScene & {
-    progress: string;
-    ring: string;
-    collected: string;
-    billed: string;
-    value: string;
-    paid: string;
-    invoiced: string;
-    toInvoice: string;
-  };
-  licenses: PaymentsTourScene & {
-    renewsOne: string;
-    renewsOther: string;
-    gym: string;
-    renewsOn: string;
-    cancelsOn: string;
-    courtesy: string;
-    resume: string;
-    active: string;
-    courtesyBadge: string;
-    notice: string;
-  };
-}
-
 /** The waitlist form, before and after it is sent. */
 export interface PaymentsWaitlist {
   nav: string;
@@ -128,6 +74,8 @@ export interface PaymentsFilms {
   lead: string;
   pause: string;
   play: string;
+  /** What the film of the first screen shows, for a screen reader. */
+  tour: string;
   invoices: PaymentsFilmCopy;
   projects: PaymentsFilmCopy;
   inbox: PaymentsFilmCopy;
@@ -174,5 +122,4 @@ export interface PaymentsPage {
   faq: PaymentsFaq;
   waitlist: PaymentsWaitlist;
   scenes: PaymentsScenes;
-  tour: PaymentsTour;
 }

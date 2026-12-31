@@ -17,7 +17,6 @@ import { PaymentsWaitlist } from "../client/payments-waitlist.client";
 import { Accent, LabFooter, LabHeader, type LabFooterCopy } from "./lab-parts.view";
 import { LabRoute } from "./lab-route.view";
 import { AgentsScene, ChargeScene, ContractsScene, InvoicesScene, LicensesScene, ProjectsScene } from "./payments-scenes.view";
-import { PaymentsHeroTour } from "./payments-tour.view";
 
 /** The portal of the customers of Accentio Payments. */
 const COMMAND_CENTER = "https://pay.accentiostudios.com/holder";
@@ -98,7 +97,7 @@ export function PaymentsPageView({ page, copy, footer, lang }: { page: PaymentsP
           </div>
           {/* the color of the card on the home page grows into this band (labs-opening.css) */}
           <Band transition>
-            <PaymentsHeroTour tour={page.tour} scenes={page.scenes} lang={lang} />
+            <PaymentsFilm id="tour" label={page.films.tour} crop={PANEL_MENU} stage {...film} />
           </Band>
         </section>
 
@@ -118,17 +117,17 @@ export function PaymentsPageView({ page, copy, footer, lang }: { page: PaymentsP
         <section id="live" className="pay-wrap pay-section scroll-mt-10">
           <Words headline={page.films.headline} lead={page.films.lead} />
           <div className="pay-bento mt-10">
+            <Card tone="purple" title={page.films.projects.name} lead={page.films.projects.text} stage className="col-span-full">
+              <PaymentsFilm id="projects" label={page.films.projects.text} crop={PANEL_MENU} stage {...film} />
+            </Card>
             <Card tone="teal" title={page.films.invoices.name} lead={page.films.invoices.text} className="wide:col-span-7">
               <PaymentsFilm id="invoices" label={page.films.invoices.text} crop={PANEL_MENU} {...film} />
-            </Card>
-            <Card tone="purple" title={page.films.projects.name} lead={page.films.projects.text} className="wide:col-span-5">
-              <PaymentsFilm id="projects" label={page.films.projects.text} crop={PANEL_MENU} {...film} />
             </Card>
             <Card tone="blue" title={page.films.inbox.name} lead={page.films.inbox.text} className="wide:col-span-5">
               <PaymentsFilm id="inbox" label={page.films.inbox.text} crop={PANEL_MENU} {...film} />
             </Card>
-            <Card tone="gold" title={page.films.audit.name} lead={page.films.audit.text} className="wide:col-span-7">
-              <PaymentsFilm id="audit" label={page.films.audit.text} crop={PANEL_MENU} {...film} />
+            <Card tone="gold" title={page.films.audit.name} lead={page.films.audit.text} stage className="col-span-full">
+              <PaymentsFilm id="audit" label={page.films.audit.text} crop={PANEL_MENU} stage {...film} />
             </Card>
           </div>
         </section>
@@ -243,9 +242,9 @@ function Lead({ text }: { text: string }) {
 }
 
 /** The words of a card: its title on its own line and its lead in two tones under it. */
-function CardWords({ title, lead }: { title: Headline | string; lead: string }) {
+function CardWords({ title, lead, center }: { title: Headline | string; lead: string; center?: boolean }) {
   return (
-    <div className="lab-fade">
+    <div className={cn("lab-fade", center && "rail:text-center rail:[&>p]:mx-auto")}>
       <h3 className="font-headline text-[clamp(20px,1.7vw,23px)] leading-[1.25] font-medium tracking-[-0.015em] text-balance">
         {typeof title === "string" ? title : <Accent headline={title} className="pay-tone" />}
       </h3>
@@ -257,11 +256,15 @@ function CardWords({ title, lead }: { title: Headline | string; lead: string }) 
 /** The color of a part of the product: its checks, its italic word and the wash of its corner. */
 type Tone = "blue" | "teal" | "gold" | "purple" | "coral";
 
-/** A card of the bento: its words on top, and what it shows below them, in the corner. */
-function Card({ id, tone, title, lead, className, children }: { id?: string; tone: Tone; title: Headline | string; lead: string; className?: string; children: ReactNode }) {
+/**
+ * A card of the bento: its words on top, and what it shows below them, in the corner. A `stage` card
+ * takes the whole row on a grid: its words centered, and the whole screen of the film centered below
+ * them (on a phone it stays a corner, so the words of the film stay readable).
+ */
+function Card({ id, tone, title, lead, stage, className, children }: { id?: string; tone: Tone; title: Headline | string; lead: string; stage?: boolean; className?: string; children: ReactNode }) {
   return (
-    <article id={id} data-tone={tone} className={cn("pay-card pay-lit flex scroll-mt-24 flex-col", className)}>
-      <CardWords title={title} lead={lead} />
+    <article id={id} data-tone={tone} className={cn("pay-card pay-lit flex scroll-mt-24 flex-col", stage && "pay-stage", className)}>
+      <CardWords title={title} lead={lead} center={stage} />
       {children}
     </article>
   );

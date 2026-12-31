@@ -7,12 +7,13 @@ import { useFilm } from "../../vm/use-film.vm";
  * A real screen of Accentio Payments, recorded on sample data, set into the corner of its card. The
  * window starts inside the card and runs past its right and bottom edges. `crop` is the share of the
  * width it hides on the left, to start on the content instead of the menu. `tall` gives the window
- * the height of a wide card.
+ * the height of a wide card. `stage` shows the whole screen, menu included, centered in its card and
+ * running past its bottom edge, from a tablet up; on a phone it stays a corner.
  */
-export function PaymentsFilm({ id, label, pause, play, crop = 0, tall }: { id: string; label: string; pause: string; play: string; crop?: number; tall?: boolean }) {
+export function PaymentsFilm({ id, label, pause, play, crop = 0, tall, stage }: { id: string; label: string; pause: string; play: string; crop?: number; tall?: boolean; stage?: boolean }) {
   const { video, playing, blocked, toggle } = useFilm();
   return (
-    <div className={tall ? "pay-shot pay-shot-tall" : "pay-shot"} style={{ "--crop": crop } as React.CSSProperties}>
+    <div className={tall ? "pay-shot pay-shot-tall" : stage ? "pay-shot pay-shot-stage" : "pay-shot"} style={{ "--crop": crop } as React.CSSProperties}>
       <div className="pay-shot-window">
         {blocked ? (
           // eslint-disable-next-line @next/next/no-img-element -- an animated image, which next/image would freeze
