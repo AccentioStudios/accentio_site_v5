@@ -17,6 +17,7 @@ import { PaymentsWaitlist } from "../client/payments-waitlist.client";
 import { Accent, LabFooter, LabHeader, type LabFooterCopy } from "./lab-parts.view";
 import { LabRoute } from "./lab-route.view";
 import { AgentsScene, ChargeScene, ContractsScene, InvoicesScene, LicensesScene, ProjectsScene } from "./payments-scenes.view";
+import { PaymentsWorksWith } from "./payments-works-with.view";
 
 /** The portal of the customers of Accentio Payments. */
 const COMMAND_CENTER = "https://pay.accentiostudios.com/holder";
@@ -79,11 +80,8 @@ export function PaymentsPageView({ page, copy, footer, lang }: { page: PaymentsP
               <GrainLight colors={HERO_LIGHTS} />
             </span>
             <h1 className="font-headline text-[clamp(44px,5.6vw,76px)] leading-[1.04] font-semibold tracking-[-0.035em]">{page.name}</h1>
-            <p className="mt-6 max-w-[40ch] text-[clamp(17px,1.5vw,20px)] leading-[1.5] text-balance">
-              <span className="font-medium text-foreground">
-                <Accent headline={page.statement} className="text-(--accentio-blue-variant)" />.
-              </span>{" "}
-              <span className="text-(--gray-400)">{page.what}</span>
+            <p className="mt-6 max-w-[48ch] text-[clamp(17px,1.5vw,20px)] leading-[1.5] font-medium text-balance">
+              <Accent headline={page.statement} className="text-(--accentio-blue-variant)" />.
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
               <a href="#waitlist" className={cn(buttonVariants({ size: "cta-lg", shape: "pill" }), WHITE_PILL, "max-rail:h-12 max-rail:px-5")}>
@@ -94,6 +92,7 @@ export function PaymentsPageView({ page, copy, footer, lang }: { page: PaymentsP
                 <Icon name="arrow-right" size={16} />
               </a>
             </div>
+            <PaymentsWorksWith {...page.worksWith} />
           </div>
           {/* the color of the card on the home page grows into this band (labs-opening.css) */}
           <Band transition>

@@ -5,7 +5,8 @@ const es: PaymentsPage = {
   name: "Accentio Payments",
   what: "Links de pago, facturas, contratos, proyectos y licencias de apps, con Stripe, Mercado Pago y PayPal en un mismo registro.",
   description: "Payments cobra, factura y avisa, y tu cliente ve todo en su Centro de comando.",
-  statement: { pre: "Cobra, factura y licencia desde un solo ", accent: "lugar", post: "" },
+  statement: { pre: "Cobra, factura, licencia y da seguimiento a tus proyectos con tus clientes, en un solo ", accent: "lugar", post: "" },
+  worksWith: { label: "Funciona con", transfer: "Transferencia", pause: "Detener los logos", play: "Mover los logos" },
   join: "Anotarme en la lista de espera",
   commandCenter: "Ir al Centro de comando",
   overview: {
@@ -188,7 +189,8 @@ const en: PaymentsPage = {
   name: "Accentio Payments",
   what: "Payment links, invoices, contracts, projects and app licenses, with Stripe, Mercado Pago and PayPal in one ledger.",
   description: "Payments bills, invoices and sends the notices, and your customer sees it all in their Command center.",
-  statement: { pre: "Bill, invoice and license from one ", accent: "place", post: "" },
+  statement: { pre: "Get paid, invoice, license and track projects with your customers, all in one ", accent: "place", post: "" },
+  worksWith: { label: "Works with", transfer: "Bank transfer", pause: "Stop the logos", play: "Move the logos" },
   join: "Join the waitlist",
   commandCenter: "Go to the Command center",
   overview: {
@@ -371,7 +373,8 @@ const pt: PaymentsPage = {
   name: "Accentio Payments",
   what: "Links de pagamento, faturas, contratos, projetos e licenças de apps, com Stripe, Mercado Pago e PayPal num mesmo registro.",
   description: "O Payments cobra, fatura e avisa, e seu cliente vê tudo na Central de comando.",
-  statement: { pre: "Cobre, fature e licencie de um só ", accent: "lugar", post: "" },
+  statement: { pre: "Cobre, fature, licencie e acompanhe seus projetos com seus clientes, em um só ", accent: "lugar", post: "" },
+  worksWith: { label: "Funciona com", transfer: "Transferência", pause: "Parar os logos", play: "Mover os logos" },
   join: "Entrar na lista de espera",
   commandCenter: "Ir para a Central de comando",
   overview: {

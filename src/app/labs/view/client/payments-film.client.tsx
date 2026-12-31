@@ -1,7 +1,7 @@
 "use client";
 
-import { Icon } from "@accentiostudios/excelsior/react/icon";
 import { useFilm } from "../../vm/use-film.vm";
+import { PauseToggle } from "./pause-toggle.client";
 
 /**
  * A real screen of Accentio Payments, recorded on sample data, set into the corner of its card. The
@@ -24,21 +24,7 @@ export function PaymentsFilm({ id, label, pause, play, crop = 0, tall, stage }: 
           </video>
         )}
       </div>
-      <button
-        type="button"
-        onClick={toggle}
-        aria-label={playing ? pause : play}
-        className="pay-shot-toggle absolute top-4 right-4 grid size-9 place-items-center rounded-full outline-hidden before:absolute before:-inset-1 before:content-[''] focus-visible:ring-3 focus-visible:ring-ring"
-      >
-        {playing ? (
-          <svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true">
-            <rect x="2.5" y="1.5" width="3" height="11" rx="1" fill="currentColor" />
-            <rect x="8.5" y="1.5" width="3" height="11" rx="1" fill="currentColor" />
-          </svg>
-        ) : (
-          <Icon name="play" size={14} />
-        )}
-      </button>
+      <PauseToggle playing={playing} pause={pause} play={play} onToggle={toggle} className="pay-shot-toggle absolute top-4 right-4" />
     </div>
   );
 }

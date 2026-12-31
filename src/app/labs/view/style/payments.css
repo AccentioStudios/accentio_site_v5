@@ -180,12 +180,44 @@
   /* the top right of the screen holds the avatar of the panel, so the pause goes to the bottom */
   .pay-shot-stage .pay-shot-toggle { top: auto; bottom: 16px; }
 }
-.pay-shot-toggle {
+.pay-toggle {
   z-index: 1;
   border: 1px solid color-mix(in srgb, var(--foreground) 16%, transparent);
   background: color-mix(in srgb, var(--background) 82%, transparent);
   color: var(--foreground);
 }
+
+/* ---- The logos under the first words ----
+   One line, always. Where the row does not fit, it bleeds to the left edge of the screen and runs
+   sideways under a fade, two copies of the list one after the other, and the button stops it. With
+   reduced motion it stands still and the finger scrolls it. */
+.pay-works { container: pay-works / inline-size; }
+.pay-works-row { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.pay-works-window { min-width: 0; }
+.pay-works-track { display: flex; width: max-content; }
+.pay-works-track ul { --gap: 36px; display: flex; align-items: center; gap: var(--gap); font-weight: 500; white-space: nowrap; }
+.pay-works-track li { display: inline-flex; flex: none; align-items: center; gap: 8px; }
+.pay-works-track img { max-width: none; }
+.pay-works-track ul + ul, .pay-works-toggle { display: none; }
+@container pay-works (max-width: 589.98px) {
+  .pay-works-window {
+    flex: 1;
+    overflow: auto hidden;
+    scrollbar-width: none;
+    margin-left: calc(max(16px, var(--site-gutter)) * -1);
+    mask: linear-gradient(90deg, transparent, #000 32px calc(100% - 32px), transparent);
+  }
+  .pay-works-track { padding-inline: 32px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .pay-works-window { overflow: hidden; }
+    .pay-works-track { padding-inline: 0; animation: pay-works-run 20s linear infinite; }
+    .pay-works-track ul { padding-inline-end: var(--gap); }
+    .pay-works-track ul + ul { display: flex; }
+    .pay-works-toggle { display: grid; }
+    .pay-works-row[data-paused] .pay-works-track { animation-play-state: paused; }
+  }
+}
+@keyframes pay-works-run { to { transform: translateX(-50%); } }
 
 /* The questions: a line between them, a plus that turns into a minus. */
 .pay-faq { border-top: 1px solid var(--line); interpolate-size: allow-keywords; }

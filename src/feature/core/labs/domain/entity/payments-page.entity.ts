@@ -99,11 +99,14 @@ export interface PaymentsFaq {
 /** Everything the page of Accentio Payments tells. */
 export interface PaymentsPage {
   name: string;
-  /** What it is, in one line. It opens the page, and the description for search results and shared links. */
+  /** What it is, in one line. It opens the description for search results and shared links. */
   what: string;
   /** What it does. It ends that description. */
   description: string;
+  /** What the reader does with it. It opens the page, under the name. */
   statement: Headline;
+  /** The row of providers under it: its label, the name of a bank transfer (the others are brands) and the names of the button that stops the row on a phone. */
+  worksWith: { label: string; transfer: string; pause: string; play: string };
   /** The link to the waitlist, at the top of the page. */
   join: string;
   /** The link to the portal of the customers, in the header. */
