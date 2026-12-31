@@ -7,11 +7,12 @@
 .payments-page {
   --line: color-mix(in srgb, var(--foreground) 10%, transparent);
   --pay-pad: 24px;
+  --pay-title: 17px;
   --pay-muted: var(--gray-400);
   --card: color-mix(in srgb, var(--foreground) 3%, var(--background));
 }
 @media (min-width: 760px) {
-  .payments-page { --pay-pad: 32px; }
+  .payments-page { --pay-pad: 32px; --pay-title: clamp(20px, 1.7vw, 23px); }
 }
 .pay-wrap { margin-inline: max(16px, var(--site-gutter)); }
 /* The words of the shared steps take the sizes this page has on a phone. */
@@ -97,8 +98,61 @@
 /* What comes before the drawing or the film keeps 32 px from it. */
 .pay-card > :has(+ :is(.pay-corner, .pay-shot)) { margin-bottom: 32px; }
 .pay-corner { display: grid; flex: 1; place-items: center; }
-/* The title of a part leaves room for the plus in the corner, whose glyph ends on the edge of the text. */
+/* ---- The card that opens ----
+   The title of a part leaves room for the arrow in the corner, whose tip ends on the edge of the text,
+   on the middle of the first line. Its button covers the whole card. */
 .pay-part h3 { padding-right: 32px; }
+.pay-open::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border-radius: 23px;
+  cursor: pointer;
+}
+.pay-open:focus-visible::after { box-shadow: inset 0 0 0 3px var(--ring); }
+.pay-open-arrow {
+  position: absolute;
+  top: calc(var(--pay-pad) + var(--pay-title) * 0.625 - 10px);
+  right: calc(var(--pay-pad) - 4px);
+  color: var(--pay-muted);
+  transition: color 150ms ease-out, translate 200ms var(--ease-out);
+}
+@media (hover: hover) {
+  .pay-part:hover .pay-open-arrow { color: var(--foreground); }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .pay-part:hover .pay-open-arrow { translate: 3px; }
+}
+
+/* ---- The window of a part ----
+   Its words on top and its drawings under them, each one on the sky of the part: a wide one, and two
+   beside it. On a phone they go one under the other and meet the edges of the window, so the
+   drawings start where the words start. The window keeps 24 px of padding (`dialog-body`). */
+.pay-dialog { max-width: 1120px; --pay-muted: color-mix(in srgb, var(--white) 78%, transparent); }
+.pay-panes { display: grid; margin: 28px -24px -24px; }
+/* A pane is a piece of the page, so it takes back the colors of the page: a window turns them into veils. */
+.pay-pane {
+  --background: var(--brand-space-blue);
+  --card: color-mix(in srgb, var(--foreground) 3%, var(--background));
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: 24px;
+  background: var(--card);
+  isolation: isolate;
+}
+.pay-pane > .lab-cue { width: min(400px, 100%); }
+@media (min-width: 760px) {
+  .pay-panes { gap: 16px; margin: 32px 0 0; }
+  .pay-pane { padding: 28px; border: 1px solid var(--line); border-radius: 16px; }
+}
+@media (min-width: 960px) {
+  .pay-panes { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .pay-pane:first-child { grid-row: span 2; }
+  .pay-pane:first-child > .lab-cue { width: min(440px, 100%); }
+}
 /* Two to a row: the third card of the first row takes a row of its own, its words beside its drawing. */
 @media (min-width: 960px) and (max-width: 1199.98px) {
   .pay-alone { display: grid; grid-column: 1 / -1; grid-template: auto 1fr / repeat(2, minmax(0, 1fr)); column-gap: 32px; }
@@ -202,6 +256,10 @@
   .pay-still { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); grid-template-rows: auto 1fr; column-gap: 40px; }
   .pay-still > .pay-still-window { grid-area: 1 / 2 / 3 / 3; margin-left: 0; }
   .pay-still-piece { justify-self: end; width: 340px; margin-right: -92px; }
+  /* the window of the panel takes the corner of the card, so the arrow stays at the end of the title */
+  .pay-still .pay-part-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+  .pay-still h3 { padding-right: 0; }
+  .pay-still .pay-open-arrow { position: static; margin-top: calc(var(--pay-title) * 0.625 - 10px); }
 }
 
 /* ---- The logos under the first words ----

@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { Children, type ReactNode } from "react";
 import { buttonVariants } from "@accentiostudios/excelsior/react/button";
 import { cn } from "@accentiostudios/excelsior/react/cn";
 import { Icon } from "@accentiostudios/excelsior/react/icon";
@@ -13,9 +13,12 @@ import { LabEntrances } from "../client/lab-entrances.client";
 import { LabSectionNav } from "../client/lab-section-nav.client";
 import { LabSpotlight } from "../client/lab-spotlight.client";
 import { PaymentsFilm } from "../client/payments-film.client";
+import { PaymentsPartDialog } from "../client/payments-part-dialog.client";
 import { PaymentsWaitlist } from "../client/payments-waitlist.client";
+import { WHITE_PILL } from "../white-pill";
 import { Accent, LabFooter, LabHeader, type LabFooterCopy } from "./lab-parts.view";
 import { LabRoute } from "./lab-route.view";
+import { AccessDetail, BudgetDetail, CodeDetail, DeadlineDetail, DeliverablesDetail, DriveDetail, LanguagesDetail, LogDetail, PixDetail, SavedCardDetail, TotalDetail, TransferDetail } from "./payments-details.view";
 import { AgentsScene, ChargeScene, ContractsScene, InvoicesScene, LicensesScene, ProjectsScene } from "./payments-scenes.view";
 import { PaymentsWorksWith } from "./payments-works-with.view";
 import { Sky, type SkyShape } from "./sky.view";
@@ -27,9 +30,6 @@ const TALK = "mailto:hello@accentiostudios.com?subject=Accentio%20Payments";
 /** The share of a film of the panel hidden on the left: its menu, so the card opens on the content. */
 const PANEL_MENU = 0.189;
 
-/** The white pill of the main action, on the blue of Payments. */
-export const WHITE_PILL = "bg-white text-background hover:not-data-disabled:bg-white/88 focus-visible:ring-white dark:focus-visible:ring-white";
-
 /** The lights of the first screen: the blue of Accentio, the purple and the teal of the charts. */
 const HERO_LIGHTS: [string, string, string] = ["var(--accentio-blue)", "var(--chart-3)", "var(--chart-2)"];
 
@@ -38,14 +38,16 @@ const HERO_LIGHTS: [string, string, string] = ["var(--accentio-blue)", "var(--ch
  * Accentio Labs, and the waitlist to get it. Everything on it is already built; only the access is
  * still to come.
  *
- * Each part of the product gets a card. Its words sit on top, and its drawing or a film of the real
- * product sits in the bottom right corner and runs past the edges of the card (payments.css).
+ * Each part of the product gets a card with one title and its drawing, and a window that opens with
+ * the rest of it. A film of the real product sits in the bottom right corner of its card and runs past
+ * its edges (payments.css).
  */
 export function PaymentsPageView({ page, copy, footer, lang }: { page: PaymentsPage; copy: LabsCopy; footer: LabFooterCopy; lang: Lang }) {
   const home = `/${lang}`;
   const contact = `${home}?product=${encodeURIComponent(page.name)}#contact`;
   const scene = { copy: page.scenes, lang };
   const film = { lang, pause: page.films.pause, play: page.films.play };
+  const part = { more: page.more, close: page.close, join: page.join, talk: { href: TALK, label: page.waitlist.talk.action } };
   const sections = [
     { id: "live", label: page.films.nav },
     { id: "charge", label: page.charge.nav },
@@ -131,13 +133,29 @@ export function PaymentsPageView({ page, copy, footer, lang }: { page: PaymentsP
 
         <section className="pay-wrap pay-section">
           <div className="pay-bento">
-            <Feature id="charge" tone="blue" sky="swell" feature={page.charge} more={page.more} span={4} scene={<ChargeScene {...scene} />} />
-            <Feature id="invoices" tone="teal" sky="dome" feature={page.invoices} more={page.more} span={4} scene={<InvoicesScene {...scene} />} />
-            <Feature id="contracts" tone="gold" sky="planes" feature={page.contracts} more={page.more} span={4} alone scene={<ContractsScene {...scene} />} />
+            <Feature id="charge" tone="blue" sky="swell" feature={page.charge} {...part} span={4} scene={<ChargeScene {...scene} />}>
+              <ChargeScene {...scene} />
+              <PixDetail {...scene} />
+              <TransferDetail {...scene} />
+            </Feature>
+            <Feature id="invoices" tone="teal" sky="dome" feature={page.invoices} {...part} span={4} scene={<InvoicesScene {...scene} />}>
+              <TotalDetail {...scene} />
+              <LanguagesDetail />
+              <InvoicesScene {...scene} />
+            </Feature>
+            <Feature id="contracts" tone="gold" sky="planes" feature={page.contracts} {...part} span={4} alone scene={<ContractsScene {...scene} />}>
+              <ContractsScene {...scene} />
+              <DeadlineDetail {...scene} />
+              <DriveDetail {...scene} />
+            </Feature>
             {/* a still of the panel with one row lit, and that deliverable alive in front of it */}
-            <article id="projects" data-tone="purple" className="pay-card pay-lit pay-still col-span-full scroll-mt-28">
+            <article id="projects" data-tone="purple" className="pay-card pay-lit pay-part pay-still col-span-full scroll-mt-28">
               <Sky shape="planes" />
-              <CardWords title={page.projects.headline} lead={page.projects.lead} />
+              <PartHead tone="purple" feature={page.projects} {...part}>
+                <DeliverablesDetail {...scene} />
+                <BudgetDetail {...scene} />
+                <ProjectsScene {...scene} />
+              </PartHead>
               <div className="pay-still-window">
                 <div className="pay-still-screen">
                   {/* eslint-disable-next-line @next/next/no-img-element -- one file per language, already at its size */}
@@ -149,8 +167,16 @@ export function PaymentsPageView({ page, copy, footer, lang }: { page: PaymentsP
                 <ProjectsScene {...scene} />
               </div>
             </article>
-            <Feature id="licenses" tone="coral" sky="swell" feature={page.licenses} more={page.more} span={7} scene={<LicensesScene {...scene} />} />
-            <Feature id="agents" tone="purple" sky="dome" feature={page.agents} more={page.more} span={5} scene={<AgentsScene {...scene} />} />
+            <Feature id="licenses" tone="coral" sky="swell" feature={page.licenses} {...part} span={7} scene={<LicensesScene {...scene} />}>
+              <LicensesScene {...scene} />
+              <CodeDetail />
+              <SavedCardDetail {...scene} />
+            </Feature>
+            <Feature id="agents" tone="purple" sky="dome" feature={page.agents} {...part} span={5} scene={<AgentsScene {...scene} />}>
+              <AgentsScene {...scene} />
+              <AccessDetail {...scene} />
+              <LogDetail {...scene} />
+            </Feature>
           </div>
         </section>
 
@@ -207,7 +233,7 @@ export function PaymentsPageView({ page, copy, footer, lang }: { page: PaymentsP
           </div>
         </section>
 
-        <section id="waitlist" className="pay-wrap pay-section scroll-mt-10">
+        <section id="waitlist" tabIndex={-1} className="pay-wrap pay-section scroll-mt-10 outline-hidden">
           <div className="pay-card grid gap-10 wide:grid-cols-[minmax(0,1fr)_minmax(0,520px)] wide:gap-16">
             <Words headline={page.waitlist.headline} lead={page.waitlist.lead} />
             <div className="lab-fade">
@@ -253,11 +279,13 @@ function Lead({ text }: { text: string }) {
   );
 }
 
+const CARD_TITLE = "font-headline text-(length:--pay-title) leading-[1.25] font-medium tracking-[-0.015em] text-balance";
+
 /** The words of a card: its title on its own line and its lead in two tones under it. */
 function CardWords({ title, lead, center }: { title: Headline | string; lead: string; center?: boolean }) {
   return (
     <div className={cn("lab-fade", center && "rail:text-center rail:[&>p]:mx-auto")}>
-      <h3 className="font-headline text-[clamp(20px,1.7vw,23px)] max-rail:text-[17px] leading-[1.25] font-medium tracking-[-0.015em] text-balance">
+      <h3 className={CARD_TITLE}>
         {typeof title === "string" ? title : <Accent headline={title} className="pay-tone" />}
       </h3>
       <Lead text={lead} />
@@ -303,32 +331,46 @@ function Band({ children, transition }: { children: ReactNode; transition?: bool
 /** The columns a card takes on a wide screen, out of twelve: three, or two, to a row. */
 const SPAN = { 4: "wide:col-span-4", 5: "wide:col-span-5", 7: "wide:col-span-7" };
 
-/**
- * A part of the product in its card: its words and its drawing. What it lets you do opens with the
- * plus in the corner, so the cards of a row read at a glance. Where the grid has two columns, a card
- * that is `alone` takes the row, its words beside its drawing, so it leaves no hole next to it.
- */
-function Feature({ id, tone, sky, feature, more, span, alone, scene }: { id: string; tone: Tone; sky: SkyShape; feature: PaymentsFeature; more: string; span: keyof typeof SPAN; alone?: boolean; scene: ReactNode }) {
+/** What every part shares: the names of its buttons and the ways to get in. */
+type PartProps = { feature: PaymentsFeature; tone: Tone; more: string; close: string; join: string; talk: { href: string; label: string }; children: ReactNode };
+
+/** How the three drawings of a window sit on the sky, the wide one first. */
+const PANE_SKIES: SkyShape[] = ["swell", "planes", "dome"];
+
+/** The title of a part and the arrow that opens its window. `children` are the drawings of the window. */
+function PartHead({ feature, tone, more, close, join, talk, children }: PartProps) {
+  const title = <Accent headline={feature.headline} className="pay-tone" />;
   return (
-    <Card id={id} tone={tone} sky={sky} title={feature.headline} lead={feature.lead} className={cn("pay-part", alone && "pay-alone", SPAN[span])}>
-      <details className="pay-fold">
-        <summary aria-label={`${more}: ${feature.nav}`} className="absolute top-[calc(var(--pay-pad)-8px)] right-[calc(var(--pay-pad)-16px)] grid size-11 cursor-pointer list-none place-items-center rounded-full outline-hidden focus-visible:ring-3 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
-          <FoldSign />
-        </summary>
-        <ul className="flex flex-col gap-2 pt-5 text-[15px] leading-[1.5] text-(--pay-muted) max-rail:pt-4 max-rail:text-[14px]">
-          {feature.points.map((point) => (
-            <li key={point} className="flex gap-2.5">
-              <Icon name="check" size={16} className="pay-tone mt-[3px] flex-none" />
-              <span className="text-pretty">{point}</span>
-            </li>
-          ))}
-        </ul>
-      </details>
+    <div className="pay-part-head">
+      <h3 className={cn("lab-fade", CARD_TITLE)}>{title}</h3>
+      <PaymentsPartDialog label={`${more}: ${feature.nav}`} close={close} title={title} tone={tone} lead={feature.lead} points={feature.points} join={join} talk={talk}>
+        {Children.map(children, (drawing, i) => (
+          <div className="pay-pane">
+            <Sky shape={PANE_SKIES[i]} />
+            <div className="lab-cue">{drawing}</div>
+          </div>
+        ))}
+      </PaymentsPartDialog>
+    </div>
+  );
+}
+
+/**
+ * A part of the product in its card: a title that explains it in two lines at most, and its drawing.
+ * The arrow in the corner opens the rest, so the cards of a row read at a glance. Where the grid has
+ * two columns, a card that is `alone` takes the row, its title beside its drawing, so it leaves no
+ * hole next to it.
+ */
+function Feature({ id, sky, span, alone, scene, ...head }: PartProps & { id: string; sky: SkyShape; span: keyof typeof SPAN; alone?: boolean; scene: ReactNode }) {
+  return (
+    <article id={id} data-tone={head.tone} className={cn("pay-card pay-lit pay-part flex scroll-mt-28 flex-col", alone && "pay-alone", SPAN[span])}>
+      <Sky shape={sky} />
+      <PartHead {...head} />
       {/* the drawing drifts slower than the page, over the waves of its card (payments.css) */}
       <div className="pay-corner">
         <div className="pay-parallax lab-cue w-[min(520px,100%)]">{scene}</div>
       </div>
-    </Card>
+    </article>
   );
 }
 

@@ -3,7 +3,7 @@ import type { LabsCopy } from "@/feature/core/labs/domain/entity/lab-project.ent
 import type { PaymentsPage } from "@/feature/core/labs/domain/entity/payments-page.entity";
 import { PaymentsConfirm } from "../client/payments-confirm.client";
 import { LabFooter, LabHeader, type LabFooterCopy } from "./lab-parts.view";
-import { WHITE_PILL } from "./payments-page.view";
+import { WHITE_PILL } from "../white-pill";
 import { Sky } from "./sky.view";
 
 /** The page the link of the confirmation email opens: one card, on the sky of Accentio. */
