@@ -47,7 +47,7 @@ export function tap(seconds?: number): CSSProperties | undefined {
 /** The card of a drawing, in topaz. Nothing in it moves its opacity: a fade would break the blur. */
 export function Frame({ children, className, elevation = 2 }: { children: ReactNode; className?: string; elevation?: 2 | 4 | 8 }) {
   return (
-    <Material kind="topaz" elevation={elevation} aria-hidden="true" className={cn("@container rounded-[20px] p-5 text-[14px] leading-[1.35] text-foreground", className)}>
+    <Material kind="topaz" elevation={elevation} aria-hidden="true" className={cn("@container rounded-[20px] p-5 max-[399px]:p-4 text-[14px] leading-[1.35] text-foreground", className)}>
       {children}
     </Material>
   );
@@ -79,7 +79,7 @@ export function Row({ icon, name, detail, end, at = 0, flash, tile }: { icon: Re
     <div
       style={delay(at)}
       className={cn(
-        "grid items-center gap-3 rounded-lg py-3 last:pb-0 @max-[22rem]:gap-2",
+        "grid items-center gap-3 rounded-lg py-3 last:pb-0 @max-[22rem]:gap-2 @max-[16rem]:text-[13px] @max-[13rem]:text-xs",
         tile ? "grid-cols-[28px_minmax(0,1fr)_auto]" : "grid-cols-[18px_minmax(0,1fr)_auto]",
         flash ? "pay-flash" : "pay-in",
       )}
@@ -87,7 +87,7 @@ export function Row({ icon, name, detail, end, at = 0, flash, tile }: { icon: Re
       {icon}
       <span className="flex min-w-0 flex-col gap-0.5">
         <b className="line-clamp-2 font-medium">{name}</b>
-        <small className="line-clamp-2 text-xs text-muted-foreground">{detail}</small>
+        <small className="line-clamp-2 text-xs text-muted-foreground @max-[16rem]:line-clamp-none">{detail}</small>
       </span>
       {end ?? <span />}
     </div>
@@ -96,7 +96,7 @@ export function Row({ icon, name, detail, end, at = 0, flash, tile }: { icon: Re
 
 /** The number of a document, which breaks at its dashes only in the narrowest drawing. */
 export function Code({ children }: { children: ReactNode }) {
-  return <span className="@min-[13rem]:whitespace-nowrap">{children}</span>;
+  return <span className="@min-[13.5rem]:whitespace-nowrap">{children}</span>;
 }
 
 /** An amount, with its badge before it. In a narrow drawing the badge goes under the amount. */

@@ -188,7 +188,7 @@ export function LicensesScene({ copy, lang }: Props) {
           name={gym.name}
           detail={`${copy.licenses.courtesy} ${gym.courtesyOf} · ${formatDay(gym.until, lang)}`}
           end={
-            <span style={delay(1.2)} className="pay-pop">
+            <span style={delay(1.2)} className="pay-pop @max-[22rem]:hidden">
               <Badge variant="soft" tone="brand">{gym.courtesyOf}</Badge>
             </span>
           }

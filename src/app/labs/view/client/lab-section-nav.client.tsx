@@ -33,7 +33,7 @@ export function LabSectionNav({ items, label, logo, action }: { items: SectionNa
           className="static mx-0 mb-0 border-0 bg-transparent px-[calc(var(--site-gutter)-12px)] backdrop-blur-none rail:mx-0 rail:px-[calc(var(--site-gutter)-12px)]"
         />
         {action && (
-          <a href={action.href} className={cn(buttonVariants({ size: "sm", shape: "pill" }), "lab-index-action")}>
+          <a href={action.href} className={cn(buttonVariants({ size: "sm", shape: "pill" }), "lab-touch lab-index-action")}>
             {action.label}
           </a>
         )}

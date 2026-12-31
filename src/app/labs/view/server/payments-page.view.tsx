@@ -67,7 +67,7 @@ export function PaymentsPageView({ page, copy, footer, lang }: { page: PaymentsP
       <LabCueLoop scope=".payments-page" />
       <LabSpotlight />
       <LabHeader lang={lang} backToLabs={copy.backToLabs}>
-        <a href={COMMAND_CENTER} className={cn(buttonVariants({ variant: "outline", shape: "pill" }), "max-rail:hidden")}>
+        <a href={COMMAND_CENTER} className={cn(buttonVariants({ variant: "outline", shape: "pill" }), "lab-touch max-rail:hidden")}>
           {page.commandCenter}
           <Icon name="arrow-right" size={16} />
         </a>
@@ -82,7 +82,7 @@ export function PaymentsPageView({ page, copy, footer, lang }: { page: PaymentsP
             </span>
             <h1 className="font-headline text-[clamp(44px,5.6vw,76px)] leading-[1.04] font-semibold tracking-[-0.035em]">{page.name}</h1>
             <p className="mt-6 max-w-[48ch] text-[clamp(17px,1.5vw,20px)] leading-[1.5] font-medium text-balance">
-              <Accent headline={page.statement} className="text-(--accentio-blue-variant)" />.
+              <Accent headline={sentence(page.statement)} className="text-(--accentio-blue-variant)" />
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
               <a href="#waitlist" className={cn(buttonVariants({ size: "cta-lg", shape: "pill" }), WHITE_PILL, "max-rail:h-12 max-rail:px-5")}>
@@ -133,7 +133,7 @@ export function PaymentsPageView({ page, copy, footer, lang }: { page: PaymentsP
           <div className="pay-bento">
             <Feature id="charge" tone="blue" sky="swell" feature={page.charge} more={page.more} span={4} scene={<ChargeScene {...scene} />} />
             <Feature id="invoices" tone="teal" sky="dome" feature={page.invoices} more={page.more} span={4} scene={<InvoicesScene {...scene} />} />
-            <Feature id="contracts" tone="gold" sky="planes" feature={page.contracts} more={page.more} span={4} scene={<ContractsScene {...scene} />} />
+            <Feature id="contracts" tone="gold" sky="planes" feature={page.contracts} more={page.more} span={4} alone scene={<ContractsScene {...scene} />} />
             {/* a still of the panel with one row lit, and that deliverable alive in front of it */}
             <article id="projects" data-tone="purple" className="pay-card pay-lit pay-still col-span-full scroll-mt-28">
               <Sky shape="planes" />
@@ -190,7 +190,7 @@ export function PaymentsPageView({ page, copy, footer, lang }: { page: PaymentsP
           <div className="lab-fade flex flex-col items-start">
             <h2 className="font-headline text-[clamp(24px,2.2vw,30px)] leading-[1.2] font-medium tracking-[-0.02em]">{page.faq.title}</h2>
             <p className="mt-2 text-[16px] text-(--gray-400)">{page.faq.lead}</p>
-            <a href={TALK} className={cn(buttonVariants({ variant: "outline", shape: "pill" }), "mt-6")}>
+            <a href={TALK} className={cn(buttonVariants({ variant: "outline", shape: "pill" }), "lab-touch mt-6")}>
               {page.waitlist.talk.action}
             </a>
           </div>
@@ -222,6 +222,9 @@ export function PaymentsPageView({ page, copy, footer, lang }: { page: PaymentsP
   );
 }
 
+/** A headline that reads as a sentence, with its full stop. */
+const sentence = (headline: Headline): Headline => ({ ...headline, post: `${headline.post}.` });
+
 /**
  * The title of a section in two tones: the headline, and its lead right after it in the muted color,
  * as one paragraph to the eye. They stay a heading and a paragraph for a screen reader.
@@ -230,7 +233,7 @@ function Words({ headline, lead }: { headline: Headline; lead: string }) {
   return (
     <div className="lab-fade max-w-[34ch] font-headline text-[clamp(22px,2.1vw,28px)] leading-[1.3] font-medium tracking-[-0.015em] text-pretty">
       <h2 className="inline text-foreground">
-        <Accent headline={headline} className="lab-accent inline-block origin-bottom pay-tone" />.
+        <Accent headline={sentence(headline)} className="lab-accent inline-block origin-bottom pay-tone" />
       </h2>{" "}
       <p className="inline text-(--gray-400)">{lead}</p>
     </div>
@@ -302,11 +305,12 @@ const SPAN = { 4: "wide:col-span-4", 5: "wide:col-span-5", 7: "wide:col-span-7" 
 
 /**
  * A part of the product in its card: its words and its drawing. What it lets you do opens with the
- * plus in the corner, so the cards of a row read at a glance.
+ * plus in the corner, so the cards of a row read at a glance. Where the grid has two columns, a card
+ * that is `alone` takes the row, its words beside its drawing, so it leaves no hole next to it.
  */
-function Feature({ id, tone, sky, feature, more, span, scene }: { id: string; tone: Tone; sky: SkyShape; feature: PaymentsFeature; more: string; span: keyof typeof SPAN; scene: ReactNode }) {
+function Feature({ id, tone, sky, feature, more, span, alone, scene }: { id: string; tone: Tone; sky: SkyShape; feature: PaymentsFeature; more: string; span: keyof typeof SPAN; alone?: boolean; scene: ReactNode }) {
   return (
-    <Card id={id} tone={tone} sky={sky} title={feature.headline} lead={feature.lead} className={cn("pay-part", SPAN[span])}>
+    <Card id={id} tone={tone} sky={sky} title={feature.headline} lead={feature.lead} className={cn("pay-part", alone && "pay-alone", SPAN[span])}>
       <details className="pay-fold">
         <summary aria-label={`${more}: ${feature.nav}`} className="absolute top-[calc(var(--pay-pad)-8px)] right-[calc(var(--pay-pad)-16px)] grid size-11 cursor-pointer list-none place-items-center rounded-full outline-hidden focus-visible:ring-3 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
           <FoldSign />

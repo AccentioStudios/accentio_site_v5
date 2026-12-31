@@ -82,6 +82,13 @@
   .lab-index nav a { padding-inline: 8px; }
 }
 
+/* With a finger each link is 44 px tall. Its fill keeps the 36 px, and the bar its height. */
+@media (pointer: coarse) {
+  .lab-index nav { padding-block: 6px; }
+  .lab-index nav a { min-height: 44px; border-block-width: 4px; border-radius: 12px; }
+  .lab-index nav a[aria-current="true"] { background-clip: padding-box; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .lab-index { --move: 0s; }
   .lab-index-logo { transition: none; }

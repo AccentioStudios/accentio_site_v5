@@ -10,7 +10,7 @@ export function PauseToggle({ playing, pause, play, onToggle, className }: { pla
       type="button"
       onClick={onToggle}
       aria-label={playing ? pause : play}
-      className={cn("pay-toggle grid size-9 flex-none place-items-center rounded-full outline-hidden before:absolute before:-inset-1 before:content-[''] focus-visible:ring-3 focus-visible:ring-ring", className)}
+      className={cn("pay-toggle grid size-9 flex-none place-items-center rounded-full outline-hidden before:absolute before:-inset-[5px] before:content-[''] focus-visible:ring-3 focus-visible:ring-ring", className)}
     >
       {playing ? (
         <svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true">

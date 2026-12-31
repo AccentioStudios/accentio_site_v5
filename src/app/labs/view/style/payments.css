@@ -86,10 +86,16 @@
   margin: auto calc(var(--pay-pad) * -1) calc(var(--pay-pad) * -1) 0;
 }
 /* What comes before the drawing or the film keeps 32 px from it. */
-.pay-card > :nth-last-child(2) { margin-bottom: 32px; }
+.pay-card > :has(+ :is(.pay-corner, .pay-shot)) { margin-bottom: 32px; }
 .pay-corner { display: grid; flex: 1; place-items: center; }
 /* The title of a part leaves room for the plus in the corner, whose glyph ends on the edge of the text. */
 .pay-part h3 { padding-right: 32px; }
+/* Two to a row: the third card of the first row takes a row of its own, its words beside its drawing. */
+@media (min-width: 960px) and (max-width: 1199.98px) {
+  .pay-alone { display: grid; grid-column: 1 / -1; grid-template: auto 1fr / repeat(2, minmax(0, 1fr)); column-gap: 32px; }
+  .pay-alone > .pay-corner { grid-area: 1 / 2 / 3 / 3; padding-right: 48px; }
+  .pay-alone > :has(+ .pay-corner) { margin-bottom: 0; }
+}
 /* Three to a row on a small desktop: less padding, so the drawings keep their numbers on one line. */
 @media (min-width: 1200px) and (max-width: 1399.98px) {
   .pay-part { --pay-pad: 24px; }

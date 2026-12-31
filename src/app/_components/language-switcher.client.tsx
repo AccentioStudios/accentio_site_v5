@@ -45,14 +45,9 @@ export function LanguageSwitcher({ current }: { current: Lang }) {
             lang={l}
             aria-current={on ? "true" : undefined}
             title={LANG_NAMES[l]}
-            style={{
-              ...item,
-              color: on ? "#0E0B1E" : "#a7b5c3",
-              background: on ? "#89D4F0" : "transparent",
-              cursor: on ? "default" : "pointer",
-            }}
+            style={{ ...hit, cursor: on ? "default" : "pointer" }}
           >
-            {LANG_SHORT[l]}
+            <span style={{ ...item, color: on ? "#0E0B1E" : "#a7b5c3", background: on ? "#89D4F0" : "transparent" }}>{LANG_SHORT[l]}</span>
           </button>
         );
       })}
@@ -70,8 +65,18 @@ const wrap: React.CSSProperties = {
   pointerEvents: "auto",
 };
 
-const item: React.CSSProperties = {
+/** The button takes the touch in 44 px of height, and the pill inside it keeps its 20 px. */
+const hit: React.CSSProperties = {
+  display: "block",
+  margin: "-12px 0",
+  padding: "12px 0",
   border: "none",
+  borderRadius: 999,
+  background: "transparent",
+};
+
+const item: React.CSSProperties = {
+  display: "block",
   borderRadius: 999,
   fontFamily: "'Montserrat',sans-serif",
   fontSize: 12,

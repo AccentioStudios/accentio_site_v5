@@ -38,6 +38,20 @@ html {
   html { scroll-padding-top: 93px; }
 }
 
+/* With a finger, a link or a button smaller than 44 px takes the touch in 44 px and looks the same, and
+   a field writes at 16 px, or iOS zooms the page when it takes the focus. */
+@media (pointer: coarse) {
+  .lab-touch:not(.lab-index-action) { position: relative; }
+  .lab-touch::before {
+    content: "";
+    position: absolute;
+    inset: 50% 0 auto;
+    height: 44px;
+    translate: 0 -50%;
+  }
+  input:not([type="checkbox"]) { font-size: 16px; }
+}
+
 /* Space at both sides: the content never passes 1280 px, as on the home page. */
 :root {
   --site-gutter: max(clamp(24px, 7vw, 110px), (100vw - 1280px) / 2);

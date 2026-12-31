@@ -87,6 +87,7 @@ export function PaymentsWaitlist({ copy, privacy, contact }: { copy: WaitlistCop
       <div className="flex flex-col gap-2">
         <Checkbox
           ref={consentRef}
+          className="mt-px self-start"
           checked={consent}
           onCheckedChange={(checked) => setConsent(checked === true)}
           aria-invalid={tried && consentError ? true : undefined}
@@ -112,7 +113,7 @@ export function PaymentsWaitlist({ copy, privacy, contact }: { copy: WaitlistCop
         </Button>
         <span className="flex flex-wrap items-center gap-x-2 text-site-label text-muted-foreground">
           {copy.talk.text}
-          <a href={contact} className={cn(buttonVariants({ variant: "link" }), "h-auto px-0")}>
+          <a href={contact} className={cn(buttonVariants({ variant: "link" }), "lab-touch h-auto px-0")}>
             {copy.talk.action}
           </a>
         </span>
