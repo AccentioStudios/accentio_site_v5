@@ -103,6 +103,23 @@
   transition: visibility 350ms, opacity var(--move), transform var(--move);
 }
 .lab-index[data-stuck] .lab-index-action { visibility: visible; opacity: 1; transform: none; }
+/* The list gives up the room of the logo and of that link, and the names that do not fit scroll
+   sideways under a fade, as on a phone. */
+@media (min-width: 760px) {
+  .lab-index:has(.lab-index-action) ul {
+    --side: 4px;
+    width: auto;
+    margin-left: calc(-1 * var(--side));
+    padding-inline: var(--side) 36px;
+    scroll-padding-inline: var(--side) 36px;
+    mask: linear-gradient(90deg, transparent, #000 8px calc(100% - 36px), transparent);
+    transition: transform var(--move), margin-right var(--move);
+  }
+  .lab-index[data-stuck]:has(.lab-index-action) ul { margin-right: calc(var(--logo) * 663 / 76 + 24px + 148px); }
+}
+@media (min-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .lab-index:has(.lab-index-action) ul { scroll-behavior: smooth; }
+}
 .lab-index-progress {
   position: absolute;
   inset: auto 0 0;
