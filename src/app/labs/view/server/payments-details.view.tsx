@@ -32,7 +32,7 @@ function TapButton({ from, to }: { from: ReactNode; to: ReactNode }) {
           }
         />
       </FakeButton>
-      <Cursor className="top-4 right-[30%]" />
+      <Cursor className="top-3 left-[78%] max-rail:left-[86%]" />
     </div>
   );
 }

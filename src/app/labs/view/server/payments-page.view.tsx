@@ -345,8 +345,8 @@ function PartHead({ feature, tone, badge, more, close, join, talk, children }: P
       <div className="pay-part-title lab-fade flex flex-wrap items-center gap-x-3 gap-y-2">
         <h3 className={CARD_TITLE}>{title}</h3>
         {badge && (
-          // the mark of MCP blurs at the 12 px that a Badge gives its icons
-          <Badge variant="soft" tone="neutral" className="[&>svg]:size-4!">
+          // filled with the color of its part, so it stands out next to the title; the mark of MCP blurs at the 12 px that a Badge gives its icons
+          <Badge variant="solid" className="h-6 bg-(--tone) px-2.5 text-[13px] font-semibold text-(--brand-space-blue) [&>svg]:size-4!">
             {badge}
           </Badge>
         )}

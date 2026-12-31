@@ -55,7 +55,7 @@ function Invoice({ copy }: { copy: PaymentsScenes }) {
             }
           />
         </FakeButton>
-        <Cursor hold className="top-6 right-[9%]" />
+        <Cursor hold className="top-7 right-[3%]" />
       </div>
     </Frame>
   );

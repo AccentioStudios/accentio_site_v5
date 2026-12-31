@@ -58,7 +58,7 @@ export function ChargeScene({ copy }: Props) {
             }
           />
         </FakeButton>
-        <Cursor className="top-3 right-[38%]" />
+        <Cursor className="top-3 left-[62%]" />
       </div>
     </Frame>
   );
@@ -162,7 +162,7 @@ export function ProjectsScene({ copy }: Props) {
             </span>
           }
         />
-        <Cursor className="top-4 right-[42%]" />
+        <Cursor className="top-4 left-[70%]" />
       </div>
     </Frame>
   );

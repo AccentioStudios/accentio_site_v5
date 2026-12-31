@@ -59,8 +59,9 @@
 
 /* ---- Light that moves ----
    On a cell of the product, a soft light follows a mouse or a pen (use-spotlight.vm.ts), in the color
-   of its part. It shines on the waves, behind the glass and the films of the card. With reduced
-   motion it is not drawn. */
+   of its part. It shines on the waves, the films and the stills, behind the glass and the words: a
+   film or a still shares its layer and comes before it. With reduced motion it is not drawn. */
+.pay-lit > :is(.pay-shot, .pay-still-window) { z-index: -1; }
 .pay-lit::after {
   content: "";
   position: absolute;
@@ -444,7 +445,8 @@
 }
 /* what fills a button while the cursor holds it down */
 .pay-hold { background: color-mix(in srgb, var(--white) 45%, transparent); scale: 0 1; transform-origin: left; }
-.pay-cursor { filter: drop-shadow(0 2px 4px color-mix(in srgb, var(--brand-space-blue) 60%, transparent)); }
+/* the press shrinks it toward its tip, which stays on the button */
+.pay-cursor { filter: drop-shadow(0 2px 4px color-mix(in srgb, var(--brand-space-blue) 60%, transparent)); transform-origin: 11% 10%; }
 
 @media (prefers-reduced-motion: no-preference) {
   .pay-in,
