@@ -7,36 +7,42 @@ import { cn } from "@accentiostudios/excelsior/react/cn";
 import { Field } from "@accentiostudios/excelsior/react/field";
 import { Icon } from "@accentiostudios/excelsior/react/icon";
 import { Input } from "@accentiostudios/excelsior/react/input";
+import type { Lang } from "@/bootstrap/i18n/locale";
+import { cleanEmail, isEmail } from "@/feature/core/waitlist/domain/entity/email";
+import { MAX_COMPANY } from "@/feature/core/waitlist/domain/entity/signup.entity";
 import type { PaymentsWaitlist as WaitlistCopy } from "@/feature/core/labs/domain/entity/payments-page.entity";
-
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+import { askWaitlist } from "../../vm/ask-waitlist";
 
 /**
  * The waitlist of Accentio Payments: an email, the company if the visitor wants, and the consent of
  * the LGPD, unchecked at the start. After it is sent, the form gives way to the request to confirm
- * from the inbox (ACC-247).
+ * from the inbox. If the email does not go out, the form says so and keeps what the visitor wrote
+ * (ACC-247).
  */
-export function PaymentsWaitlist({ copy, privacy, contact }: { copy: WaitlistCopy; privacy: string; contact: string }) {
+export function PaymentsWaitlist({ copy, lang, privacy, contact }: { copy: WaitlistCopy; lang: Lang; privacy: string; contact: string }) {
   const [email, setEmail] = useState("");
   const [company, setCompany] = useState("");
   const [consent, setConsent] = useState(false);
   const [tried, setTried] = useState(false);
-  const [sent, setSent] = useState(false);
+  const [phase, setPhase] = useState<"writing" | "sending" | "failed" | "sent">("writing");
   const emailRef = useRef<HTMLInputElement>(null);
   const consentRef = useRef<HTMLButtonElement>(null);
 
-  const emailError = !email.trim() ? copy.email.required : EMAIL.test(email.trim()) ? undefined : copy.email.invalid;
+  const emailError = !email.trim() ? copy.email.required : isEmail(cleanEmail(email)) ? undefined : copy.email.invalid;
   const consentError = consent ? undefined : copy.consent.required;
 
-  function submit(event: FormEvent<HTMLFormElement>) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (phase === "sending") return;
     setTried(true);
     if (emailError) return emailRef.current?.focus();
     if (consentError) return consentRef.current?.focus();
-    setSent(true);
+    setPhase("sending");
+    const result = await askWaitlist("/api/payments/waitlist", { email, company, consent, lang });
+    setPhase(result === "sent" ? "sent" : "failed");
   }
 
-  if (sent) {
+  if (phase === "sent") {
     return (
       <div role="status" className="flex flex-col items-start gap-4">
         <span className="grid size-11 place-items-center rounded-full bg-success/16 text-success">
@@ -49,7 +55,7 @@ export function PaymentsWaitlist({ copy, privacy, contact }: { copy: WaitlistCop
           variant="link"
           className="px-0"
           onClick={() => {
-            setSent(false);
+            setPhase("writing");
             setTried(false);
             setEmail("");
             requestAnimationFrame(() => emailRef.current?.focus());
@@ -79,6 +85,7 @@ export function PaymentsWaitlist({ copy, privacy, contact }: { copy: WaitlistCop
         <Input
           size="lg"
           autoComplete="organization"
+          maxLength={MAX_COMPANY}
           placeholder={copy.company.placeholder}
           value={company}
           onChange={(event) => setCompany(event.target.value)}
@@ -107,8 +114,14 @@ export function PaymentsWaitlist({ copy, privacy, contact }: { copy: WaitlistCop
           </p>
         )}
       </div>
+      {phase === "failed" && (
+        <p role="alert" className="flex items-start gap-2 text-site-label text-pretty text-destructive">
+          <Icon name="info-circle" size={16} className="mt-0.5 flex-none" />
+          {copy.failed}
+        </p>
+      )}
       <div className="mt-2 flex flex-wrap items-center gap-x-8 gap-y-3">
-        <Button type="submit" size="cta-lg" shape="pill">
+        <Button type="submit" size="cta-lg" shape="pill" loading={phase === "sending"}>
           {copy.submit}
         </Button>
         <span className="flex flex-wrap items-center gap-x-2 text-site-label text-muted-foreground">

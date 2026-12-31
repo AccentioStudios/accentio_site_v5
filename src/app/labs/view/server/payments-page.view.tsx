@@ -28,7 +28,7 @@ const TALK = "mailto:hello@accentiostudios.com?subject=Accentio%20Payments";
 const PANEL_MENU = 0.189;
 
 /** The white pill of the main action, on the blue of Payments. */
-const WHITE_PILL = "bg-white text-background hover:not-data-disabled:bg-white/88 focus-visible:ring-white dark:focus-visible:ring-white";
+export const WHITE_PILL = "bg-white text-background hover:not-data-disabled:bg-white/88 focus-visible:ring-white dark:focus-visible:ring-white";
 
 /** The lights of the first screen: the blue of Accentio, the purple and the teal of the charts. */
 const HERO_LIGHTS: [string, string, string] = ["var(--accentio-blue)", "var(--chart-3)", "var(--chart-2)"];
@@ -211,7 +211,7 @@ export function PaymentsPageView({ page, copy, footer, lang }: { page: PaymentsP
           <div className="pay-card grid gap-10 wide:grid-cols-[minmax(0,1fr)_minmax(0,520px)] wide:gap-16">
             <Words headline={page.waitlist.headline} lead={page.waitlist.lead} />
             <div className="lab-fade">
-              <PaymentsWaitlist copy={page.waitlist} privacy={`${home}/company/privacy`} contact={TALK} />
+              <PaymentsWaitlist copy={page.waitlist} lang={lang} privacy={`${home}/company/privacy`} contact={TALK} />
             </div>
           </div>
         </section>

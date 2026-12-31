@@ -29,9 +29,9 @@ export function LanguageSwitcher({ current }: { current: Lang }) {
   const pick = (next: Lang) => {
     if (next === current) return;
     persist(next);
-    // /es/company/privacy -> /en/company/privacy
+    // /es/company/privacy -> /en/company/privacy, and the visitor stays in the same section
     const rest = pathname.replace(/^\/[^/]+/, "");
-    router.push(`/${next}${rest}`);
+    router.push(`/${next}${rest}${window.location.hash}`);
   };
 
   return (

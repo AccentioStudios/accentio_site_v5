@@ -143,7 +143,7 @@ Tailwind.
 
 `/[locale]/labs/[slug]` is the page of one product: what it is, the shapes
 it comes in, a demo to use, the panel of the business, the questions before an order and the
-steps to get one. It presents a finished product, and its link asks for it. Maneki is the only one.
+steps to get one. It presents a finished product, and its link asks for it. Maneki uses it.
 
 - Text: `feature/core/labs/data/datasource/content/<slug>.ts`, in the three languages.
 - `app/labs/view/server/lab-page.view.tsx` is the shared template. Each product brings its
@@ -157,6 +157,27 @@ steps to get one. It presents a finished product, and its link asks for it. Mane
   skips it on a first visit. The art of a new product needs
   `view-transition-name: lab-art`, as in `maneki.css`.
 - Share images: `public/labs/<slug>-og-<lang>.png`, 1200×630.
+
+### Accentio Payments page and its waitlist
+
+`/[locale]/labs/payments` has its own route and its own template
+(`app/labs/view/server/payments-page.view.tsx`), with its text in `content/payments.ts`.
+
+- `feature/core/waitlist` holds the rules of the form: the signed link, its seven days, the
+  consent and who is already on the list. HubSpot keeps the contacts and Mailgun sends the emails.
+- Routes: `POST /api/payments/waitlist` and `POST /api/payments/waitlist/confirm`. The link of the
+  email opens `/[locale]/labs/payments/confirm`, with its data after the `#`.
+- `src/proxy.ts` skips `/api`.
+- Setup, variables and properties of HubSpot: `docs/lista-de-espera.md`. A missing variable makes
+  the form answer 503, and the page keeps working.
+- Share images: `public/labs/payments-og-<lang>.jpg`, 1200×630.
+
+### Tests
+
+`npm test` runs Vitest over `src/**/*.test.ts`. Tests guard business rules, such as the signature
+and the expiry of a link. Look at the page to check how it looks.
+
+The address of the site lives in `bootstrap/config/site.ts` (`SITE_URL`).
 
 ### Blog on the home page
 

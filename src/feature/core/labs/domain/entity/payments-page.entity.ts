@@ -41,6 +41,27 @@ export interface PaymentsScenes {
   agents: { question: string; answer: string; draft: string };
 }
 
+/** What the page that the link of the email opens says: while it works, and for each answer. */
+export interface PaymentsConfirm {
+  working: PaymentsConfirmWords;
+  confirmed: PaymentsConfirmWords;
+  already: PaymentsConfirmWords;
+  expired: PaymentsConfirmWords;
+  /** Someone changed the link, or a part of it got lost. */
+  invalid: PaymentsConfirmWords;
+  unavailable: PaymentsConfirmWords;
+  noScript: string;
+  back: string;
+  labs: string;
+  join: string;
+  retry: string;
+}
+
+export interface PaymentsConfirmWords {
+  title: string;
+  text: string;
+}
+
 /** The waitlist form, before and after it is sent. */
 export interface PaymentsWaitlist {
   nav: string;
@@ -51,7 +72,10 @@ export interface PaymentsWaitlist {
   /** The consent the LGPD asks for. The link to the privacy policy goes between `pre` and `post`. */
   consent: { pre: string; link: string; post: string; required: string };
   submit: string;
+  /** The email did not go out. The form keeps what the visitor wrote. */
+  failed: string;
   sent: { title: string; text: string; again: string };
+  confirm: PaymentsConfirm;
   /** The other way in: an email to Accentio. */
   talk: { text: string; action: string };
 }

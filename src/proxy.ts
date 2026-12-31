@@ -27,7 +27,7 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Skip Next internals, the dev-only debug route, and anything with a file
-  // extension (public assets: OG images, fonts, models, favicon…).
-  matcher: ["/((?!_next|debug|.*\\.[\\w]+$).*)"],
+  // Skip Next internals, the API routes, the dev-only debug route, and anything
+  // with a file extension (public assets: OG images, fonts, models, favicon…).
+  matcher: ["/((?!_next|api/|debug|.*\\.[\\w]+$).*)"],
 };

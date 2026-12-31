@@ -47,6 +47,10 @@
   pointer-events: none;
 }
 
+/* The card that answers the link of the confirmation email: its waves start under the words. */
+.pay-confirm { display: grid; min-height: min(560px, 72dvh); place-items: center; padding-block: 56px 96px; }
+.pay-confirm > .lab-sky { top: 52%; }
+
 /* ---- Light that moves ----
    On a cell of the product, a soft light follows a mouse or a pen (use-spotlight.vm.ts), in the color
    of its part. With reduced motion it is not drawn. */
