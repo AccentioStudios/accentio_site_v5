@@ -45,7 +45,7 @@ export function PaymentsPageView({ page, copy, footer, lang }: { page: PaymentsP
   const home = `/${lang}`;
   const contact = `${home}?product=${encodeURIComponent(page.name)}#contact`;
   const scene = { copy: page.scenes, lang };
-  const film = { pause: page.films.pause, play: page.films.play };
+  const film = { lang, pause: page.films.pause, play: page.films.play };
   const sections = [
     { id: "live", label: page.films.nav },
     { id: "charge", label: page.charge.nav },
