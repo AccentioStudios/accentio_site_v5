@@ -1,11 +1,11 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { Badge } from "@accentiostudios/excelsior/react/badge";
 import { cn } from "@accentiostudios/excelsior/react/cn";
 import { Icon, type IconName } from "@accentiostudios/excelsior/react/icon";
 import { formatDay } from "@/bootstrap/format/dates";
 import type { Lang } from "@/bootstrap/i18n/locale";
 import type { PaymentsScenes } from "@/feature/core/labs/domain/entity/payments-page.entity";
-import { Amount, Code, Cursor, delay, FakeButton, Frame, Heading, Row, Rows, SAMPLE, SuccessIcon, Swap, tap, usd } from "./payments-parts.view";
+import { Amount, Code, Cursor, delay, FakeButton, Frame, grow, Heading, Row, Rows, SAMPLE, SuccessIcon, Swap, tap, usd } from "./payments-parts.view";
 
 /*
  * The drawings of the sections of the page of Accentio Payments. Each one starts when the visitor
@@ -168,11 +168,6 @@ export function ProjectsScene({ copy }: Props) {
   );
 }
 
-/** A part of a bar that grows to `pct` after `at` seconds. */
-function grow(pct: number, at: number): CSSProperties {
-  return { "--pay-to": `${pct}%`, ...delay(at) } as CSSProperties;
-}
-
 /** The licenses of the apps of the customer, one of them a courtesy. */
 export function LicensesScene({ copy, lang }: Props) {
   const { brisa, gym, lumen } = SAMPLE.licenses;
@@ -217,11 +212,11 @@ export function AgentsScene({ copy }: Props) {
           {/* the draft in two lines: its number and its state, then what it charges and how much */}
           <div style={delay(1.9)} className="pay-pop grid grid-cols-[18px_minmax(0,1fr)] gap-x-3 gap-y-1 rounded-xl border border-foreground/10 px-3 py-2.5">
             <Icon name="file" size={16} className="row-span-2 mt-0.5 text-muted-foreground" />
-            <span className="flex items-center justify-between gap-2">
+            <span className="flex items-center justify-between gap-x-2 gap-y-1 @max-[18rem]:flex-wrap">
               <b className="font-mono text-[13px] font-medium whitespace-nowrap">{SAMPLE.draft.number}</b>
               <Badge variant="outline" tone="neutral">{copy.agents.draft}</Badge>
             </span>
-            <span className="flex items-baseline justify-between gap-2 text-xs text-muted-foreground">
+            <span className="flex items-baseline justify-between gap-x-2 text-xs text-muted-foreground @max-[18rem]:flex-wrap">
               <span className="min-w-0">{copy.projects.cart}</span>
               <span className="whitespace-nowrap text-foreground tabular-nums">{usd(SAMPLE.draft.amount)}</span>
             </span>

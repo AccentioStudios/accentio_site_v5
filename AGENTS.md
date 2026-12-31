@@ -33,7 +33,7 @@ in **italic** = "el acento". Altitude rises as the visitor scrolls down.
 
 ## Stack
 
-- **Next.js 16.2.7** (App Router) — newer than most training data; consult `node_modules/next/dist/docs/`.
+- **Next.js 16.5.3** (App Router) — newer than most training data; consult `node_modules/next/dist/docs/`.
 - **React 19.2.4** — Server Components by default; `'use client'` only on interactive islands.
 - **Tailwind CSS v4** — PostCSS-based (`@tailwindcss/postcss`), no `tailwind.config.js`; configure via `@theme` in CSS.
 - **TypeScript strict**, path alias `@/*` → `./src/*`.

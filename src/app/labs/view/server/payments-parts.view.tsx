@@ -21,6 +21,12 @@ export const SAMPLE = {
   ],
   draft: { number: "ACC-2026-0143", amount: 1_000_00 },
   value: 4_000_00,
+  /** The four deliverables, which add up to the value of the project. */
+  values: { design: 1_600_00, catalog: 400_00, cart: 1_000_00, stores: 1_000_00 },
+  /** An invoice to receive 750.00: 2.9 % + 0.30 of the total, 1 % of what is left and 6 % of the total. */
+  quote: { receive: 750_00, fee: 24_44, exchange: 8_08, tax: 49_95 },
+  /** When the agent looked at the invoices and left the draft. */
+  agent: { read: "2026-10-12T17:02:00Z", draft: "2026-10-12T17:03:00Z" },
   paidPct: 40,
   duePct: 10,
   contractUntil: "2027-09-30T15:00:00Z",
@@ -42,6 +48,11 @@ export function delay(seconds: number): CSSProperties {
 /** When the cursor taps and what depends on it changes, in seconds from the start of the drawing. */
 export function tap(seconds?: number): CSSProperties | undefined {
   return seconds === undefined ? undefined : ({ "--pay-tap": `${seconds}s` } as CSSProperties);
+}
+
+/** A part of a bar that grows to `pct` after `at` seconds. */
+export function grow(pct: number, at: number): CSSProperties {
+  return { "--pay-to": `${pct}%`, ...delay(at) } as CSSProperties;
 }
 
 /** The card of a drawing, in topaz. Nothing in it moves its opacity: a fade would break the blur. */

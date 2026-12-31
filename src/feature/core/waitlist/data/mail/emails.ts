@@ -22,19 +22,19 @@ const CONFIRMATION: Record<Lang, { subject: string; heading: string; body: strin
   en: {
     subject: "Confirm your place on the Accentio Payments waitlist",
     heading: "Confirm your email",
-    body: "You asked to join the Accentio Payments waitlist. Confirm your email and we will write when your turn comes.",
+    body: "You asked to join the Accentio Payments waitlist. Confirm your email and we'll write when it's your turn.",
     button: "Confirm",
-    fallback: "If the button does not work, copy this link into your browser:",
+    fallback: "If the button doesn't work, copy this link into your browser:",
     expires: "The link expires on {day}.",
     footer: "Not you? Ignore this email: we keep nothing until you confirm.",
   },
   pt: {
     subject: "Confirme o seu lugar na lista do Accentio Payments",
     heading: "Confirme o seu e-mail",
-    body: "Você pediu para entrar na lista de espera do Accentio Payments. Confirme o seu e-mail e escrevemos quando chegar a sua vez.",
+    body: "Você pediu para entrar na lista de espera do Accentio Payments. Confirme o seu e-mail e avisamos quando chegar a sua vez.",
     button: "Confirmar",
     fallback: "Se o botão não funcionar, copie este link no navegador:",
-    expires: "O link vence em {day}.",
+    expires: "O link expira em {day}.",
     footer: "Não foi você? Ignore este e-mail: sem a sua confirmação não guardamos nada.",
   },
 };

@@ -2,7 +2,10 @@
 import type { Headline } from "../../../home/domain/entity/home.entity";
 import type { LabStep } from "./lab-project.entity";
 
-/** A part of the product: its name in the index of the page, what it does and what it lets you do. */
+/**
+ * A part of the product. The page shows its headline, which explains the part on its own in two lines
+ * at most. Its lead and its points open in a window.
+ */
 export interface PaymentsFeature {
   nav: string;
   headline: Headline;
@@ -39,6 +42,25 @@ export interface PaymentsScenes {
   projects: { cart: string; done: string; of: string; issue: string };
   licenses: { title: string; renews: string; courtesy: string; cancels: string };
   agents: { question: string; answer: string; draft: string };
+  details: PaymentsDetails;
+}
+
+/** The words of the drawings that only the window of a part shows. */
+export interface PaymentsDetails {
+  /** The code a customer copies, and the button before and after the tap. */
+  pix: { title: string; copy: string; copied: string };
+  transfer: { amount: string; reference: string };
+  /** From what the company receives to what its customer pays. */
+  total: { receive: string; fee: string; exchange: string; tax: string; pays: string };
+  deadline: { ends: string; left: string; notice: string };
+  drive: { save: string; saved: string };
+  /** The deliverables of the project and where its budget stands. */
+  project: { deliverables: string; design: string; catalog: string; stores: string; doing: string; budget: string; paid: string; due: string; left: string };
+  /** The card a customer saved in one app pays in another. */
+  savedCard: { savedIn: string; pay: string };
+  /** What an agent may do, and what it did. */
+  access: { title: string; read: string; draft: string; issue: string };
+  log: { title: string; read: string; draft: string };
 }
 
 /** What the page that the link of the email opens says: while it works, and for each answer. */
@@ -68,7 +90,8 @@ export interface PaymentsWaitlist {
   headline: Headline;
   lead: string;
   email: { label: string; placeholder: string; required: string; invalid: string };
-  company: { label: string; placeholder: string; hint: string };
+  /** The label of the company, which says it is optional. */
+  company: string;
   /** The consent the LGPD asks for. The link to the privacy policy goes between `pre` and `post`. */
   consent: { pre: string; link: string; post: string; required: string };
   submit: string;
@@ -110,7 +133,6 @@ export interface PaymentsQuestion {
 export interface PaymentsFaq {
   nav: string;
   title: string;
-  lead: string;
   items: PaymentsQuestion[];
 }
 
@@ -131,8 +153,9 @@ export interface PaymentsPage {
   commandCenter: string;
   overview: { headline: Headline; paragraphs: string[] };
   films: PaymentsFilms;
-  /** The button that opens what a part lets you do. */
+  /** The arrow that opens the window of a part, and the button that closes it. */
   more: string;
+  close: string;
   charge: PaymentsFeature;
   invoices: PaymentsFeature;
   contracts: PaymentsFeature;
