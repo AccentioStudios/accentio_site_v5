@@ -59,11 +59,13 @@
 
 /* ---- Light that moves ----
    On a cell of the product, a soft light follows a mouse or a pen (use-spotlight.vm.ts), in the color
-   of its part. With reduced motion it is not drawn. */
+   of its part. It shines on the waves, behind the glass and the films of the card. With reduced
+   motion it is not drawn. */
 .pay-lit::after {
   content: "";
   position: absolute;
   inset: 0;
+  z-index: -1;
   pointer-events: none;
   opacity: 0;
   background: radial-gradient(420px circle at var(--spot-x, 50%) var(--spot-y, 50%), color-mix(in srgb, var(--tone, var(--accentio-blue)) 16%, transparent), transparent 70%);
