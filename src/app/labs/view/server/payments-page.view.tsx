@@ -21,6 +21,8 @@ import { Accent, LabFooter, LabHeader, type LabFooterCopy } from "./lab-parts.vi
 import { LabRoute } from "./lab-route.view";
 import { McpMark } from "./mcp-mark.view";
 import { AccessDetail, BudgetDetail, CodeDetail, DeadlineDetail, DeliverablesDetail, DriveDetail, LanguagesDetail, LogDetail, PixDetail, SavedCardDetail, TotalDetail, TransferDetail } from "./payments-details.view";
+import { AuditScene } from "./payments-audit-scene.view";
+import { BillingScene } from "./payments-billing-scene.view";
 import { AgentsScene, ChargeScene, ContractsScene, InvoicesScene, LicensesScene, ProjectsScene } from "./payments-scenes.view";
 import { PortalScene } from "./payments-portal-scene.view";
 import { PaymentsWorksWith } from "./payments-works-with.view";
@@ -122,28 +124,26 @@ export function PaymentsPageView({ page, copy, footer, lang }: { page: PaymentsP
             <Card tone="blue" sky="dome" title={page.films.inbox.name} lead={page.films.inbox.text} className="wide:col-span-5">
               <PaymentsFilm id="inbox" label={page.films.inbox.text} crop={PANEL_MENU} {...film} />
             </Card>
-            <Card tone="gold" sky="swell" title={page.films.audit.name} lead={page.films.audit.text} stage className="col-span-full">
-              <PaymentsFilm id="audit" label={page.films.audit.text} crop={PANEL_MENU} stage {...film} />
-            </Card>
           </div>
         </section>
 
         <section id="features" aria-label={page.features} className="pay-wrap pay-section scroll-mt-10">
           <div className="pay-bento">
-            <Feature id="charge" tone="blue" sky="swell" feature={page.charge} {...part} span={4} scene={<ChargeScene {...scene} />}>
+            <Feature id="billing" tone="blue" sky="swell" feature={page.billing} {...part} span={4} scene={<BillingScene {...scene} />}>
+              <TotalDetail {...scene} />
+              <LanguagesDetail />
+              <InvoicesScene {...scene} />
               <ChargeScene {...scene} />
               <PixDetail {...scene} />
               <TransferDetail {...scene} />
             </Feature>
-            <Feature id="invoices" tone="teal" sky="dome" feature={page.invoices} {...part} span={4} scene={<InvoicesScene {...scene} />}>
-              <TotalDetail {...scene} />
-              <LanguagesDetail />
-              <InvoicesScene {...scene} />
-            </Feature>
-            <Feature id="contracts" tone="gold" sky="planes" feature={page.contracts} {...part} span={4} alone scene={<ContractsScene {...scene} />}>
+            <Feature id="contracts" tone="gold" sky="dome" feature={page.contracts} {...part} span={4} scene={<ContractsScene {...scene} />}>
               <ContractsScene {...scene} />
               <DeadlineDetail {...scene} />
               <DriveDetail {...scene} />
+            </Feature>
+            <Feature id="audit" tone="teal" sky="planes" feature={page.audit} {...part} span={4} alone scene={<AuditScene {...scene} />}>
+              <PaymentsFilm id="audit" label={page.audit.film} crop={PANEL_MENU} stage {...film} />
             </Feature>
             {/* a still of the panel with one row lit, and that deliverable alive in front of it */}
             <article id="projects" data-tone="purple" className="pay-card pay-lit pay-part pay-still col-span-full scroll-mt-28">
@@ -164,12 +164,12 @@ export function PaymentsPageView({ page, copy, footer, lang }: { page: PaymentsP
                 <ProjectsScene {...scene} />
               </div>
             </article>
-            <Feature id="licenses" tone="coral" sky="swell" feature={page.licenses} badge="SDK" {...part} span={7} scene={<LicensesScene {...scene} />}>
+            <Feature id="licenses" tone="coral" sky="swell" feature={page.licenses} badge="SDK" {...part} span={6} scene={<LicensesScene {...scene} />}>
               <LicensesScene {...scene} />
               <CodeDetail />
               <SavedCardDetail {...scene} />
             </Feature>
-            <Feature id="agents" tone="purple" sky="dome" feature={page.agents} badge={<><McpMark /> MCP</>} {...part} span={5} scene={<AgentsScene {...scene} />}>
+            <Feature id="agents" tone="purple" sky="dome" feature={page.agents} badge={<><McpMark /> MCP</>} {...part} span={6} scene={<AgentsScene {...scene} />}>
               <AgentsScene {...scene} />
               <AccessDetail {...scene} />
               <LogDetail {...scene} />
@@ -279,9 +279,9 @@ function Lead({ text }: { text: string }) {
 const CARD_TITLE = "font-headline text-(length:--pay-title) leading-[1.25] font-medium tracking-[-0.015em] text-balance";
 
 /** The words of a card: its title on its own line and, if it has one, its lead in two tones under it. */
-function CardWords({ title, lead, center }: { title: Headline | string; lead?: string; center?: boolean }) {
+function CardWords({ title, lead }: { title: Headline | string; lead?: string }) {
   return (
-    <div className={cn("lab-fade", center && "rail:text-center rail:[&>p]:mx-auto")}>
+    <div className="lab-fade">
       <h3 className={CARD_TITLE}>
         {typeof title === "string" ? title : <Accent headline={title} className="pay-tone" />}
       </h3>
@@ -293,16 +293,12 @@ function CardWords({ title, lead, center }: { title: Headline | string; lead?: s
 /** The color of a part of the product: its checks, its italic word and the waves of its card. */
 type Tone = "blue" | "teal" | "gold" | "purple" | "coral";
 
-/**
- * A card of the bento: its words on top, and what it shows below them, in the corner. A `stage` card
- * takes the whole row: its words centered, and the whole screen of the film centered below
- * them (on a phone it stays a corner, so the words of the film stay readable).
- */
-function Card({ id, tone, sky, title, lead, stage, className, children }: { id?: string; tone: Tone; sky: SkyShape; title: Headline | string; lead: string; stage?: boolean; className?: string; children: ReactNode }) {
+/** A card of the bento: its words on top, and what it shows below them, in the corner. */
+function Card({ id, tone, sky, title, lead, className, children }: { id?: string; tone: Tone; sky: SkyShape; title: Headline | string; lead: string; className?: string; children: ReactNode }) {
   return (
-    <article id={id} data-tone={tone} className={cn("pay-card pay-lit flex scroll-mt-28 flex-col", stage && "pay-stage", className)}>
+    <article id={id} data-tone={tone} className={cn("pay-card pay-lit flex scroll-mt-28 flex-col", className)}>
       <Sky shape={sky} />
-      <CardWords title={title} lead={lead} center={stage} />
+      <CardWords title={title} lead={lead} />
       {children}
     </article>
   );
@@ -326,17 +322,17 @@ function Band({ children, transition }: { children: ReactNode; transition?: bool
 }
 
 /** The columns a card takes on a wide screen, out of twelve: three, or two, to a row. */
-const SPAN = { 4: "wide:col-span-4", 5: "wide:col-span-5", 7: "wide:col-span-7" };
+const SPAN = { 4: "wide:col-span-4", 6: "wide:col-span-6" };
 
 /** What every part shares: the names of its buttons and the ways to get in. */
 type PartProps = { feature: PaymentsFeature; tone: Tone; badge?: ReactNode; more: string; close: string; join: string; talk: { href: string; label: string }; children: ReactNode };
 
-/** How the three drawings of a window sit on the sky, the wide one first. */
+/** The sky of each drawing of a window, the wide one first. They repeat every three. */
 const PANE_SKIES: SkyShape[] = ["swell", "planes", "dome"];
 
 /**
  * The title of a part and the arrow that opens its window. `badge` names how a
- * developer connects to the part: it follows the title, and goes under it where the line is full. `children` are the drawings of the window.
+ * developer connects to the part: it follows the title, and goes under it where the line is full. `children` are the drawings of the window, in threes, or its film alone.
  */
 function PartHead({ feature, tone, badge, more, close, join, talk, children }: PartProps) {
   const title = <Accent headline={feature.headline} className="pay-tone" />;
@@ -354,7 +350,7 @@ function PartHead({ feature, tone, badge, more, close, join, talk, children }: P
       <PaymentsPartDialog label={`${more}: ${feature.nav}`} close={close} title={title} tone={tone} lead={feature.lead} points={feature.points} join={join} talk={talk}>
         {Children.map(children, (drawing, i) => (
           <div className="pay-pane">
-            <Sky shape={PANE_SKIES[i]} />
+            <Sky shape={PANE_SKIES[i % PANE_SKIES.length]} />
             <div className="lab-cue">{drawing}</div>
           </div>
         ))}

@@ -7,7 +7,7 @@ import { formatDay, formatDayTime } from "@/bootstrap/format/dates";
 import type { Lang } from "@/bootstrap/i18n/locale";
 import type { PaymentsScenes } from "@/feature/core/labs/domain/entity/payments-page.entity";
 import { QrCode } from "../maneki-qr.view";
-import { Amount, Code, Cursor, delay, FakeButton, Frame, grow, Heading, Row, Rows, SAMPLE, SuccessIcon, Swap, usd } from "./payments-parts.view";
+import { Amount, Code, Cursor, delay, FakeButton, Frame, grow, Heading, QUOTE_TOTAL, Row, Rows, SAMPLE, SENT, SuccessIcon, Swap, tap, usd } from "./payments-parts.view";
 
 /*
  * The drawings that only the window of a part shows, next to the one of its card
@@ -82,18 +82,19 @@ export function TransferDetail({ copy }: Props) {
   );
 }
 
-/** How Payments gets to the total: what the company receives, and what goes on top of it. */
-export function TotalDetail({ copy }: Props) {
+/** How Payments gets to the total: what the company receives, and what goes on top of it. Then the link to pay it goes out. */
+export function TotalDetail({ copy, className }: Props & { className?: string }) {
   const words = copy.details.total;
-  const { receive, fee, exchange, tax } = SAMPLE.quote;
+  const { number, receive, fee, exchange, tax } = SAMPLE.quote;
   const lines = [
     { label: words.fee, value: fee },
     { label: words.exchange, value: exchange },
     { label: words.tax, value: tax },
   ];
   return (
-    <Frame>
-      <div className="mb-3 flex flex-col gap-1">
+    <Frame className={cn("flex flex-col", className)}>
+      <Heading icon="file" title={copy.customer} detail={number} />
+      <div className="mb-1 flex flex-col gap-1">
         <small className="text-xs text-muted-foreground">{words.receive}</small>
         <span className="flex h-11 items-center rounded-xl border border-primary/60 bg-primary/8 px-3.5 font-headline text-[17px] font-bold tabular-nums">{usd(receive)}</span>
       </div>
@@ -106,9 +107,24 @@ export function TotalDetail({ copy }: Props) {
         ))}
         <div style={delay(1.8)} className="pay-in flex items-baseline justify-between gap-3 pt-3.5">
           <b className="font-medium">{words.pays}</b>
-          <b className="font-headline text-[20px] font-bold whitespace-nowrap tabular-nums @max-[18rem]:text-[17px]">{usd(receive + fee + exchange + tax)}</b>
+          <b className="font-headline text-[20px] font-bold whitespace-nowrap tabular-nums @max-[18rem]:text-[17px]">{usd(QUOTE_TOTAL)}</b>
         </div>
       </Rows>
+      <div style={tap(SENT)} className="relative mt-auto pt-4">
+        <FakeButton ripple className="w-full">
+          <Swap
+            className="justify-items-center"
+            from={copy.pay.send}
+            to={
+              <span className="flex items-center gap-2">
+                <Icon name="check" size={16} />
+                {copy.pay.sent}
+              </span>
+            }
+          />
+        </FakeButton>
+        <Cursor className="top-7 left-[78%]" />
+      </div>
     </Frame>
   );
 }
