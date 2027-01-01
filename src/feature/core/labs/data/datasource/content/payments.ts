@@ -23,28 +23,18 @@ const es: PaymentsPage = {
     tour: "Un recorrido por el panel de Accentio Payments: facturas, proyectos, inbox y auditoría.",
     invoices: { name: "Facturas", text: "Consulta cliente, monto, vencimiento y forma de pago." },
     inbox: { name: "Inbox", text: "Resuelve los pagos que no cuadran y revisa los mensajes de cada proveedor." },
-    audit: { name: "Auditoría", text: "Comprueba quién hizo cada cambio, con el antes y el después." },
   },
   more: "Ver más",
   close: "Cerrar",
   features: "Funciones",
-  charge: {
-    nav: "Cobros",
-    headline: { pre: "Manda un link y te pagan como ", accent: "prefieran", post: "" },
-    lead: "Envía un link a una página con tu marca y deja que tu cliente elija: tarjeta, Pix, NuPay, PayPal o transferencia de banco. Stripe, Mercado Pago y PayPal procesan el pago, y Payments les avisa a tu cliente y a tu equipo de finanzas.",
+  billing: {
+    nav: "Cobros y facturas",
+    headline: { pre: "Elige cuánto recibir y te pagan como ", accent: "prefieran", post: "" },
+    lead: "Escribe cuánto quieres recibir y Payments suma la tarifa del proveedor, el cambio y el impuesto. Tu cliente recibe la factura en PDF con tu marca y un link para pagar con tarjeta, Pix, NuPay, PayPal o transferencia de banco.",
     points: [
       "Tu cliente guarda su tarjeta y la usa en el próximo pago.",
       "El Pix se paga con el QR o con el código para copiar y pegar.",
-      "La transferencia muestra el monto y la referencia que tu cliente debe escribir.",
-    ],
-  },
-  invoices: {
-    nav: "Facturas",
-    headline: { pre: "Elige cuánto recibir, las ", accent: "tarifas", post: " van aparte" },
-    lead: "Escribe 750.00 USD y Payments calcula el total con la tarifa del proveedor, el cambio y el impuesto. Emite la factura en PDF con tu marca y se la manda por correo a tu cliente, con su link de pago.",
-    points: [
-      "Cada factura lleva tu numeración, como ACC‑2026‑0142.",
-      "Sale en español, portugués o inglés.",
+      "Cada factura lleva tu numeración, como ACC‑2026‑0142, y sale en español, portugués o inglés.",
       "Si cambia una tarifa, recalcula una factura emitida sin anularla.",
     ],
   },
@@ -94,6 +84,17 @@ const es: PaymentsPage = {
       "Corta su acceso cuando quieras.",
       "Revisa todo lo que hizo, con fecha y hora.",
     ],
+  },
+  audit: {
+    nav: "Auditoría",
+    headline: { pre: "Comprueba quién hizo cada ", accent: "cambio", post: "" },
+    lead: "Abre la auditoría y mira quién hizo cada cambio, a qué hora y cómo estaba el dato antes y después. Resuelve una duda de tu equipo o de un cliente sin buscar en correos.",
+    points: [
+      "Filtra las acciones por cliente o por tipo.",
+      "Distingue lo que hizo tu equipo, cada app y cada proveedor de pago.",
+      "Abre la compra o el cliente desde la misma acción.",
+    ],
+    film: "Un recorrido por la auditoría: las acciones del día por app, con el antes y el después de cada cambio.",
   },
   security: {
     nav: "Seguridad",
@@ -170,6 +171,8 @@ const es: PaymentsPage = {
       methods: { card: "Tarjeta", pix: "Pix", paypal: "PayPal", transfer: "Transferencia de banco" },
       action: "Pagar",
       paid: "Pago confirmado",
+      send: "Mandar link de pago",
+      sent: "Link enviado",
     },
     invoices: { title: "Facturas", due: "Por pagar", paid: "Pagada", paidOn: "Pagada el" },
     contracts: {
@@ -188,6 +191,7 @@ const es: PaymentsPage = {
       answer: "Falta pagar la factura del catálogo y facturar el carrito. Dejé la factura del carrito en borrador para que la revises.",
       draft: "Borrador",
     },
+    audit: { title: "Auditoría", value: "Cambió un entregable", payment: "Registró el pago", purchase: "Creó la compra", before: "Antes", after: "Después" },
     portal: { hold: "Mantén presionado para pagar", holding: "Sigue presionando…", paid: "Pago recibido", receipt: "Recibo", amount: "Monto", method: "Medio", sent: "Enviado a tu correo" },
     details: {
       pix: { title: "Paga con Pix", copy: "Copiar código Pix", copied: "Código copiado" },
@@ -225,28 +229,18 @@ const en: PaymentsPage = {
     tour: "A tour of the Accentio Payments panel: invoices, projects, inbox and audit.",
     invoices: { name: "Invoices", text: "Check the customer, the amount, the due date and the payment method." },
     inbox: { name: "Inbox", text: "Resolve payments that don't add up and review messages from each provider." },
-    audit: { name: "Audit", text: "See who made each change, with the before and after." },
   },
   more: "See more",
   close: "Close",
   features: "Features",
-  charge: {
-    nav: "Getting paid",
-    headline: { pre: "Send a link, get paid the way they ", accent: "prefer", post: "" },
-    lead: "Send a link to a page with your brand and let your customer choose: card, Pix, NuPay, PayPal or bank transfer. Stripe, Mercado Pago and PayPal process the payment, and Payments notifies your customer and your finance team.",
+  billing: {
+    nav: "Payments and invoices",
+    headline: { pre: "Set what you receive and they pay their ", accent: "way", post: "" },
+    lead: "Enter what you want to receive and Payments adds the provider fee, the exchange rate and the tax. Your customer gets the invoice as a PDF with your brand and a link to pay by card, Pix, NuPay, PayPal or bank transfer.",
     points: [
       "Your customer can save a card and use it next time.",
       "Pix works with the QR code or with a code to copy and paste.",
-      "A bank transfer shows the amount and the reference your customer has to write.",
-    ],
-  },
-  invoices: {
-    nav: "Invoices",
-    headline: { pre: "Choose what you receive, ", accent: "fees", post: " go on top" },
-    lead: "Enter 750.00 USD and Payments works out the total with the provider fee, the exchange rate and the tax. It issues the invoice as a PDF with your brand and emails it to your customer with a payment link.",
-    points: [
-      "Each invoice follows your numbering, such as ACC‑2026‑0142.",
-      "It comes in Spanish, Portuguese or English.",
+      "Each invoice follows your numbering, such as ACC‑2026‑0142, and comes in Spanish, Portuguese or English.",
       "If a fee changes, recalculate an issued invoice without voiding it.",
     ],
   },
@@ -296,6 +290,17 @@ const en: PaymentsPage = {
       "Cut its access at any time.",
       "Review everything it did, with the date and time.",
     ],
+  },
+  audit: {
+    nav: "Audit log",
+    headline: { pre: "See who made each ", accent: "change", post: "" },
+    lead: "Open the audit log to see who made each change, at what time, and how the data looked before and after. Settle a question from your team or a customer without digging through emails.",
+    points: [
+      "Filter the actions by customer or by type.",
+      "Tell apart what your team, each app and each payment provider did.",
+      "Open the purchase or the customer from the action itself.",
+    ],
+    film: "A tour of the audit log: the actions of the day by app, with the before and after of each change.",
   },
   security: {
     nav: "Security",
@@ -372,6 +377,8 @@ const en: PaymentsPage = {
       methods: { card: "Card", pix: "Pix", paypal: "PayPal", transfer: "Bank transfer" },
       action: "Pay",
       paid: "Payment confirmed",
+      send: "Send payment link",
+      sent: "Link sent",
     },
     invoices: { title: "Invoices", due: "Due", paid: "Paid", paidOn: "Paid on" },
     contracts: {
@@ -390,6 +397,7 @@ const en: PaymentsPage = {
       answer: "The catalog invoice is unpaid and the cart is not invoiced yet. I left the cart invoice as a draft for you to review.",
       draft: "Draft",
     },
+    audit: { title: "Audit log", value: "Changed a deliverable", payment: "Recorded the payment", purchase: "Created the purchase", before: "Before", after: "After" },
     portal: { hold: "Press and hold to pay", holding: "Keep holding…", paid: "Payment received", receipt: "Receipt", amount: "Amount", method: "Method", sent: "Sent to your email" },
     details: {
       pix: { title: "Pay with Pix", copy: "Copy Pix code", copied: "Code copied" },
@@ -427,28 +435,18 @@ const pt: PaymentsPage = {
     tour: "Um passeio pelo painel do Accentio Payments: faturas, projetos, inbox e auditoria.",
     invoices: { name: "Faturas", text: "Consulte cliente, valor, vencimento e forma de pagamento." },
     inbox: { name: "Inbox", text: "Resolva os pagamentos que não batem e revise as mensagens de cada provedor." },
-    audit: { name: "Auditoria", text: "Veja quem fez cada mudança, com o antes e o depois." },
   },
   more: "Ver mais",
   close: "Fechar",
   features: "Funcionalidades",
-  charge: {
-    nav: "Cobranças",
-    headline: { pre: "Envie o link e receba como ", accent: "quiserem", post: "" },
-    lead: "Envie um link para uma página com a sua marca e deixe seu cliente escolher: cartão, Pix, NuPay, PayPal ou transferência bancária. Stripe, Mercado Pago e PayPal processam o pagamento, e o Payments avisa o seu cliente e a sua equipe financeira.",
+  billing: {
+    nav: "Cobranças e faturas",
+    headline: { pre: "Defina quanto receber e pagam como ", accent: "quiserem", post: "" },
+    lead: "Digite quanto quer receber e o Payments soma a tarifa do provedor, o câmbio e o imposto. Seu cliente recebe a fatura em PDF com a sua marca e um link para pagar com cartão, Pix, NuPay, PayPal ou transferência bancária.",
     points: [
       "Seu cliente salva o cartão e usa no próximo pagamento.",
       "O Pix funciona com o QR code ou com o código copia e cola.",
-      "A transferência mostra o valor e a referência que seu cliente deve escrever.",
-    ],
-  },
-  invoices: {
-    nav: "Faturas",
-    headline: { pre: "Diga quanto receber, as ", accent: "tarifas", post: " vão à parte" },
-    lead: "Digite 750.00 USD e o Payments calcula o total com a tarifa do provedor, o câmbio e o imposto. Ele emite a fatura em PDF com a sua marca e envia por e-mail ao seu cliente, com o link de pagamento.",
-    points: [
-      "Cada fatura segue a sua numeração, como ACC‑2026‑0142.",
-      "Ela sai em espanhol, português ou inglês.",
+      "Cada fatura segue a sua numeração, como ACC‑2026‑0142, e sai em espanhol, português ou inglês.",
       "Se uma tarifa mudar, recalcule uma fatura emitida sem cancelar.",
     ],
   },
@@ -498,6 +496,17 @@ const pt: PaymentsPage = {
       "Corte o acesso quando quiser.",
       "Confira tudo o que ele fez, com data e hora.",
     ],
+  },
+  audit: {
+    nav: "Auditoria",
+    headline: { pre: "Veja quem fez cada ", accent: "mudança", post: "" },
+    lead: "Abra a auditoria e veja quem fez cada mudança, a que horas e como estava o dado antes e depois. Responda uma dúvida da equipe ou de um cliente sem procurar em e-mails.",
+    points: [
+      "Filtre as ações por cliente ou por tipo.",
+      "Saiba o que fez a sua equipe, cada app e cada provedor de pagamento.",
+      "Abra a compra ou o cliente na própria ação.",
+    ],
+    film: "Um passeio pela auditoria: as ações do dia por app, com o antes e o depois de cada mudança.",
   },
   security: {
     nav: "Segurança",
@@ -574,6 +583,8 @@ const pt: PaymentsPage = {
       methods: { card: "Cartão", pix: "Pix", paypal: "PayPal", transfer: "Transferência bancária" },
       action: "Pagar",
       paid: "Pagamento confirmado",
+      send: "Enviar link de pagamento",
+      sent: "Link enviado",
     },
     invoices: { title: "Faturas", due: "A pagar", paid: "Paga", paidOn: "Paga em" },
     contracts: {
@@ -592,6 +603,7 @@ const pt: PaymentsPage = {
       answer: "Falta pagar a fatura do catálogo e faturar o carrinho. Deixei a fatura do carrinho em rascunho para você revisar.",
       draft: "Rascunho",
     },
+    audit: { title: "Auditoria", value: "Mudou uma entrega", payment: "Registrou o pagamento", purchase: "Criou a compra", before: "Antes", after: "Depois" },
     portal: { hold: "Mantenha pressionado para pagar", holding: "Continue pressionando…", paid: "Pagamento recebido", receipt: "Recibo", amount: "Valor", method: "Meio", sent: "Enviado para seu e-mail" },
     details: {
       pix: { title: "Pague com Pix", copy: "Copiar código Pix", copied: "Código copiado" },

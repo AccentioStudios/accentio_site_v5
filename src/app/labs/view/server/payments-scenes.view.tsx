@@ -5,7 +5,7 @@ import { Icon, type IconName } from "@accentiostudios/excelsior/react/icon";
 import { formatDay } from "@/bootstrap/format/dates";
 import type { Lang } from "@/bootstrap/i18n/locale";
 import type { PaymentsScenes } from "@/feature/core/labs/domain/entity/payments-page.entity";
-import { Amount, Code, Cursor, delay, FakeButton, Frame, grow, Heading, Row, Rows, SAMPLE, SuccessIcon, Swap, tap, usd } from "./payments-parts.view";
+import { Amount, Code, Cursor, delay, FakeButton, Frame, grow, Heading, QUOTE_TOTAL, Row, Rows, SAMPLE, SuccessIcon, Swap, tap, usd } from "./payments-parts.view";
 
 /*
  * The drawings of the sections of the page of Accentio Payments. Each one starts when the visitor
@@ -15,8 +15,8 @@ import { Amount, Code, Cursor, delay, FakeButton, Frame, grow, Heading, Row, Row
 
 type Props = { copy: PaymentsScenes; lang: Lang };
 
-/** The ways to pay, with the card the customer saved, and the cursor that pays. */
-export function ChargeScene({ copy }: Props) {
+/** The page where the customer pays the invoice of the quote: the ways to pay, with the card it saved, and the cursor that pays. */
+export function ChargeScene({ copy, className }: Props & { className?: string }) {
   const methods: { icon: IconName; name: ReactNode; detail?: string; chosen?: boolean }[] = [
     { icon: "credit-card", name: copy.pay.methods.card, detail: SAMPLE.card, chosen: true },
     { icon: "pix", name: copy.pay.methods.pix },
@@ -24,9 +24,9 @@ export function ChargeScene({ copy }: Props) {
     { icon: "bank", name: copy.pay.methods.transfer },
   ];
   return (
-    <Frame>
-      <Heading icon="file" title={copy.pay.title} detail={SAMPLE.due.number} aside={<b className="whitespace-nowrap tabular-nums">{usd(SAMPLE.due.amount)}</b>} />
-      <ul className="flex flex-col gap-2">
+    <Frame className={cn("flex flex-col", className)}>
+      <Heading icon="file" title={copy.pay.title} detail={SAMPLE.quote.number} aside={<b className="whitespace-nowrap tabular-nums @max-[16rem]:-ml-2 @max-[16rem]:text-[13px]">{usd(QUOTE_TOTAL)}</b>} />
+      <ul className="flex flex-1 flex-col justify-between gap-2">
         {methods.map((method, i) => (
           <li
             key={method.icon}

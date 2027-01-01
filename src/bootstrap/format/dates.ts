@@ -9,8 +9,12 @@ export function formatDay(iso: string, lang: Lang): string {
   return new Intl.DateTimeFormat(LANG_TAGS[lang], { day: "numeric", month: "short", year: "numeric", timeZone: "America/Sao_Paulo" }).format(new Date(iso));
 }
 
-/** A day with its time, `30 dic 2026, 14:02`: the day of formatDay and the hour of the same place. */
+/** The time of an instant, `14:02` in Spanish and Portuguese and `2:02 PM` in English, in the same place as formatDay. */
+export function formatTime(iso: string, lang: Lang): string {
+  return new Intl.DateTimeFormat(LANG_TAGS[lang], { hour: "numeric", minute: "2-digit", timeZone: "America/Sao_Paulo" }).format(new Date(iso));
+}
+
+/** A day with its time, `30 dic 2026, 14:02`. */
 export function formatDayTime(iso: string, lang: Lang): string {
-  const time = new Intl.DateTimeFormat(LANG_TAGS[lang], { hour: "numeric", minute: "2-digit", timeZone: "America/Sao_Paulo" }).format(new Date(iso));
-  return `${formatDay(iso, lang)}, ${time}`;
+  return `${formatDay(iso, lang)}, ${formatTime(iso, lang)}`;
 }

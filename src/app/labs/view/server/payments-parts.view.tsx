@@ -24,9 +24,17 @@ export const SAMPLE = {
   /** The four deliverables, which add up to the value of the project. */
   values: { design: 1_600_00, catalog: 400_00, cart: 1_000_00, stores: 1_000_00 },
   /** An invoice to receive 750.00: 2.9 % + 0.30 of the total, 1 % of what is left and 6 % of the total. */
-  quote: { receive: 750_00, fee: 24_44, exchange: 8_08, tax: 49_95 },
+  quote: { number: "ACC-2026-0144", receive: 750_00, fee: 24_44, exchange: 8_08, tax: 49_95 },
   /** When the agent looked at the invoices and left the draft. */
   agent: { read: "2026-10-12T17:02:00Z", draft: "2026-10-12T17:03:00Z" },
+  /** What the audit log keeps: a purchase, its payment, and the value of the cart before someone changed it. */
+  audit: {
+    staff: "Ada Lima",
+    provider: "Stripe",
+    app: "Brisa",
+    before: 900_00,
+    at: { purchase: "2026-10-12T14:40:00Z", payment: "2026-10-12T14:41:00Z", value: "2026-10-12T15:24:00Z" },
+  },
   paidPct: 40,
   duePct: 10,
   contractUntil: "2027-09-30T15:00:00Z",
@@ -39,6 +47,12 @@ export const SAMPLE = {
 } as const;
 
 export const usd = (amount: number) => formatMoney(amount, "USD");
+
+/** What the customer pays for the invoice of the quote. */
+export const QUOTE_TOTAL = SAMPLE.quote.receive + SAMPLE.quote.fee + SAMPLE.quote.exchange + SAMPLE.quote.tax;
+
+/** When the cursor sends the link of that invoice, in seconds. */
+export const SENT = 3.2;
 
 /** When a piece comes in, in seconds from the start of its drawing. */
 export function delay(seconds: number): CSSProperties {

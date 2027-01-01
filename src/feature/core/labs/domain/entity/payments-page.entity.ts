@@ -27,6 +27,9 @@ export interface PaymentsScenes {
     methods: { card: string; pix: string; paypal: string; transfer: string };
     action: string;
     paid: string;
+    /** The button that sends the link to the customer, before and after the tap. */
+    send: string;
+    sent: string;
   };
   invoices: { title: string; due: string; paid: string; paidOn: string };
   contracts: {
@@ -42,6 +45,8 @@ export interface PaymentsScenes {
   projects: { cart: string; done: string; of: string; issue: string };
   licenses: { title: string; renews: string; courtesy: string; cancels: string };
   agents: { question: string; answer: string; draft: string };
+  /** What each action of the audit log says it did, and the names of the two sides of a change. */
+  audit: { title: string; value: string; payment: string; purchase: string; before: string; after: string };
   /** What the customer does in the Command center: the button to hold, in its three states, and the receipt it gets. */
   portal: { hold: string; holding: string; paid: string; receipt: string; amount: string; method: string; sent: string };
   details: PaymentsDetails;
@@ -122,7 +127,6 @@ export interface PaymentsFilms {
   tour: string;
   invoices: PaymentsFilmCopy;
   inbox: PaymentsFilmCopy;
-  audit: PaymentsFilmCopy;
 }
 
 /** A question a company asks before it signs up, and its answer. */
@@ -161,8 +165,8 @@ export interface PaymentsPage {
   close: string;
   /** The name in the index of the six parts of the product that follow. */
   features: string;
-  charge: PaymentsFeature;
-  invoices: PaymentsFeature;
+  /** From what the company wants to receive to how its customer pays. */
+  billing: PaymentsFeature;
   contracts: PaymentsFeature;
   /** `still` says what the picture of the panel shows, for a screen reader. */
   projects: PaymentsFeature & { still: string };
@@ -170,6 +174,8 @@ export interface PaymentsPage {
   /** `film` says what its film shows, for a screen reader. */
   portal: { nav: string; headline: Headline; action: string; film: string };
   agents: PaymentsFeature;
+  /** `film` says what the film of its window shows, for a screen reader. */
+  audit: PaymentsFeature & { film: string };
   security: { nav: string; headline: Headline; lead: string; items: PaymentsSafeguard[] };
   instance: { nav: string; headline: Headline; lead: string; steps: [LabStep, LabStep, LabStep] };
   faq: PaymentsFaq;
